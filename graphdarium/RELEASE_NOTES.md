@@ -21,6 +21,6 @@ What it does not have:
 - Verified boot, hardware attestation, memory tagging and GrapheneOS updates. They need a Pixel's hardware or GrapheneOS's signature.
 - Andarium's helpers inside Android: clipboard sync, speech, text messages, screen edges and 32-bit applications.
 
-Needs iOS 26 or later and an A14 or newer. The Increased Memory Limit entitlement is optional: without it, Android gets less memory. The IPA has no signing identity: AltStore, SideStore or LiveContainer signs it on install.
+Needs iOS 26 or later and an A14 or newer. Give Android 2.5 GiB of memory or more: with 1.5 GiB, which the app chooses without the Increased Memory Limit entitlement, it spent most of its time moving memory in tests and stopped responding. The IPA has no signing identity: AltStore, SideStore or LiveContainer signs it on install.
 
 GraphDarium is not affiliated with GrapheneOS, LineageOS or the author of Andarium.
