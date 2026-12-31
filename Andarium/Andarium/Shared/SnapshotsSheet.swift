@@ -23,7 +23,7 @@ struct SnapshotsSheet: View {
                         SnapshotList(selectable: false)
                     }
                 }
-                .background(Color(.systemGroupedBackground))
+                .background(Color.black)
                 .navigationTitle(SnapshotWords.title)
                 .navigationSubtitle(subtitle)
                 .navigationBarTitleDisplayMode(.inline)
@@ -88,7 +88,7 @@ struct SnapshotsSplit: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color(.systemGroupedBackground))
+            .background(Color.black)
         }
     }
 }
@@ -338,9 +338,9 @@ struct SnapshotTakeBar: View {
         .background {
             LinearGradient(
                 stops: [
-                    .init(color: Color(.systemGroupedBackground).opacity(0), location: 0),
-                    .init(color: Color(.systemGroupedBackground).opacity(0.92), location: 0.3),
-                    .init(color: Color(.systemGroupedBackground), location: 0.6),
+                    .init(color: Color.black.opacity(0), location: 0),
+                    .init(color: Color.black.opacity(0.92), location: 0.3),
+                    .init(color: Color.black, location: 0.6),
                 ],
                 startPoint: .top, endPoint: .bottom
             )

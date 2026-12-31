@@ -1735,7 +1735,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añade una cuenta en Ajustes › Apps › Mail › Cuentas de Mail y vuelve a Andarium."
+            "value" : "Añade una cuenta en Ajustes › Apps › Mail › Cuentas de Mail y vuelve a GraphDarium."
           }
         },
         "fr" : {
@@ -2168,85 +2168,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعذر على Andarium فتح نافذة كتابة الرسالة."
+            "value" : "تعذر على GraphDarium فتح نافذة كتابة الرسالة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium konnte das Fenster für die E-Mail nicht öffnen."
+            "value" : "GraphDarium konnte das Fenster für die E-Mail nicht öffnen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GraphDarium couldn’t open the mail composer."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium no pudo abrir la ventana para redactar el correo."
+            "value" : "GraphDarium no pudo abrir la ventana para redactar el correo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium n’a pas pu ouvrir la fenêtre de rédaction d’e-mail."
+            "value" : "GraphDarium n’a pas pu ouvrir la fenêtre de rédaction d’e-mail."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumはメール作成画面を開けませんでした。"
+            "value" : "GraphDariumはメール作成画面を開けませんでした。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium에서 메일 작성 화면을 열 수 없습니다."
+            "value" : "GraphDarium에서 메일 작성 화면을 열 수 없습니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium nie mogło otworzyć okna nowej wiadomości."
+            "value" : "GraphDarium nie mogło otworzyć okna nowej wiadomości."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Andarium não conseguiu abrir a janela para escrever o e-mail."
+            "value" : "O GraphDarium não conseguiu abrir a janela para escrever o e-mail."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium не удалось открыть окно создания письма."
+            "value" : "GraphDarium не удалось открыть окно создания письма."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium e-posta yazma penceresini açamadı."
+            "value" : "GraphDarium e-posta yazma penceresini açamadı."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium не вдалося відкрити вікно нового листа."
+            "value" : "GraphDarium не вдалося відкрити вікно нового листа."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium không thể mở trình soạn thư."
+            "value" : "GraphDarium không thể mở trình soạn thư."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium无法打开邮件撰写窗口。"
+            "value" : "GraphDarium无法打开邮件撰写窗口。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium無法打開郵件撰寫視窗。"
+            "value" : "GraphDarium無法打開郵件撰寫視窗。"
           }
         }
       }
@@ -6904,85 +6910,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اختياري. اختيار الأداة المستخدمة لتثبيت Andarium."
+            "value" : "اختياري. اختيار الأداة المستخدمة لتثبيت GraphDarium."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional. Wähle das Tool aus, mit dem du Andarium installiert hast."
+            "value" : "Optional. Wähle das Tool aus, mit dem du GraphDarium installiert hast."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional. Choose the tool you installed GraphDarium with."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opcional. Elige la herramienta con la que instalaste Andarium."
+            "value" : "Opcional. Elige la herramienta con la que instalaste GraphDarium."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Facultatif. Choisissez l’outil avec lequel vous avez installé Andarium."
+            "value" : "Facultatif. Choisissez l’outil avec lequel vous avez installé GraphDarium."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "任意です。Andariumのインストールに使ったツールを選択します。"
+            "value" : "任意です。GraphDariumのインストールに使ったツールを選択します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "선택 사항입니다. Andarium을 설치할 때 사용한 도구를 선택하십시오."
+            "value" : "선택 사항입니다. GraphDarium을 설치할 때 사용한 도구를 선택하십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opcjonalne. Wybierz narzędzie użyte do instalacji Andarium."
+            "value" : "Opcjonalne. Wybierz narzędzie użyte do instalacji GraphDarium."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opcional. Escolha a ferramenta com que você instalou o Andarium."
+            "value" : "Opcional. Escolha a ferramenta com que você instalou o GraphDarium."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Необязательно. Выберите инструмент, с помощью которого установлен Andarium."
+            "value" : "Необязательно. Выберите инструмент, с помощью которого установлен GraphDarium."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "İsteğe bağlı. Andarium’u yüklediğiniz aracı seçin."
+            "value" : "İsteğe bağlı. GraphDarium’u yüklediğiniz aracı seçin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Необовʼязково. Виберіть засіб, яким інстальовано Andarium."
+            "value" : "Необовʼязково. Виберіть засіб, яким інстальовано GraphDarium."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không bắt buộc. Hãy chọn công cụ bạn đã dùng để cài đặt Andarium."
+            "value" : "Không bắt buộc. Hãy chọn công cụ bạn đã dùng để cài đặt GraphDarium."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可选。选择安装Andarium所用的工具。"
+            "value" : "可选。选择安装GraphDarium所用的工具。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選填。選擇安裝Andarium所用的工具。"
+            "value" : "選填。選擇安裝GraphDarium所用的工具。"
           }
         }
       }
@@ -9663,85 +9675,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "شكرًا لمساعدتك في تحسين Andarium."
+            "value" : "شكرًا لمساعدتك في تحسين GraphDarium."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Danke, dass du hilfst, Andarium zu verbessern."
+            "value" : "Danke, dass du hilfst, GraphDarium zu verbessern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thank you for helping make GraphDarium better."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gracias por ayudar a mejorar Andarium."
+            "value" : "Gracias por ayudar a mejorar GraphDarium."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Merci de contribuer à l’amélioration d’Andarium."
+            "value" : "Merci de contribuer à l’amélioration d’GraphDarium."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumの改善にご協力いただき、ありがとうございます。"
+            "value" : "GraphDariumの改善にご協力いただき、ありがとうございます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium을 개선하는 데 도움을 주셔서 감사합니다."
+            "value" : "GraphDarium을 개선하는 데 도움을 주셔서 감사합니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dziękujemy za pomoc w ulepszaniu Andarium."
+            "value" : "Dziękujemy za pomoc w ulepszaniu GraphDarium."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agradecemos por ajudar a melhorar o Andarium."
+            "value" : "Agradecemos por ajudar a melhorar o GraphDarium."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Спасибо, что помогаете сделать Andarium лучше."
+            "value" : "Спасибо, что помогаете сделать GraphDarium лучше."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium’un daha iyi olmasına yardım ettiğiniz için teşekkür ederiz."
+            "value" : "GraphDarium’un daha iyi olmasına yardım ettiğiniz için teşekkür ederiz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дякуємо, що допомагаєте покращити Andarium."
+            "value" : "Дякуємо, що допомагаєте покращити GraphDarium."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cảm ơn bạn đã giúp Andarium tốt hơn."
+            "value" : "Cảm ơn bạn đã giúp GraphDarium tốt hơn."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "感谢你帮助改进Andarium。"
+            "value" : "感谢你帮助改进GraphDarium。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "感謝你協助改善Andarium。"
+            "value" : "感謝你協助改善GraphDarium。"
           }
         }
       }

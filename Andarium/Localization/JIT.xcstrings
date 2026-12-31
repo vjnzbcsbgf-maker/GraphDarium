@@ -7,85 +7,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إغلاق Andarium ثم فتحه من StikDebug باستخدام «universal script»."
+            "value" : "إغلاق GraphDarium ثم فتحه من StikDebug باستخدام «universal script»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schließe Andarium und öffne es dann über StikDebug mit dem Skript „universal script“."
+            "value" : "Schließe GraphDarium und öffne es dann über StikDebug mit dem Skript „universal script“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close GraphDarium, then open it from StikDebug with the universal script."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cierra Andarium y vuelve a abrirlo desde StikDebug con el «universal script»."
+            "value" : "Cierra GraphDarium y vuelve a abrirlo desde StikDebug con el «universal script»."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fermez Andarium, puis ouvrez l’app depuis StikDebug avec le script « universal script »."
+            "value" : "Fermez GraphDarium, puis ouvrez l’app depuis StikDebug avec le script « universal script »."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumを閉じてから、universal scriptを使ってStikDebugから開いてください。"
+            "value" : "GraphDariumを閉じてから、universal scriptを使ってStikDebugから開いてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium을 종료한 다음 StikDebug에서 universal script를 사용하여 여십시오."
+            "value" : "GraphDarium을 종료한 다음 StikDebug에서 universal script를 사용하여 여십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zamknij Andarium, a następnie otwórz je z aplikacji StikDebug, używając skryptu „universal script”."
+            "value" : "Zamknij GraphDarium, a następnie otwórz je z aplikacji StikDebug, używając skryptu „universal script”."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feche o Andarium e abra-o pelo StikDebug com o “universal script”."
+            "value" : "Feche o GraphDarium e abra-o pelo StikDebug com o “universal script”."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закройте Andarium, затем откройте его из StikDebug со сценарием «universal script»."
+            "value" : "Закройте GraphDarium, затем откройте его из StikDebug со сценарием «universal script»."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium’u kapatın, sonra StikDebug’dan “universal script” ile açın."
+            "value" : "GraphDarium’u kapatın, sonra StikDebug’dan “universal script” ile açın."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закрийте Andarium, а тоді відкрийте його зі StikDebug за допомогою скрипта «universal script»."
+            "value" : "Закрийте GraphDarium, а тоді відкрийте його зі StikDebug за допомогою скрипта «universal script»."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hãy đóng Andarium rồi mở từ StikDebug bằng “universal script”."
+            "value" : "Hãy đóng GraphDarium rồi mở từ StikDebug bằng “universal script”."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请关闭Andarium，再使用universal script从StikDebug打开。"
+            "value" : "请关闭GraphDarium，再使用universal script从StikDebug打开。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請關閉Andarium，再使用universal script從StikDebug打開。"
+            "value" : "請關閉GraphDarium，再使用universal script從StikDebug打開。"
           }
         }
       }
@@ -96,85 +102,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يُرجى إغلاق ⁨%@⁩ وفتحه من جديد، وفتح Andarium داخله، ثم الضغط على «تشغيل JIT»."
+            "value" : "يُرجى إغلاق ⁨%@⁩ وفتحه من جديد، وفتح GraphDarium داخله، ثم الضغط على «تشغيل JIT»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schließe %@ und öffne es erneut. Öffne darin Andarium und tippe dann auf „JIT aktivieren“."
+            "value" : "Schließe %@ und öffne es erneut. Öffne darin GraphDarium und tippe dann auf „JIT aktivieren“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close and reopen %@, open GraphDarium inside it, then tap Turn on JIT."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cierra y vuelve a abrir %@, abre Andarium dentro y toca Activar JIT."
+            "value" : "Cierra y vuelve a abrir %@, abre GraphDarium dentro y toca Activar JIT."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fermez puis rouvrez %@, ouvrez Andarium à l’intérieur, puis touchez « Activer JIT »."
+            "value" : "Fermez puis rouvrez %@, ouvrez GraphDarium à l’intérieur, puis touchez « Activer JIT »."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@を閉じて開き直し、その中でAndariumを開いてから、“JITをオンにする”をタップしてください。"
+            "value" : "%@を閉じて開き直し、その中でGraphDariumを開いてから、“JITをオンにする”をタップしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 앱을 종료했다가 다시 열고 그 안에서 Andarium을 연 다음 ‘JIT 켜기’를 탭하십시오."
+            "value" : "%@ 앱을 종료했다가 다시 열고 그 안에서 GraphDarium을 연 다음 ‘JIT 켜기’를 탭하십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zamknij i ponownie otwórz aplikację %@, otwórz w niej Andarium, a następnie stuknij we Włącz JIT."
+            "value" : "Zamknij i ponownie otwórz aplikację %@, otwórz w niej GraphDarium, a następnie stuknij we Włącz JIT."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feche e reabra o app %@, abra o Andarium dentro dele e toque em Ativar JIT."
+            "value" : "Feche e reabra o app %@, abra o GraphDarium dentro dele e toque em Ativar JIT."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закройте и снова откройте %@, откройте там Andarium, затем нажмите «Включить JIT»."
+            "value" : "Закройте и снова откройте %@, откройте там GraphDarium, затем нажмите «Включить JIT»."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ uygulamasını kapatıp yeniden açın, içinde Andarium’u açın, sonra “JIT’i aç” düğmesine dokunun."
+            "value" : "%@ uygulamasını kapatıp yeniden açın, içinde GraphDarium’u açın, sonra “JIT’i aç” düğmesine dokunun."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закрийте й знову відкрийте %@, відкрийте всередині Andarium, а тоді торкніть «Увімкнути JIT»."
+            "value" : "Закрийте й знову відкрийте %@, відкрийте всередині GraphDarium, а тоді торкніть «Увімкнути JIT»."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hãy đóng rồi mở lại %@, mở Andarium trong đó, sau đó chạm vào Bật JIT."
+            "value" : "Hãy đóng rồi mở lại %@, mở GraphDarium trong đó, sau đó chạm vào Bật JIT."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请关闭并重新打开%@，在其中打开Andarium，然后轻点“打开JIT”。"
+            "value" : "请关闭并重新打开%@，在其中打开GraphDarium，然后轻点“打开JIT”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請關閉並重新打開%@，在其中打開Andarium，然後點一下「開啟JIT」。"
+            "value" : "請關閉並重新打開%@，在其中打開GraphDarium，然後點一下「開啟JIT」。"
           }
         }
       }
@@ -185,85 +197,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يُرجى إغلاق التطبيق الذي يشغّل Andarium وفتحه من جديد، وفتح Andarium داخله، ثم الضغط على «تشغيل JIT»."
+            "value" : "يُرجى إغلاق التطبيق الذي يشغّل GraphDarium وفتحه من جديد، وفتح GraphDarium داخله، ثم الضغط على «تشغيل JIT»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schließe die App, in der Andarium läuft, und öffne sie erneut. Öffne darin Andarium und tippe dann auf „JIT aktivieren“."
+            "value" : "Schließe die App, in der GraphDarium läuft, und öffne sie erneut. Öffne darin GraphDarium und tippe dann auf „JIT aktivieren“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close and reopen the app that runs GraphDarium, open GraphDarium inside it, then tap Turn on JIT."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cierra y vuelve a abrir la app que ejecuta Andarium, abre Andarium dentro y toca Activar JIT."
+            "value" : "Cierra y vuelve a abrir la app que ejecuta GraphDarium, abre GraphDarium dentro y toca Activar JIT."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fermez puis rouvrez l’app qui exécute Andarium, ouvrez Andarium à l’intérieur, puis touchez « Activer JIT »."
+            "value" : "Fermez puis rouvrez l’app qui exécute GraphDarium, ouvrez GraphDarium à l’intérieur, puis touchez « Activer JIT »."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumを実行しているアプリを閉じて開き直し、その中でAndariumを開いてから、“JITをオンにする”をタップしてください。"
+            "value" : "GraphDariumを実行しているアプリを閉じて開き直し、その中でGraphDariumを開いてから、“JITをオンにする”をタップしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium을 실행하는 앱을 종료했다가 다시 열고 그 안에서 Andarium을 연 다음 ‘JIT 켜기’를 탭하십시오."
+            "value" : "GraphDarium을 실행하는 앱을 종료했다가 다시 열고 그 안에서 GraphDarium을 연 다음 ‘JIT 켜기’를 탭하십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zamknij i ponownie otwórz aplikację, w której działa Andarium, otwórz w niej Andarium, a następnie stuknij we Włącz JIT."
+            "value" : "Zamknij i ponownie otwórz aplikację, w której działa GraphDarium, otwórz w niej GraphDarium, a następnie stuknij we Włącz JIT."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feche e reabra o app que executa o Andarium, abra o Andarium dentro dele e toque em Ativar JIT."
+            "value" : "Feche e reabra o app que executa o GraphDarium, abra o GraphDarium dentro dele e toque em Ativar JIT."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закройте и снова откройте приложение, в котором работает Andarium, откройте там Andarium, затем нажмите «Включить JIT»."
+            "value" : "Закройте и снова откройте приложение, в котором работает GraphDarium, откройте там GraphDarium, затем нажмите «Включить JIT»."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium’u çalıştıran uygulamayı kapatıp yeniden açın, içinde Andarium’u açın, sonra “JIT’i aç” düğmesine dokunun."
+            "value" : "GraphDarium’u çalıştıran uygulamayı kapatıp yeniden açın, içinde GraphDarium’u açın, sonra “JIT’i aç” düğmesine dokunun."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закрийте й знову відкрийте програму, яка запускає Andarium, відкрийте в ній Andarium, а тоді торкніть «Увімкнути JIT»."
+            "value" : "Закрийте й знову відкрийте програму, яка запускає GraphDarium, відкрийте в ній GraphDarium, а тоді торкніть «Увімкнути JIT»."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hãy đóng rồi mở lại ứng dụng đang chạy Andarium, mở Andarium trong đó, sau đó chạm vào Bật JIT."
+            "value" : "Hãy đóng rồi mở lại ứng dụng đang chạy GraphDarium, mở GraphDarium trong đó, sau đó chạm vào Bật JIT."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请关闭并重新打开运行Andarium的应用，在其中打开Andarium，然后轻点“打开JIT”。"
+            "value" : "请关闭并重新打开运行GraphDarium的应用，在其中打开GraphDarium，然后轻点“打开JIT”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請關閉並重新打開執行Andarium的應用程式，在其中打開Andarium，然後點一下「開啟JIT」。"
+            "value" : "請關閉並重新打開執行GraphDarium的應用程式，在其中打開GraphDarium，然後點一下「開啟JIT」。"
           }
         }
       }
@@ -1698,85 +1716,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم تغيير CPU أو الذاكرة. يُرجى إغلاق Andarium ثم فتحه من StikDebug."
+            "value" : "تم تغيير CPU أو الذاكرة. يُرجى إغلاق GraphDarium ثم فتحه من StikDebug."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU oder Arbeitsspeicher wurde geändert. Schließe Andarium und öffne es dann über StikDebug."
+            "value" : "CPU oder Arbeitsspeicher wurde geändert. Schließe GraphDarium und öffne es dann über StikDebug."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The CPU or memory changed. Close GraphDarium, then open it from StikDebug."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambió la configuración de CPU o memoria. Cierra Andarium y vuelve a abrirlo desde StikDebug."
+            "value" : "Cambió la configuración de CPU o memoria. Cierra GraphDarium y vuelve a abrirlo desde StikDebug."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le CPU ou la mémoire ont changé. Fermez Andarium, puis ouvrez l’app depuis StikDebug."
+            "value" : "Le CPU ou la mémoire ont changé. Fermez GraphDarium, puis ouvrez l’app depuis StikDebug."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPUまたはメモリが変更されました。Andariumを閉じてから、StikDebugから開いてください。"
+            "value" : "CPUまたはメモリが変更されました。GraphDariumを閉じてから、StikDebugから開いてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU 또는 메모리가 변경되었습니다. Andarium을 종료한 다음 StikDebug에서 여십시오."
+            "value" : "CPU 또는 메모리가 변경되었습니다. GraphDarium을 종료한 다음 StikDebug에서 여십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zmieniono ustawienia CPU lub pamięci. Zamknij Andarium, a następnie otwórz je z aplikacji StikDebug."
+            "value" : "Zmieniono ustawienia CPU lub pamięci. Zamknij GraphDarium, a następnie otwórz je z aplikacji StikDebug."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A CPU ou a memória mudou. Feche o Andarium e abra-o pelo StikDebug."
+            "value" : "A CPU ou a memória mudou. Feche o GraphDarium e abra-o pelo StikDebug."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Настройки CPU или памяти изменились. Закройте Andarium, затем откройте его из StikDebug."
+            "value" : "Настройки CPU или памяти изменились. Закройте GraphDarium, затем откройте его из StikDebug."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU veya bellek değişti. Andarium’u kapatın, sonra StikDebug’dan açın."
+            "value" : "CPU veya bellek değişti. GraphDarium’u kapatın, sonra StikDebug’dan açın."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налаштування процесора або памʼяті змінено. Закрийте Andarium, а тоді відкрийте його зі StikDebug."
+            "value" : "Налаштування процесора або памʼяті змінено. Закрийте GraphDarium, а тоді відкрийте його зі StikDebug."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU hoặc bộ nhớ đã thay đổi. Hãy đóng Andarium rồi mở lại từ StikDebug."
+            "value" : "CPU hoặc bộ nhớ đã thay đổi. Hãy đóng GraphDarium rồi mở lại từ StikDebug."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU或内存已更改。请关闭Andarium，再从StikDebug打开。"
+            "value" : "CPU或内存已更改。请关闭GraphDarium，再从StikDebug打开。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU或記憶體已更改。請關閉Andarium，再從StikDebug打開。"
+            "value" : "CPU或記憶體已更改。請關閉GraphDarium，再從StikDebug打開。"
           }
         }
       }
@@ -1787,85 +1811,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم تغيير CPU أو الذاكرة. يُرجى إغلاق ⁨%@⁩ وفتحه من جديد، وفتح Andarium داخله، ثم الضغط على «تشغيل JIT»."
+            "value" : "تم تغيير CPU أو الذاكرة. يُرجى إغلاق ⁨%@⁩ وفتحه من جديد، وفتح GraphDarium داخله، ثم الضغط على «تشغيل JIT»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU oder Arbeitsspeicher wurde geändert. Schließe %@ und öffne es erneut. Öffne darin Andarium und tippe dann auf „JIT aktivieren“."
+            "value" : "CPU oder Arbeitsspeicher wurde geändert. Schließe %@ und öffne es erneut. Öffne darin GraphDarium und tippe dann auf „JIT aktivieren“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The CPU or memory changed. Close and reopen %@, open GraphDarium inside it, then tap Turn on JIT."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambió la configuración de CPU o memoria. Cierra y vuelve a abrir %@, abre Andarium dentro y toca Activar JIT."
+            "value" : "Cambió la configuración de CPU o memoria. Cierra y vuelve a abrir %@, abre GraphDarium dentro y toca Activar JIT."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le CPU ou la mémoire ont changé. Fermez puis rouvrez %@, ouvrez Andarium à l’intérieur, puis touchez « Activer JIT »."
+            "value" : "Le CPU ou la mémoire ont changé. Fermez puis rouvrez %@, ouvrez GraphDarium à l’intérieur, puis touchez « Activer JIT »."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPUまたはメモリが変更されました。%@を閉じて開き直し、その中でAndariumを開いてから、“JITをオンにする”をタップしてください。"
+            "value" : "CPUまたはメモリが変更されました。%@を閉じて開き直し、その中でGraphDariumを開いてから、“JITをオンにする”をタップしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU 또는 메모리가 변경되었습니다. %@ 앱을 종료했다가 다시 열고 그 안에서 Andarium을 연 다음 ‘JIT 켜기’를 탭하십시오."
+            "value" : "CPU 또는 메모리가 변경되었습니다. %@ 앱을 종료했다가 다시 열고 그 안에서 GraphDarium을 연 다음 ‘JIT 켜기’를 탭하십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zmieniono ustawienia CPU lub pamięci. Zamknij i ponownie otwórz aplikację %@, otwórz w niej Andarium, a następnie stuknij we Włącz JIT."
+            "value" : "Zmieniono ustawienia CPU lub pamięci. Zamknij i ponownie otwórz aplikację %@, otwórz w niej GraphDarium, a następnie stuknij we Włącz JIT."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A CPU ou a memória mudou. Feche e reabra o app %@, abra o Andarium dentro dele e toque em Ativar JIT."
+            "value" : "A CPU ou a memória mudou. Feche e reabra o app %@, abra o GraphDarium dentro dele e toque em Ativar JIT."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Настройки CPU или памяти изменились. Закройте и снова откройте %@, откройте там Andarium, затем нажмите «Включить JIT»."
+            "value" : "Настройки CPU или памяти изменились. Закройте и снова откройте %@, откройте там GraphDarium, затем нажмите «Включить JIT»."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU veya bellek değişti. %@ uygulamasını kapatıp yeniden açın, içinde Andarium’u açın, sonra “JIT’i aç” düğmesine dokunun."
+            "value" : "CPU veya bellek değişti. %@ uygulamasını kapatıp yeniden açın, içinde GraphDarium’u açın, sonra “JIT’i aç” düğmesine dokunun."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налаштування процесора або памʼяті змінено. Закрийте й знову відкрийте %@, відкрийте всередині Andarium, а тоді торкніть «Увімкнути JIT»."
+            "value" : "Налаштування процесора або памʼяті змінено. Закрийте й знову відкрийте %@, відкрийте всередині GraphDarium, а тоді торкніть «Увімкнути JIT»."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU hoặc bộ nhớ đã thay đổi. Hãy đóng rồi mở lại %@, mở Andarium trong đó, sau đó chạm vào Bật JIT."
+            "value" : "CPU hoặc bộ nhớ đã thay đổi. Hãy đóng rồi mở lại %@, mở GraphDarium trong đó, sau đó chạm vào Bật JIT."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU或内存已更改。请关闭并重新打开%@，在其中打开Andarium，然后轻点“打开JIT”。"
+            "value" : "CPU或内存已更改。请关闭并重新打开%@，在其中打开GraphDarium，然后轻点“打开JIT”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU或記憶體已更改。請關閉並重新打開%@，在其中打開Andarium，然後點一下「開啟JIT」。"
+            "value" : "CPU或記憶體已更改。請關閉並重新打開%@，在其中打開GraphDarium，然後點一下「開啟JIT」。"
           }
         }
       }
@@ -1876,85 +1906,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم تغيير CPU أو الذاكرة. يُرجى إغلاق التطبيق الذي يشغّل Andarium وفتحه من جديد، وفتح Andarium داخله، ثم الضغط على «تشغيل JIT»."
+            "value" : "تم تغيير CPU أو الذاكرة. يُرجى إغلاق التطبيق الذي يشغّل GraphDarium وفتحه من جديد، وفتح GraphDarium داخله، ثم الضغط على «تشغيل JIT»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU oder Arbeitsspeicher wurde geändert. Schließe die App, in der Andarium läuft, und öffne sie erneut. Öffne darin Andarium und tippe dann auf „JIT aktivieren“."
+            "value" : "CPU oder Arbeitsspeicher wurde geändert. Schließe die App, in der GraphDarium läuft, und öffne sie erneut. Öffne darin GraphDarium und tippe dann auf „JIT aktivieren“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The CPU or memory changed. Close and reopen the app that runs GraphDarium, open GraphDarium inside it, then tap Turn on JIT."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambió la configuración de CPU o memoria. Cierra y vuelve a abrir la app que ejecuta Andarium, abre Andarium dentro y toca Activar JIT."
+            "value" : "Cambió la configuración de CPU o memoria. Cierra y vuelve a abrir la app que ejecuta GraphDarium, abre GraphDarium dentro y toca Activar JIT."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le CPU ou la mémoire ont changé. Fermez puis rouvrez l’app qui exécute Andarium, ouvrez Andarium à l’intérieur, puis touchez « Activer JIT »."
+            "value" : "Le CPU ou la mémoire ont changé. Fermez puis rouvrez l’app qui exécute GraphDarium, ouvrez GraphDarium à l’intérieur, puis touchez « Activer JIT »."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPUまたはメモリが変更されました。Andariumを実行しているアプリを閉じて開き直し、その中でAndariumを開いてから、“JITをオンにする”をタップしてください。"
+            "value" : "CPUまたはメモリが変更されました。GraphDariumを実行しているアプリを閉じて開き直し、その中でGraphDariumを開いてから、“JITをオンにする”をタップしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU 또는 메모리가 변경되었습니다. Andarium을 실행하는 앱을 종료했다가 다시 열고 그 안에서 Andarium을 연 다음 ‘JIT 켜기’를 탭하십시오."
+            "value" : "CPU 또는 메모리가 변경되었습니다. GraphDarium을 실행하는 앱을 종료했다가 다시 열고 그 안에서 GraphDarium을 연 다음 ‘JIT 켜기’를 탭하십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zmieniono ustawienia CPU lub pamięci. Zamknij i ponownie otwórz aplikację, w której działa Andarium, otwórz w niej Andarium, a następnie stuknij we Włącz JIT."
+            "value" : "Zmieniono ustawienia CPU lub pamięci. Zamknij i ponownie otwórz aplikację, w której działa GraphDarium, otwórz w niej GraphDarium, a następnie stuknij we Włącz JIT."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A CPU ou a memória mudou. Feche e reabra o app que executa o Andarium, abra o Andarium dentro dele e toque em Ativar JIT."
+            "value" : "A CPU ou a memória mudou. Feche e reabra o app que executa o GraphDarium, abra o GraphDarium dentro dele e toque em Ativar JIT."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Настройки CPU или памяти изменились. Закройте и снова откройте приложение, в котором работает Andarium, откройте там Andarium, затем нажмите «Включить JIT»."
+            "value" : "Настройки CPU или памяти изменились. Закройте и снова откройте приложение, в котором работает GraphDarium, откройте там GraphDarium, затем нажмите «Включить JIT»."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU veya bellek değişti. Andarium’u çalıştıran uygulamayı kapatıp yeniden açın, içinde Andarium’u açın, sonra “JIT’i aç” düğmesine dokunun."
+            "value" : "CPU veya bellek değişti. GraphDarium’u çalıştıran uygulamayı kapatıp yeniden açın, içinde GraphDarium’u açın, sonra “JIT’i aç” düğmesine dokunun."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налаштування процесора або памʼяті змінено. Закрийте й знову відкрийте програму, яка запускає Andarium, відкрийте в ній Andarium, а тоді торкніть «Увімкнути JIT»."
+            "value" : "Налаштування процесора або памʼяті змінено. Закрийте й знову відкрийте програму, яка запускає GraphDarium, відкрийте в ній GraphDarium, а тоді торкніть «Увімкнути JIT»."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU hoặc bộ nhớ đã thay đổi. Hãy đóng rồi mở lại ứng dụng đang chạy Andarium, mở Andarium trong đó, sau đó chạm vào Bật JIT."
+            "value" : "CPU hoặc bộ nhớ đã thay đổi. Hãy đóng rồi mở lại ứng dụng đang chạy GraphDarium, mở GraphDarium trong đó, sau đó chạm vào Bật JIT."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU或内存已更改。请关闭并重新打开运行Andarium的应用，在其中打开Andarium，然后轻点“打开JIT”。"
+            "value" : "CPU或内存已更改。请关闭并重新打开运行GraphDarium的应用，在其中打开GraphDarium，然后轻点“打开JIT”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CPU或記憶體已更改。請關閉並重新打開執行Andarium的應用程式，在其中打開Andarium，然後點一下「開啟JIT」。"
+            "value" : "CPU或記憶體已更改。請關閉並重新打開執行GraphDarium的應用程式，在其中打開GraphDarium，然後點一下「開啟JIT」。"
           }
         }
       }
@@ -1965,85 +2001,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يمكن لهذه النسخة من Andarium استخدام JIT."
+            "value" : "لا يمكن لهذه النسخة من GraphDarium استخدام JIT."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Kopie von Andarium kann JIT nicht verwenden."
+            "value" : "Diese Kopie von GraphDarium kann JIT nicht verwenden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This copy of GraphDarium cannot use JIT."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta copia de Andarium no puede usar JIT."
+            "value" : "Esta copia de GraphDarium no puede usar JIT."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette copie d’Andarium ne peut pas utiliser JIT."
+            "value" : "Cette copie d’GraphDarium ne peut pas utiliser JIT."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このAndariumではJITを使えません。"
+            "value" : "このGraphDariumではJITを使えません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 Andarium에서는 JIT를 사용할 수 없습니다."
+            "value" : "이 GraphDarium에서는 JIT를 사용할 수 없습니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta kopia Andarium nie może używać JIT."
+            "value" : "Ta kopia GraphDarium nie może używać JIT."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta cópia do Andarium não pode usar o JIT."
+            "value" : "Esta cópia do GraphDarium não pode usar o JIT."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Эта копия Andarium не может использовать JIT."
+            "value" : "Эта копия GraphDarium не может использовать JIT."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium’un bu kopyası JIT kullanamıyor."
+            "value" : "GraphDarium’un bu kopyası JIT kullanamıyor."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ця копія Andarium не може використовувати JIT."
+            "value" : "Ця копія GraphDarium не може використовувати JIT."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bản Andarium này không thể sử dụng JIT."
+            "value" : "Bản GraphDarium này không thể sử dụng JIT."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此Andarium无法使用JIT。"
+            "value" : "此GraphDarium无法使用JIT。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此Andarium無法使用JIT。"
+            "value" : "此GraphDarium無法使用JIT。"
           }
         }
       }
@@ -2054,85 +2096,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لاستخدام JIT، يُرجى فتح Andarium من StikDebug."
+            "value" : "لاستخدام JIT، يُرجى فتح GraphDarium من StikDebug."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne Andarium über StikDebug, um JIT zu verwenden."
+            "value" : "Öffne GraphDarium über StikDebug, um JIT zu verwenden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To use JIT, open GraphDarium from StikDebug."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para usar JIT, abre Andarium desde StikDebug."
+            "value" : "Para usar JIT, abre GraphDarium desde StikDebug."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour utiliser JIT, ouvrez Andarium depuis StikDebug."
+            "value" : "Pour utiliser JIT, ouvrez GraphDarium depuis StikDebug."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StikDebugからAndariumを開くとJITを使えます。"
+            "value" : "StikDebugからGraphDariumを開くとJITを使えます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JIT를 사용하려면 StikDebug에서 Andarium을 여십시오."
+            "value" : "JIT를 사용하려면 StikDebug에서 GraphDarium을 여십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aby używać JIT, otwórz Andarium z aplikacji StikDebug."
+            "value" : "Aby używać JIT, otwórz GraphDarium z aplikacji StikDebug."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para usar o JIT, abra o Andarium pelo StikDebug."
+            "value" : "Para usar o JIT, abra o GraphDarium pelo StikDebug."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Чтобы использовать JIT, откройте Andarium из StikDebug."
+            "value" : "Чтобы использовать JIT, откройте GraphDarium из StikDebug."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JIT’i kullanmak için Andarium’u StikDebug’dan açın."
+            "value" : "JIT’i kullanmak için GraphDarium’u StikDebug’dan açın."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Щоб використовувати JIT, відкрийте Andarium зі StikDebug."
+            "value" : "Щоб використовувати JIT, відкрийте GraphDarium зі StikDebug."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Để sử dụng JIT, hãy mở Andarium từ StikDebug."
+            "value" : "Để sử dụng JIT, hãy mở GraphDarium từ StikDebug."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要使用JIT，请从StikDebug打开Andarium。"
+            "value" : "要使用JIT，请从StikDebug打开GraphDarium。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要使用JIT，請從StikDebug打開Andarium。"
+            "value" : "要使用JIT，請從StikDebug打開GraphDarium。"
           }
         }
       }

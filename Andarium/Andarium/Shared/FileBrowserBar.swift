@@ -69,9 +69,9 @@ struct FilesBar: View {
     private var scrim: some View {
         LinearGradient(
             stops: [
-                .init(color: Color(.systemGroupedBackground).opacity(0), location: 0),
-                .init(color: Color(.systemGroupedBackground).opacity(0.94), location: 0.45),
-                .init(color: Color(.systemGroupedBackground), location: 1),
+                .init(color: Color.black.opacity(0), location: 0),
+                .init(color: Color.black.opacity(0.94), location: 0.45),
+                .init(color: Color.black, location: 1),
             ],
             startPoint: .top, endPoint: .bottom
         )

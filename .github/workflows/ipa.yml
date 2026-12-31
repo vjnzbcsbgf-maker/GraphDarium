@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+name: IPA
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - Andarium/**
+      - GuestHost/**
+      - graphdarium/**
+      - .github/workflows/ipa.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    runs-on: xcode-27
+    timeout-minutes: 120
+    env:
+      # The Xcode the upstream release was built with.
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage the runtime and the system image
+        run: graphdarium/scripts/stage-base.sh
+      - name: Build the IPA
+        run: graphdarium/scripts/build-ipa.sh "$RUNNER_TEMP/GraphDarium.ipa"
+      - name: Screenshot
+        continue-on-error: true
+        timeout-minutes: 30
+        run: graphdarium/scripts/capture.sh "$RUNNER_TEMP/home.png"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: preview-${{ github.run_number }}
+        run: |
+          cd "$RUNNER_TEMP"
+          shasum -a 256 GraphDarium.ipa | tee GraphDarium.ipa.sha256
+          files=(GraphDarium.ipa GraphDarium.ipa.sha256)
+          [ ! -f home.png ] || files+=(home.png)
+          gh release create "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "GraphDarium $TAG (LineageOS guest)" \
+            --notes-file "$GITHUB_WORKSPACE/graphdarium/RELEASE_NOTES.md"

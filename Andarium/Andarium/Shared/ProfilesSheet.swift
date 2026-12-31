@@ -352,13 +352,13 @@ struct ProfileActionsDialog: ViewModifier {
     }
 }
 
-/// The tint of the sheet's dialogs: the app's teal, lightened in the dark,
+/// The tint of the sheet's dialogs: the app's steel, lightened in the dark,
 /// where the app's own is 2.1:1 to 2.3:1 on the dialog's glass and this one
-/// 4.1:1 to 4.7:1. The boot screen's alerts have the same teal.
+/// 4.1:1 to 4.7:1. The boot screen's alerts have the same steel.
 struct ProfileDialogTint: ViewModifier {
     @Environment(\.colorScheme) private var colorScheme
 
-    static let dark = Color(red: 0.36, green: 0.82, blue: 0.78)
+    static let dark = Color(red: 0.66, green: 0.73, blue: 0.80)
 
     func body(content: Content) -> some View {
         content.tint(colorScheme == .dark ? Self.dark : Color.accentColor)

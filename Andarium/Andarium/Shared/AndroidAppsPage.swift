@@ -245,7 +245,7 @@ struct AddToHomeScreenGuide: View {
             .frame(maxWidth: 560)
             .frame(maxWidth: .infinity)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Color.black)
         .safeAreaBar(edge: .bottom) { ShortcutsLinkBar(caption: AndroidAppsWords.linkCaption) }
         .navigationTitle(AndroidAppsWords.featureName)
         .navigationBarTitleDisplayMode(.inline)
@@ -311,8 +311,8 @@ struct ShortcutsLinkBar: View {
         .background {
             LinearGradient(
                 stops: [
-                    .init(color: Color(.systemGroupedBackground).opacity(0), location: 0),
-                    .init(color: Color(.systemGroupedBackground), location: 0.3),
+                    .init(color: Color.black.opacity(0), location: 0),
+                    .init(color: Color.black, location: 0.3),
                 ],
                 startPoint: .top, endPoint: .bottom
             )

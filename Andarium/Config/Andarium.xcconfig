@@ -59,12 +59,12 @@ APP_BUILD_NUMBER = 27
 
 // The app icon a build compiles (the target's ASSETCATALOG_COMPILER_APPICON_NAME),
 // and the document of the other icon, which the build leaves out. Only the
-// compiled icon's assets go in, not every app icon asset of the target. DuskJade
-// (Shared/DuskJade.icon) is the icon but AltStore's, DuskEmber
+// compiled icon's assets go in, not every app icon asset of the target. GraphDarium
+// (Shared/GraphDarium.icon) is the icon but AltStore's, DuskEmber
 // (Shared/DuskEmber.icon).
-APP_ICON_NAME = DuskJade
-APP_ICON_ABSENT_DuskJade = DuskEmber.icon
-APP_ICON_ABSENT_DuskEmber = DuskJade.icon
+APP_ICON_NAME = GraphDarium
+APP_ICON_ABSENT_GraphDarium = DuskEmber.icon
+APP_ICON_ABSENT_DuskEmber = GraphDarium.icon
 ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO
 
 // Info.plist is preprocessed, and holds the address only where FEEDBACK_MAIL is defined.

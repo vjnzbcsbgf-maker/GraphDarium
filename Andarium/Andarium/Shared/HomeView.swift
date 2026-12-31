@@ -48,11 +48,11 @@ struct HomeView: View {
             // alert brings up (docked or floating) neither shortens the space
             // the arrangement is chosen from nor lifts Start.
             .ignoresSafeArea(.keyboard)
-            .background(Color(.systemGroupedBackground))
+            .background(Color.black)
             // The control under the JIT status comes and goes with the wait:
             // the rows below it slide instead of jumping.
             .animation(reduceMotion ? nil : .default, value: model.jitTurnOnOffered)
-            .navigationTitle("Andarium")
+            .navigationTitle(Text(verbatim: "GraphDarium"))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     #if FEEDBACK_MAIL
@@ -469,10 +469,10 @@ struct HomeView: View {
             let ribbon = model.whatsNew.showsRibbon
             LinearGradient(
                 stops: [
-                    .init(color: Color(.systemGroupedBackground).opacity(0), location: 0),
-                    .init(color: Color(.systemGroupedBackground).opacity(0.92), location: ribbon ? 0.12 : 0.45),
-                    .init(color: Color(.systemGroupedBackground), location: ribbon ? 0.22 : 1),
-                    .init(color: Color(.systemGroupedBackground), location: 1),
+                    .init(color: Color.black.opacity(0), location: 0),
+                    .init(color: Color.black.opacity(0.92), location: ribbon ? 0.12 : 0.45),
+                    .init(color: Color.black, location: ribbon ? 0.22 : 1),
+                    .init(color: Color.black, location: 1),
                 ],
                 startPoint: .top, endPoint: .bottom
             )

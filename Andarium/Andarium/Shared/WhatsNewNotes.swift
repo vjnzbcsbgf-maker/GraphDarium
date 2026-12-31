@@ -83,7 +83,7 @@ struct WhatsNewNotesList: View {
             .padding(.bottom, 24)
             .frame(maxWidth: .infinity)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Color.black)
     }
 }
 

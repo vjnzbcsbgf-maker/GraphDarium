@@ -240,7 +240,7 @@ struct DisplaySheet: View {
             }
             // The sheet goes on below its first screen on a phone: the bar flashes once as it opens.
             .scrollIndicatorsFlash(onAppear: true)
-            .background(Color(uiColor: .systemGroupedBackground))
+            .background(Color.black)
             .navigationTitle(DisplayWords.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

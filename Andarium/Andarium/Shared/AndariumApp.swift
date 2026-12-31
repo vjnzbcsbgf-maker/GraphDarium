@@ -206,7 +206,7 @@ struct RootView: View {
                     checkAgain: { model.checkSpaceAfterPauseFailed() })
             }
         }
-        // Toggles take the jade accent too, not the system green.
+        // Toggles take the steel accent too, not the system green.
         .tint(Color.accentColor)
         // The views over Android's picture turn with it (`TurnedLayer`).
         .environment(\.androidTurn, model.androidTurn)

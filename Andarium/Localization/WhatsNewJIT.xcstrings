@@ -323,7 +323,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JIT теперь включается сам, когда подключается StikDebug: на iPhone и iPad нажмите «Включить JIT» в разделе «Производительность» на главном экране Andarium. JIT повышает производительность CPU более чем на 100 % и снижает нагрузку на устройство примерно на 5 %. 32‑разрядные приложения работают с JIT намного медленнее, поэтому не включайте JIT, если пользуетесь ими."
+            "value" : "JIT теперь включается сам, когда подключается StikDebug: на iPhone и iPad нажмите «Включить JIT» в разделе «Производительность» на главном экране GraphDarium. JIT повышает производительность CPU более чем на 100 % и снижает нагрузку на устройство примерно на 5 %. 32‑разрядные приложения работают с JIT намного медленнее, поэтому не включайте JIT, если пользуетесь ими."
           }
         },
         "tr" : {
@@ -454,25 +454,31 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعرض «الإحصائيات» الآن ما إذا كان Android يعمل باستخدام JIT. وإذا تم تشغيل JIT ولم يكن جاهزًا بعد، يسأل Andarium قبل البدء من دون JIT."
+            "value" : "تعرض «الإحصائيات» الآن ما إذا كان Android يعمل باستخدام JIT. وإذا تم تشغيل JIT ولم يكن جاهزًا بعد، يسأل GraphDarium قبل البدء من دون JIT."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Statistik zeigt jetzt, ob Android mit JIT läuft. Wenn du JIT aktiviert hast, es aber nicht bereit ist, fragt Andarium nach, bevor es ohne JIT startet."
+            "value" : "Die Statistik zeigt jetzt, ob Android mit JIT läuft. Wenn du JIT aktiviert hast, es aber nicht bereit ist, fragt GraphDarium nach, bevor es ohne JIT startet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stats now shows whether Android runs on JIT. If you turned JIT on but it is not ready, GraphDarium asks before it starts without JIT."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estadísticas ahora indica si Android se ejecuta con JIT. Si has activado JIT pero aún no está listo, Andarium pregunta antes de iniciar sin JIT."
+            "value" : "Estadísticas ahora indica si Android se ejecuta con JIT. Si has activado JIT pero aún no está listo, GraphDarium pregunta antes de iniciar sin JIT."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Statistiques indique désormais si Android s’exécute avec JIT. Si vous avez activé JIT mais qu’il n’est pas prêt, Andarium vous demande votre accord avant de démarrer sans JIT."
+            "value" : "Statistiques indique désormais si Android s’exécute avec JIT. Si vous avez activé JIT mais qu’il n’est pas prêt, GraphDarium vous demande votre accord avant de démarrer sans JIT."
           }
         },
         "ja" : {
@@ -484,55 +490,55 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이제 Android가 JIT로 실행되는지 통계에 표시됩니다. JIT를 켰지만 준비되지 않은 경우, Andarium이 JIT 없이 시작할지 먼저 묻습니다."
+            "value" : "이제 Android가 JIT로 실행되는지 통계에 표시됩니다. JIT를 켰지만 준비되지 않은 경우, GraphDarium이 JIT 없이 시작할지 먼저 묻습니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Statystyki pokazują teraz, czy Android działa z JIT. Jeśli JIT jest włączony, ale nie jest gotowy, Andarium pyta przed uruchomieniem bez JIT."
+            "value" : "Statystyki pokazują teraz, czy Android działa z JIT. Jeśli JIT jest włączony, ale nie jest gotowy, GraphDarium pyta przed uruchomieniem bez JIT."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As estatísticas agora mostram se o Android está usando JIT. Se você ativou o JIT, mas ele não está pronto, o Andarium pergunta antes de iniciar sem JIT."
+            "value" : "As estatísticas agora mostram se o Android está usando JIT. Se você ativou o JIT, mas ele não está pronto, o GraphDarium pergunta antes de iniciar sem JIT."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Статистика теперь показывает, работает ли Android с JIT. Если JIT включен, но не готов, Andarium спросит, прежде чем запускать без JIT."
+            "value" : "Статистика теперь показывает, работает ли Android с JIT. Если JIT включен, но не готов, GraphDarium спросит, прежде чем запускать без JIT."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "İstatistikler artık Android’in JIT ile çalışıp çalışmadığını gösteriyor. JIT’i açtıysanız ama hazır değilse Andarium, JIT olmadan başlatmadan önce sorar."
+            "value" : "İstatistikler artık Android’in JIT ile çalışıp çalışmadığını gösteriyor. JIT’i açtıysanız ama hazır değilse GraphDarium, JIT olmadan başlatmadan önce sorar."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Статистика тепер показує, чи працює Android із JIT. Якщо ви ввімкнули JIT, але він не готовий, Andarium запитає, перш ніж запускати без JIT."
+            "value" : "Статистика тепер показує, чи працює Android із JIT. Якщо ви ввімкнули JIT, але він не готовий, GraphDarium запитає, перш ніж запускати без JIT."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thông số giờ cho biết Android có đang chạy bằng JIT hay không. Nếu bạn đã bật JIT nhưng JIT chưa sẵn sàng, Andarium sẽ hỏi trước khi khởi động không có JIT."
+            "value" : "Thông số giờ cho biết Android có đang chạy bằng JIT hay không. Nếu bạn đã bật JIT nhưng JIT chưa sẵn sàng, GraphDarium sẽ hỏi trước khi khởi động không có JIT."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“统计信息”现在会显示Android是否在使用JIT。如果你开启了JIT但它尚未就绪，Andarium会在不使用JIT启动前先询问。"
+            "value" : "“统计信息”现在会显示Android是否在使用JIT。如果你开启了JIT但它尚未就绪，GraphDarium会在不使用JIT启动前先询问。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「統計資料」現在會顯示Android是否使用JIT。如果你開啟了JIT但它尚未就緒，Andarium會在不使用JIT啟動前先詢問。"
+            "value" : "「統計資料」現在會顯示Android是否使用JIT。如果你開啟了JIT但它尚未就緒，GraphDarium會在不使用JIT啟動前先詢問。"
           }
         }
       }

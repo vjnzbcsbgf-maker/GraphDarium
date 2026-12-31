@@ -246,7 +246,7 @@ struct SessionSettingsSheet: View {
         }
         .presentationDetents(voiceOver ? [.large] : [.medium, .large], selection: $detent)
         .presentationSizing(SettingsSizing(page: voiceOver))
-        .presentationBackground(Color(.systemGroupedBackground))
+        .presentationBackground(Color.black)
         .presentationBackgroundInteraction(voiceOver ? .disabled : .enabled(upThrough: .medium))
         // VoiceOver turned on with the sheet up. It stays at the full height
         // when VoiceOver turns off again, until it is dragged down.

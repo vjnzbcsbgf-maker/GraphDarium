@@ -79,7 +79,7 @@ struct EndView: View {
         .scrollsWhenTall(always: true)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onCardHalf()
-        .background(Color(.systemGroupedBackground))
+        .background(Color.black)
     }
 
     private var report: String { model.runReport }

@@ -126,7 +126,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium에서 나가 있는 동안 Android가 일시 정지됩니다."
+            "value" : "GraphDarium에서 나가 있는 동안 Android가 일시 정지됩니다."
           }
         },
         "pl" : {
@@ -144,7 +144,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android приостанавливается, пока Вы не в Andarium."
+            "value" : "Android приостанавливается, пока Вы не в GraphDarium."
           }
         },
         "tr" : {
@@ -156,13 +156,13 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поки ви не в Andarium, Android на паузі."
+            "value" : "Поки ви не в GraphDarium, Android на паузі."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android tạm dừng khi bạn rời Andarium."
+            "value" : "Android tạm dừng khi bạn rời GraphDarium."
           }
         },
         "zh-Hans" : {
@@ -660,7 +660,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium에서 나간 후에도 음악과 팟캐스트가 계속 재생됩니다. 다른 앱은 일시 정지됩니다."
+            "value" : "GraphDarium에서 나간 후에도 음악과 팟캐스트가 계속 재생됩니다. 다른 앱은 일시 정지됩니다."
           }
         },
         "pl" : {
@@ -696,7 +696,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nhạc và podcast vẫn phát sau khi bạn rời Andarium. Các ứng dụng khác tạm dừng."
+            "value" : "Nhạc và podcast vẫn phát sau khi bạn rời GraphDarium. Các ứng dụng khác tạm dừng."
           }
         },
         "zh-Hans" : {
@@ -945,7 +945,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "При выходе из Andarium"
+            "value" : "При выходе из GraphDarium"
           }
         },
         "tr" : {
@@ -963,7 +963,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi bạn rời Andarium"
+            "value" : "Khi bạn rời GraphDarium"
           }
         },
         "zh-Hans" : {

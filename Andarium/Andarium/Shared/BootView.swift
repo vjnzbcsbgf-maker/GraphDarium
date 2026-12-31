@@ -131,15 +131,15 @@ struct BootView: View {
     /// The dark screen asks for a dark alert; Recovery's follows the system's.
     private var alertIsDark: Bool { dimmed || colorScheme == .dark }
 
-    /// The app's teal, lightened for the dark alert's buttons.
-    private static let darkAlertTint = Color(red: 0.36, green: 0.82, blue: 0.78)
+    /// The app's steel, lightened for the dark alert's buttons.
+    private static let darkAlertTint = Color(red: 0.66, green: 0.73, blue: 0.80)
 
     @ViewBuilder
     private var backdrop: some View {
         if dimmed {
             Color.black.opacity(0.64).ignoresSafeArea()
         } else {
-            Color(.systemGroupedBackground).ignoresSafeArea()
+            Color.black.ignoresSafeArea()
         }
     }
 
@@ -222,7 +222,7 @@ struct BootView: View {
         guest: Guest, system: SystemInfo, steps: [Step], current: Int
     ) -> some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text(kind == .recovery ? "Recovery" : "Andarium")
+            Text(kind == .recovery ? "Recovery" : "GraphDarium")
                 .font(.largeTitle.weight(.bold))
                 .padding(.horizontal, 4)
                 .accessibilityAddTraits(.isHeader)
@@ -404,7 +404,7 @@ struct BootView: View {
                 await PresentedAlert.offer(
                     $stopWithdrawn, while: { model.confirmingStop }, unless: { PresentedAlert.isUp })
             }
-            // Cancel takes the tint: the app's teal is 2.1:1 to 2.3:1 on the
+            // Cancel takes the tint: the app's own is 2.1:1 to 2.3:1 on the
             // dark alert's glass, this one 4.1:1 to 4.7:1. After the alert,
             // so the alert is inside it; Stop's own red is inside it too.
             .tint(alertIsDark ? Self.darkAlertTint : Color.accentColor)

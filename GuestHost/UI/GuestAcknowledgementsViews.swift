@@ -92,7 +92,7 @@ struct GuestLicenseView<Destination: Hashable, Unavailable: View>: View {
                 unavailable
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Color.black)
         .navigationTitle(acknowledgements.project(projectID).map(projectName) ?? licenseLabel)
         .navigationBarTitleDisplayMode(.inline)
     }

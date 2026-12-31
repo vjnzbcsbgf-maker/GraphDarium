@@ -231,7 +231,7 @@ are pipes, unless a harness or diagnostic variable asks for them
 (`Shared/Jit.swift`, `Live/JitDebugger.swift`), not `AndariumCore`.
 
 Release is used by Archive (`xcodebuild -project Andarium/Andarium.xcodeproj
--scheme Andarium archive`, app icon `DuskJade`).
+-scheme Andarium archive`, app icon `GraphDarium`).
 
 AltStore, for the AltStore PAL marketplace, is archived by the
 `AndariumAltStore` scheme. `Config/AltStore.xcconfig` includes Release and

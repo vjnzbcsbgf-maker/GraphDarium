@@ -96,85 +96,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يتم الآن إنهاء تسجيل الكاميرا وحفظه عند مغادرة Andarium"
+            "value" : "يتم الآن إنهاء تسجيل الكاميرا وحفظه عند مغادرة GraphDarium"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine Kameraaufnahme wird jetzt beendet und gesichert, wenn du Andarium verlässt"
+            "value" : "Eine Kameraaufnahme wird jetzt beendet und gesichert, wenn du GraphDarium verlässt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A camera recording now ends and is saved when you leave GraphDarium"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Al salir de Andarium, la grabación de la cámara se detiene y se guarda"
+            "value" : "Al salir de GraphDarium, la grabación de la cámara se detiene y se guarda"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un enregistrement de la caméra s’arrête désormais et est sauvegardé lorsque vous quittez Andarium"
+            "value" : "Un enregistrement de la caméra s’arrête désormais et est sauvegardé lorsque vous quittez GraphDarium"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumを離れると、カメラの録画が終了して保存されるようになりました"
+            "value" : "GraphDariumを離れると、カメラの録画が終了して保存されるようになりました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이제 Andarium에서 나가면 카메라 녹화가 종료되고 저장됨"
+            "value" : "이제 GraphDarium에서 나가면 카메라 녹화가 종료되고 저장됨"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nagrywanie wideo aparatem kończy się teraz po wyjściu z Andarium, a nagranie zostaje zachowane"
+            "value" : "Nagrywanie wideo aparatem kończy się teraz po wyjściu z GraphDarium, a nagranie zostaje zachowane"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As gravações da câmera agora são encerradas e salvas quando você sai do Andarium"
+            "value" : "As gravações da câmera agora são encerradas e salvas quando você sai do GraphDarium"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запись с камеры теперь завершается и сохраняется при выходе из Andarium"
+            "value" : "Запись с камеры теперь завершается и сохраняется при выходе из GraphDarium"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium’dan ayrıldığınızda kamera kaydı artık sona eriyor ve kaydediliyor"
+            "value" : "GraphDarium’dan ayrıldığınızda kamera kaydı artık sona eriyor ve kaydediliyor"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запис із камери тепер завершується та зберігається, коли ви виходите з Andarium"
+            "value" : "Запис із камери тепер завершується та зберігається, коли ви виходите з GraphDarium"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi bạn rời Andarium, video đang quay bằng camera giờ sẽ dừng và được lưu"
+            "value" : "Khi bạn rời GraphDarium, video đang quay bằng camera giờ sẽ dừng và được lưu"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "离开Andarium时，相机视频录制现在会结束并保存"
+            "value" : "离开GraphDarium时，相机视频录制现在会结束并保存"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "離開Andarium時，相機錄影現在會結束並儲存"
+            "value" : "離開GraphDarium時，相機錄影現在會結束並儲存"
           }
         }
       }
@@ -191,7 +197,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scheitert ein Start an der fehlenden Berechtigung „Increased Memory Limit“, zeigt Andarium dies jetzt an und erklärt, was zu tun ist"
+            "value" : "Scheitert ein Start an der fehlenden Berechtigung „Increased Memory Limit“, zeigt GraphDarium dies jetzt an und erklärt, was zu tun ist"
           }
         },
         "es" : {
@@ -203,7 +209,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si un démarrage échoue parce que la fonctionnalité Increased Memory Limit manque, Andarium l’indique désormais et vous explique la marche à suivre"
+            "value" : "Si un démarrage échoue parce que la fonctionnalité Increased Memory Limit manque, GraphDarium l’indique désormais et vous explique la marche à suivre"
           }
         },
         "ja" : {
@@ -221,19 +227,19 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gdy uruchomienie nie powiedzie się z powodu braku uprawnienia Increased Memory Limit, Andarium informuje teraz o tym i podpowiada, co zrobić"
+            "value" : "Gdy uruchomienie nie powiedzie się z powodu braku uprawnienia Increased Memory Limit, GraphDarium informuje teraz o tym i podpowiada, co zrobić"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando a inicialização falha por falta do recurso Increased Memory Limit, o Andarium agora informa isso e diz o que fazer"
+            "value" : "Quando a inicialização falha por falta do recurso Increased Memory Limit, o GraphDarium agora informa isso e diz o que fazer"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если запуск не удается из‑за отсутствия функции Increased Memory Limit, Andarium теперь сообщает об этом и подсказывает, что делать"
+            "value" : "Если запуск не удается из‑за отсутствия функции Increased Memory Limit, GraphDarium теперь сообщает об этом и подсказывает, что делать"
           }
         },
         "tr" : {
@@ -245,13 +251,13 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Якщо запуск не вдається через брак можливості Increased Memory Limit, Andarium тепер каже про це й пояснює, що робити"
+            "value" : "Якщо запуск не вдається через брак можливості Increased Memory Limit, GraphDarium тепер каже про це й пояснює, що робити"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi không khởi động được vì thiếu tính năng Increased Memory Limit, Andarium giờ sẽ nói rõ điều đó và cho bạn biết cần làm gì"
+            "value" : "Khi không khởi động được vì thiếu tính năng Increased Memory Limit, GraphDarium giờ sẽ nói rõ điều đó và cho bạn biết cần làm gì"
           }
         },
         "zh-Hans" : {
@@ -541,85 +547,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يتوفر Andarium الآن أيضًا بالألمانية، والأوكرانية، والبرتغالية (البرازيل)، والبولندية، والتركية، والروسية، والعربية، والفرنسية، والفيتنامية، والكورية. تستخدم بيئات Android الجديدة لغة هذا الجهاز افتراضيًا، أو اللغة المحددة لـ Andarium في إعدادات iOS."
+            "value" : "يتوفر GraphDarium الآن أيضًا بالألمانية، والأوكرانية، والبرتغالية (البرازيل)، والبولندية، والتركية، والروسية، والعربية، والفرنسية، والفيتنامية، والكورية. تستخدم بيئات Android الجديدة لغة هذا الجهاز افتراضيًا، أو اللغة المحددة لـ GraphDarium في إعدادات iOS."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium gibt es jetzt auch auf Arabisch, Deutsch, Französisch, Koreanisch, Polnisch, Portugiesisch (Brasilien), Russisch, Türkisch, Ukrainisch und Vietnamesisch. Neue Android-Profile verwenden standardmäßig die Sprache dieses Geräts oder die Sprache, die du in den iOS-Einstellungen für Andarium festgelegt hast."
+            "value" : "GraphDarium gibt es jetzt auch auf Arabisch, Deutsch, Französisch, Koreanisch, Polnisch, Portugiesisch (Brasilien), Russisch, Türkisch, Ukrainisch und Vietnamesisch. Neue Android-Profile verwenden standardmäßig die Sprache dieses Geräts oder die Sprache, die du in den iOS-Einstellungen für GraphDarium festgelegt hast."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GraphDarium is now also in Arabic, French, German, Korean, Polish, Portuguese (Brazil), Russian, Turkish, Ukrainian and Vietnamese. New Android profiles use this device’s language by default, or the language you set for GraphDarium in iOS Settings."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium ya está disponible también en alemán, árabe, coreano, francés, polaco, portugués (Brasil), ruso, turco, ucraniano y vietnamita. Los perfiles nuevos de Android usan de forma predeterminada el idioma de este dispositivo o el que hayas elegido para Andarium en Ajustes de iOS."
+            "value" : "GraphDarium ya está disponible también en alemán, árabe, coreano, francés, polaco, portugués (Brasil), ruso, turco, ucraniano y vietnamita. Los perfiles nuevos de Android usan de forma predeterminada el idioma de este dispositivo o el que hayas elegido para GraphDarium en Ajustes de iOS."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium est désormais aussi disponible en allemand, arabe, coréen, français, polonais, portugais (Brésil), russe, turc, ukrainien et vietnamien. Les nouveaux profils Android utilisent par défaut la langue de cet appareil, ou celle que vous avez choisie pour Andarium dans les Réglages d’iOS."
+            "value" : "GraphDarium est désormais aussi disponible en allemand, arabe, coréen, français, polonais, portugais (Brésil), russe, turc, ukrainien et vietnamien. Les nouveaux profils Android utilisent par défaut la langue de cet appareil, ou celle que vous avez choisie pour GraphDarium dans les Réglages d’iOS."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumがアラビア語、ウクライナ語、韓国語、ドイツ語、トルコ語、フランス語、ベトナム語、ポーランド語、ポルトガル語（ブラジル）、ロシア語にも対応しました。新規プロファイルのAndroidは、初期状態でこのデバイスの言語、またはiOSの“設定”でAndariumに設定した言語を使います。"
+            "value" : "GraphDariumがアラビア語、ウクライナ語、韓国語、ドイツ語、トルコ語、フランス語、ベトナム語、ポーランド語、ポルトガル語（ブラジル）、ロシア語にも対応しました。新規プロファイルのAndroidは、初期状態でこのデバイスの言語、またはiOSの“設定”でGraphDariumに設定した言語を使います。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이제 Andarium에서 독일어, 러시아어, 베트남어, 아랍어, 우크라이나어, 튀르키예어, 포르투갈어(브라질), 폴란드어, 프랑스어 및 한국어도 지원합니다. 새로운 Android 프로필은 기본적으로 이 기기의 언어 또는 iOS 설정에서 Andarium에 지정한 언어를 사용합니다."
+            "value" : "이제 GraphDarium에서 독일어, 러시아어, 베트남어, 아랍어, 우크라이나어, 튀르키예어, 포르투갈어(브라질), 폴란드어, 프랑스어 및 한국어도 지원합니다. 새로운 Android 프로필은 기본적으로 이 기기의 언어 또는 iOS 설정에서 GraphDarium에 지정한 언어를 사용합니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium jest teraz dostępne także po arabsku, francusku, koreańsku, niemiecku, polsku, portugalsku (Brazylia), rosyjsku, turecku, ukraińsku i wietnamsku. Nowe profile Androida domyślnie używają języka tego urządzenia lub języka ustawionego dla Andarium w Ustawieniach iOS."
+            "value" : "GraphDarium jest teraz dostępne także po arabsku, francusku, koreańsku, niemiecku, polsku, portugalsku (Brazylia), rosyjsku, turecku, ukraińsku i wietnamsku. Nowe profile Androida domyślnie używają języka tego urządzenia lub języka ustawionego dla GraphDarium w Ustawieniach iOS."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Andarium agora também está em alemão, árabe, coreano, francês, polonês, português (Brasil), russo, turco, ucraniano e vietnamita. Os novos perfis do Android usam por padrão o idioma deste dispositivo ou o que você definiu para o Andarium nos Ajustes do iOS."
+            "value" : "O GraphDarium agora também está em alemão, árabe, coreano, francês, polonês, português (Brasil), russo, turco, ucraniano e vietnamita. Os novos perfis do Android usam por padrão o idioma deste dispositivo ou o que você definiu para o GraphDarium nos Ajustes do iOS."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium теперь доступен и на арабском, вьетнамском, корейском, немецком, польском, португальском (Бразилия), русском, турецком, украинском и французском языках. Новые профили Android по умолчанию используют язык этого устройства или язык, выбранный для Andarium в Настройках iOS."
+            "value" : "GraphDarium теперь доступен и на арабском, вьетнамском, корейском, немецком, польском, португальском (Бразилия), русском, турецком, украинском и французском языках. Новые профили Android по умолчанию используют язык этого устройства или язык, выбранный для GraphDarium в Настройках iOS."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium artık Almanca, Arapça, Fransızca, Korece, Lehçe, Portekizce (Brezilya), Rusça, Türkçe, Ukraynaca ve Vietnamca olarak da kullanılabiliyor. Yeni Android profilleri saptanmış olarak bu aygıtın dilini veya iOS’teki Ayarlar’da Andarium için seçtiğiniz dili kullanır."
+            "value" : "GraphDarium artık Almanca, Arapça, Fransızca, Korece, Lehçe, Portekizce (Brezilya), Rusça, Türkçe, Ukraynaca ve Vietnamca olarak da kullanılabiliyor. Yeni Android profilleri saptanmış olarak bu aygıtın dilini veya iOS’teki Ayarlar’da GraphDarium için seçtiğiniz dili kullanır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium тепер є також арабською, вʼєтнамською, корейською, німецькою, польською, португальською (Бразилія), російською, турецькою, українською та французькою. Нові профілі Android типово використовують мову цього пристрою або мову, вибрану для Andarium у Параметрах iOS."
+            "value" : "GraphDarium тепер є також арабською, вʼєтнамською, корейською, німецькою, польською, португальською (Бразилія), російською, турецькою, українською та французькою. Нові профілі Android типово використовують мову цього пристрою або мову, вибрану для GraphDarium у Параметрах iOS."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium giờ có thêm tiếng Ả Rập, Ba Lan, Bồ Đào Nha (Brazil), Đức, Hàn, Nga, Pháp, Thổ Nhĩ Kỳ, Ukraina và Việt. Hồ sơ Android mới dùng ngôn ngữ của thiết bị này theo mặc định, hoặc ngôn ngữ bạn đã đặt cho Andarium trong Cài đặt của iOS."
+            "value" : "GraphDarium giờ có thêm tiếng Ả Rập, Ba Lan, Bồ Đào Nha (Brazil), Đức, Hàn, Nga, Pháp, Thổ Nhĩ Kỳ, Ukraina và Việt. Hồ sơ Android mới dùng ngôn ngữ của thiết bị này theo mặc định, hoặc ngôn ngữ bạn đã đặt cho GraphDarium trong Cài đặt của iOS."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium现在还支持阿拉伯语、波兰语、德语、俄语、法语、韩语、葡萄牙语（巴西）、土耳其语、乌克兰语和越南语。新建的Android环境默认使用此设备的语言，或你在iOS“设置”中为Andarium选择的语言。"
+            "value" : "GraphDarium现在还支持阿拉伯语、波兰语、德语、俄语、法语、韩语、葡萄牙语（巴西）、土耳其语、乌克兰语和越南语。新建的Android环境默认使用此设备的语言，或你在iOS“设置”中为GraphDarium选择的语言。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium現在也支援土耳其文、法文、波蘭文、阿拉伯文、俄文、烏克蘭文、越南文、葡萄牙文（巴西）、德文和韓文。新增的Android環境預設會使用此裝置的語言，或你在iOS「設定」中為Andarium選擇的語言。"
+            "value" : "GraphDarium現在也支援土耳其文、法文、波蘭文、阿拉伯文、俄文、烏克蘭文、越南文、葡萄牙文（巴西）、德文和韓文。新增的Android環境預設會使用此裝置的語言，或你在iOS「設定」中為GraphDarium選擇的語言。"
           }
         }
       }
@@ -630,85 +642,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يتوفر Andarium الآن بالإسبانية أيضًا"
+            "value" : "يتوفر GraphDarium الآن بالإسبانية أيضًا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium gibt es jetzt auch auf Spanisch"
+            "value" : "GraphDarium gibt es jetzt auch auf Spanisch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GraphDarium is now also in Spanish"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium ya está disponible también en español"
+            "value" : "GraphDarium ya está disponible también en español"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium est désormais aussi disponible en espagnol"
+            "value" : "GraphDarium est désormais aussi disponible en espagnol"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumがスペイン語にも対応しました"
+            "value" : "GraphDariumがスペイン語にも対応しました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이제 Andarium에서 스페인어도 지원"
+            "value" : "이제 GraphDarium에서 스페인어도 지원"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium jest teraz dostępne także po hiszpańsku"
+            "value" : "GraphDarium jest teraz dostępne także po hiszpańsku"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Andarium agora também está em espanhol"
+            "value" : "O GraphDarium agora também está em espanhol"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium теперь доступен и на испанском языке"
+            "value" : "GraphDarium теперь доступен и на испанском языке"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium artık İspanyolca olarak da kullanılabiliyor"
+            "value" : "GraphDarium artık İspanyolca olarak da kullanılabiliyor"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium тепер є й іспанською"
+            "value" : "GraphDarium тепер є й іспанською"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium giờ có thêm tiếng Tây Ban Nha"
+            "value" : "GraphDarium giờ có thêm tiếng Tây Ban Nha"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium现已支持西班牙语"
+            "value" : "GraphDarium现已支持西班牙语"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium現已支援西班牙文"
+            "value" : "GraphDarium現已支援西班牙文"
           }
         }
       }
@@ -719,25 +737,31 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يتبع Andarium الآن قارئ الشاشة الذي استخدمه Android آخر مرة، وليس TalkBack فقط"
+            "value" : "يتبع GraphDarium الآن قارئ الشاشة الذي استخدمه Android آخر مرة، وليس TalkBack فقط"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium richtet sich jetzt nach dem zuletzt in Android verwendeten Screenreader, nicht nur nach TalkBack"
+            "value" : "GraphDarium richtet sich jetzt nach dem zuletzt in Android verwendeten Screenreader, nicht nur nach TalkBack"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GraphDarium now follows the screen reader Android used last, not only TalkBack"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium ahora sigue el lector de pantalla que Android usó por última vez, no solo TalkBack"
+            "value" : "GraphDarium ahora sigue el lector de pantalla que Android usó por última vez, no solo TalkBack"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium suit désormais le dernier lecteur d’écran utilisé par Android, et plus seulement TalkBack"
+            "value" : "GraphDarium suit désormais le dernier lecteur d’écran utilisé par Android, et plus seulement TalkBack"
           }
         },
         "ja" : {
@@ -749,55 +773,55 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이제 Andarium에서 TalkBack뿐만 아니라 Android에서 마지막으로 사용한 스크린 리더도 지원"
+            "value" : "이제 GraphDarium에서 TalkBack뿐만 아니라 Android에서 마지막으로 사용한 스크린 리더도 지원"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium uwzględnia teraz czytnik ekranu ostatnio używany w Androidzie, a nie tylko TalkBack"
+            "value" : "GraphDarium uwzględnia teraz czytnik ekranu ostatnio używany w Androidzie, a nie tylko TalkBack"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Andarium agora acompanha o último leitor de tela usado pelo Android, não apenas o TalkBack"
+            "value" : "O GraphDarium agora acompanha o último leitor de tela usado pelo Android, não apenas o TalkBack"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium теперь работает с той программой чтения с экрана, которая использовалась в Android последней, а не только с TalkBack"
+            "value" : "GraphDarium теперь работает с той программой чтения с экрана, которая использовалась в Android последней, а не только с TalkBack"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium artık yalnızca TalkBack’i değil, Android’in en son kullandığı ekran okuyucuyu izliyor"
+            "value" : "GraphDarium artık yalnızca TalkBack’i değil, Android’in en son kullandığı ekran okuyucuyu izliyor"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium тепер вмикає читач екрана, який в Android використовувався востаннє, а не лише TalkBack"
+            "value" : "GraphDarium тепер вмикає читач екрана, який в Android використовувався востаннє, а не лише TalkBack"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium giờ dùng đúng trình đọc màn hình mà Android sử dụng gần nhất, không chỉ riêng TalkBack"
+            "value" : "GraphDarium giờ dùng đúng trình đọc màn hình mà Android sử dụng gần nhất, không chỉ riêng TalkBack"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "除TalkBack外，Andarium现在也会跟随Android上次使用的屏幕阅读器"
+            "value" : "除TalkBack外，GraphDarium现在也会跟随Android上次使用的屏幕阅读器"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "除了TalkBack，Andarium現在也會跟隨Android上次使用的螢幕閱讀器"
+            "value" : "除了TalkBack，GraphDarium現在也會跟隨Android上次使用的螢幕閱讀器"
           }
         }
       }
@@ -808,85 +832,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يعمل Andarium الآن مع التعليق الصوتي. لسماع ما يظهر على شاشة Android، يمكن تشغيل TalkBack، قارئ الشاشة في Android، ضمن «تسهيلات الاستخدام»."
+            "value" : "يعمل GraphDarium الآن مع التعليق الصوتي. لسماع ما يظهر على شاشة Android، يمكن تشغيل TalkBack، قارئ الشاشة في Android، ضمن «تسهيلات الاستخدام»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium funktioniert jetzt mit VoiceOver. Um den Bildschirm von Android zu hören, aktiviere unter „Bedienungshilfen“ den Android-Screenreader TalkBack."
+            "value" : "GraphDarium funktioniert jetzt mit VoiceOver. Um den Bildschirm von Android zu hören, aktiviere unter „Bedienungshilfen“ den Android-Screenreader TalkBack."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GraphDarium now works with VoiceOver. To hear Android’s screen, turn on TalkBack, Android’s screen reader, under Accessibility."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium ya es compatible con VoiceOver. Para escuchar lo que aparece en la pantalla de Android, activa TalkBack, el lector de pantalla de Android, en Accesibilidad."
+            "value" : "GraphDarium ya es compatible con VoiceOver. Para escuchar lo que aparece en la pantalla de Android, activa TalkBack, el lector de pantalla de Android, en Accesibilidad."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium fonctionne désormais avec VoiceOver. Pour entendre l’écran d’Android, activez TalkBack, le lecteur d’écran d’Android, sous Accessibilité."
+            "value" : "GraphDarium fonctionne désormais avec VoiceOver. Pour entendre l’écran d’Android, activez TalkBack, le lecteur d’écran d’Android, sous Accessibilité."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AndariumがVoiceOverに対応しました。Androidの画面を読み上げるには、“アクセシビリティ”でAndroidのスクリーンリーダーであるTalkBackをオンにしてください。"
+            "value" : "GraphDariumがVoiceOverに対応しました。Androidの画面を読み上げるには、“アクセシビリティ”でAndroidのスクリーンリーダーであるTalkBackをオンにしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이제 Andarium에서 VoiceOver를 사용할 수 있습니다. Android 화면의 내용을 들으려면 손쉬운 사용에서 Android의 스크린 리더인 TalkBack을 켜십시오."
+            "value" : "이제 GraphDarium에서 VoiceOver를 사용할 수 있습니다. Android 화면의 내용을 들으려면 손쉬운 사용에서 Android의 스크린 리더인 TalkBack을 켜십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium działa teraz z VoiceOver. Aby słyszeć ekran Androida, włącz TalkBack, czytnik ekranu Androida, w sekcji Dostępność."
+            "value" : "GraphDarium działa teraz z VoiceOver. Aby słyszeć ekran Androida, włącz TalkBack, czytnik ekranu Androida, w sekcji Dostępność."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Andarium agora funciona com o VoiceOver. Para ouvir a tela do Android, ative o TalkBack, o leitor de tela do Android, em Acessibilidade."
+            "value" : "O GraphDarium agora funciona com o VoiceOver. Para ouvir a tela do Android, ative o TalkBack, o leitor de tela do Android, em Acessibilidade."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium теперь работает с VoiceOver. Чтобы слышать экран Android, включите TalkBack — программу чтения с экрана для Android — в разделе «Универсальный доступ»."
+            "value" : "GraphDarium теперь работает с VoiceOver. Чтобы слышать экран Android, включите TalkBack — программу чтения с экрана для Android — в разделе «Универсальный доступ»."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium artık VoiceOver ile çalışıyor. Android’in ekranını dinlemek için Erişilebilirlik bölümünde Android’in ekran okuyucusu TalkBack’i açın."
+            "value" : "GraphDarium artık VoiceOver ile çalışıyor. Android’in ekranını dinlemek için Erişilebilirlik bölümünde Android’in ekran okuyucusu TalkBack’i açın."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium тепер працює з VoiceOver. Щоб чути екран Android, увімкніть TalkBack, читач екрана Android, у розділі «Доступність»."
+            "value" : "GraphDarium тепер працює з VoiceOver. Щоб чути екран Android, увімкніть TalkBack, читач екрана Android, у розділі «Доступність»."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium giờ hoạt động với VoiceOver. Để nghe nội dung màn hình của Android, hãy bật TalkBack, trình đọc màn hình của Android, trong mục Trợ năng."
+            "value" : "GraphDarium giờ hoạt động với VoiceOver. Để nghe nội dung màn hình của Android, hãy bật TalkBack, trình đọc màn hình của Android, trong mục Trợ năng."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium现已支持旁白。要朗读Android屏幕，请在“辅助功能”中开启Android的屏幕阅读器TalkBack。"
+            "value" : "GraphDarium现已支持旁白。要朗读Android屏幕，请在“辅助功能”中开启Android的屏幕阅读器TalkBack。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium現已支援旁白。要朗讀Android畫面，請在「輔助使用」中開啟Android的螢幕閱讀器TalkBack。"
+            "value" : "GraphDarium現已支援旁白。要朗讀Android畫面，請在「輔助使用」中開啟Android的螢幕閱讀器TalkBack。"
           }
         }
       }
@@ -945,7 +975,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android и это устройство теперь могут обмениваться скопированным текстом в обе стороны, и не нужно каждый раз что‑то нажимать. Включите «Буфер обмена» в разделе «Возможности» на главном экране Andarium."
+            "value" : "Android и это устройство теперь могут обмениваться скопированным текстом в обе стороны, и не нужно каждый раз что‑то нажимать. Включите «Буфер обмена» в разделе «Возможности» на главном экране GraphDarium."
           }
         },
         "tr" : {
@@ -1034,7 +1064,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Приложения Android теперь могут находить принтеры, колонки и другие устройства в Вашей локальной сети. Включите «Обнаружение устройств» в разделе «Возможности» на главном экране Andarium."
+            "value" : "Приложения Android теперь могут находить принтеры, колонки и другие устройства в Вашей локальной сети. Включите «Обнаружение устройств» в разделе «Возможности» на главном экране GraphDarium."
           }
         },
         "tr" : {
@@ -1123,7 +1153,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android теперь может получать написанные Вами SMS. Пока Android запущен, выберите «Отправить SMS…» в настройках Andarium, и сообщение придет как входящее."
+            "value" : "Android теперь может получать написанные Вами SMS. Пока Android запущен, выберите «Отправить SMS…» в настройках GraphDarium, и сообщение придет как входящее."
           }
         },
         "tr" : {
@@ -1302,7 +1332,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android теперь по умолчанию занимает весь экран. Область экрана можно выбрать в разделе «Экран» на главном экране Andarium."
+            "value" : "Android теперь по умолчанию занимает весь экран. Область экрана можно выбрать в разделе «Экран» на главном экране GraphDarium."
           }
         },
         "tr" : {
@@ -2105,7 +2135,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Приложения, которым Вы дадите разрешение в Magisk, теперь могут работать с правами root. Включите «Root‑доступ» на главном экране Andarium, и при следующем запуске будет установлено официальное приложение Magisk."
+            "value" : "Приложения, которым Вы дадите разрешение в Magisk, теперь могут работать с правами root. Включите «Root‑доступ» на главном экране GraphDarium, и при следующем запуске будет установлено официальное приложение Magisk."
           }
         },
         "tr" : {
@@ -2639,7 +2669,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Напишите разработчику из меню «Информация» на главном экране Andarium или из настроек, пока работает виртуальная машина. При желании прикрепите снимки экрана и отчет об ошибке."
+            "value" : "Напишите разработчику из меню «Информация» на главном экране GraphDarium или из настроек, пока работает виртуальная машина. При желании прикрепите снимки экрана и отчет об ошибке."
           }
         },
         "tr" : {
@@ -3125,85 +3155,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم إصلاح إغلاق Andarium المفاجئ عند تثبيت APK كبير جدًا"
+            "value" : "تم إصلاح إغلاق GraphDarium المفاجئ عند تثبيت APK كبير جدًا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Problem behoben, durch das Andarium beim Installieren einer sehr großen APK beendet wurde"
+            "value" : "Problem behoben, durch das GraphDarium beim Installieren einer sehr großen APK beendet wurde"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixed GraphDarium quitting when installing a very large APK"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se corrigió un cierre de Andarium al instalar un APK muy grande"
+            "value" : "Se corrigió un cierre de GraphDarium al instalar un APK muy grande"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Correction de la fermeture inattendue d’Andarium lors de l’installation d’un APK très volumineux"
+            "value" : "Correction de la fermeture inattendue d’GraphDarium lors de l’installation d’un APK très volumineux"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "非常に大きなAPKをインストールするとAndariumが予期せず終了する問題を修正しました"
+            "value" : "非常に大きなAPKをインストールするとGraphDariumが予期せず終了する問題を修正しました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "매우 큰 APK를 설치할 때 Andarium이 종료되는 문제 수정"
+            "value" : "매우 큰 APK를 설치할 때 GraphDarium이 종료되는 문제 수정"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Naprawiono zamykanie się Andarium podczas instalowania bardzo dużego pliku APK"
+            "value" : "Naprawiono zamykanie się GraphDarium podczas instalowania bardzo dużego pliku APK"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Corrigido o encerramento do Andarium ao instalar um APK muito grande"
+            "value" : "Corrigido o encerramento do GraphDarium ao instalar um APK muito grande"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Исправлено: Andarium закрывался при установке очень большого APK"
+            "value" : "Исправлено: GraphDarium закрывался при установке очень большого APK"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Çok büyük bir APK yüklenirken Andarium’un kapanması sorunu giderildi"
+            "value" : "Çok büyük bir APK yüklenirken GraphDarium’un kapanması sorunu giderildi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виправлено закриття Andarium під час інсталювання дуже великого APK"
+            "value" : "Виправлено закриття GraphDarium під час інсталювання дуже великого APK"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đã sửa lỗi Andarium tự thoát khi cài đặt một APK rất lớn"
+            "value" : "Đã sửa lỗi GraphDarium tự thoát khi cài đặt một APK rất lớn"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "修复了安装超大APK时Andarium意外退出的问题"
+            "value" : "修复了安装超大APK时GraphDarium意外退出的问题"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "修正安裝超大APK時Andarium未預期結束的問題"
+            "value" : "修正安裝超大APK時GraphDarium未預期結束的問題"
           }
         }
       }
@@ -3659,85 +3695,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم إصلاح تعطل عند العودة إلى Andarium من الخلفية"
+            "value" : "تم إصلاح تعطل عند العودة إلى GraphDarium من الخلفية"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Absturz beim Zurückkehren zu Andarium aus dem Hintergrund behoben"
+            "value" : "Absturz beim Zurückkehren zu GraphDarium aus dem Hintergrund behoben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixed a crash when returning to GraphDarium from the background"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se corrigió un cierre inesperado al volver a Andarium desde segundo plano"
+            "value" : "Se corrigió un cierre inesperado al volver a GraphDarium desde segundo plano"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Correction d’un plantage au retour dans Andarium depuis l’arrière-plan"
+            "value" : "Correction d’un plantage au retour dans GraphDarium depuis l’arrière-plan"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "バックグラウンドからAndariumに戻るときにクラッシュする問題を修正しました"
+            "value" : "バックグラウンドからGraphDariumに戻るときにクラッシュする問題を修正しました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "백그라운드에서 Andarium으로 돌아올 때 발생하는 충돌 문제 수정"
+            "value" : "백그라운드에서 GraphDarium으로 돌아올 때 발생하는 충돌 문제 수정"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Naprawiono awarię przy powrocie do Andarium z tła"
+            "value" : "Naprawiono awarię przy powrocie do GraphDarium z tła"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Corrigido um fechamento inesperado ao voltar ao Andarium a partir do segundo plano"
+            "value" : "Corrigido um fechamento inesperado ao voltar ao GraphDarium a partir do segundo plano"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Исправлен сбой при возвращении в Andarium из фонового режима"
+            "value" : "Исправлен сбой при возвращении в GraphDarium из фонового режима"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arka plandan Andarium’a dönerken oluşan çökme giderildi"
+            "value" : "Arka plandan GraphDarium’a dönerken oluşan çökme giderildi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виправлено аварійне закриття під час повернення до Andarium із фонового режиму"
+            "value" : "Виправлено аварійне закриття під час повернення до GraphDarium із фонового режиму"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đã sửa lỗi thoát đột ngột khi quay lại Andarium từ chế độ nền"
+            "value" : "Đã sửa lỗi thoát đột ngột khi quay lại GraphDarium từ chế độ nền"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "修复了从后台返回Andarium时崩溃的问题"
+            "value" : "修复了从后台返回GraphDarium时崩溃的问题"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "修正從背景返回Andarium時當機的問題"
+            "value" : "修正從背景返回GraphDarium時當機的問題"
           }
         }
       }
@@ -3837,85 +3879,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم إصلاح فقدان التطبيقات والملفات المضافة قبيل إغلاق Andarium في بعض الأحيان"
+            "value" : "تم إصلاح فقدان التطبيقات والملفات المضافة قبيل إغلاق GraphDarium في بعض الأحيان"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Problem behoben, durch das kurz vor dem Schließen von Andarium hinzugefügte Apps und Dateien manchmal verloren gingen"
+            "value" : "Problem behoben, durch das kurz vor dem Schließen von GraphDarium hinzugefügte Apps und Dateien manchmal verloren gingen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixed apps and files added just before GraphDarium closed sometimes being lost"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se corrigió la pérdida ocasional de aplicaciones y archivos añadidos justo antes de cerrarse Andarium"
+            "value" : "Se corrigió la pérdida ocasional de aplicaciones y archivos añadidos justo antes de cerrarse GraphDarium"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Correction de la perte occasionnelle d’apps et de fichiers ajoutés juste avant la fermeture d’Andarium"
+            "value" : "Correction de la perte occasionnelle d’apps et de fichiers ajoutés juste avant la fermeture d’GraphDarium"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumが閉じる直前に追加したアプリやファイルが失われることがある問題を修正しました"
+            "value" : "GraphDariumが閉じる直前に追加したアプリやファイルが失われることがある問題を修正しました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium이 종료되기 직전에 추가한 앱과 파일이 간혹 손실되는 문제 수정"
+            "value" : "GraphDarium이 종료되기 직전에 추가한 앱과 파일이 간혹 손실되는 문제 수정"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Naprawiono sporadyczną utratę aplikacji i plików dodanych tuż przed zamknięciem Andarium"
+            "value" : "Naprawiono sporadyczną utratę aplikacji i plików dodanych tuż przed zamknięciem GraphDarium"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Corrigida a perda ocasional de apps e arquivos adicionados pouco antes de o Andarium fechar"
+            "value" : "Corrigida a perda ocasional de apps e arquivos adicionados pouco antes de o GraphDarium fechar"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Исправлено: приложения и файлы, добавленные перед самым закрытием Andarium, иногда терялись"
+            "value" : "Исправлено: приложения и файлы, добавленные перед самым закрытием GraphDarium, иногда терялись"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium kapanmadan hemen önce eklenen uygulama ve dosyaların bazen kaybolması sorunu giderildi"
+            "value" : "GraphDarium kapanmadan hemen önce eklenen uygulama ve dosyaların bazen kaybolması sorunu giderildi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виправлено помилку, через яку іноді втрачалися програми й файли, додані безпосередньо перед закриттям Andarium"
+            "value" : "Виправлено помилку, через яку іноді втрачалися програми й файли, додані безпосередньо перед закриттям GraphDarium"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đã sửa lỗi đôi khi mất ứng dụng và tệp được thêm ngay trước khi Andarium đóng"
+            "value" : "Đã sửa lỗi đôi khi mất ứng dụng và tệp được thêm ngay trước khi GraphDarium đóng"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "修复了在Andarium关闭前不久添加的应用和文件有时会丢失的问题"
+            "value" : "修复了在GraphDarium关闭前不久添加的应用和文件有时会丢失的问题"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "修正在Andarium關閉前不久加入的應用程式和檔案有時會遺失的問題"
+            "value" : "修正在GraphDarium關閉前不久加入的應用程式和檔案有時會遺失的問題"
           }
         }
       }
@@ -5261,85 +5309,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم إصلاح انقطاع Wi‑Fi في الجهاز الافتراضي لوقت قصير عند العودة إلى Andarium"
+            "value" : "تم إصلاح انقطاع Wi‑Fi في الجهاز الافتراضي لوقت قصير عند العودة إلى GraphDarium"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Problem behoben, durch das das WLAN der virtuellen Maschine bei der Rückkehr zu Andarium kurz ausfiel"
+            "value" : "Problem behoben, durch das das WLAN der virtuellen Maschine bei der Rückkehr zu GraphDarium kurz ausfiel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixed the virtual machine’s Wi-Fi dropping briefly when you return to GraphDarium"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se corrigió una interrupción breve del Wi-Fi de la máquina virtual al volver a Andarium"
+            "value" : "Se corrigió una interrupción breve del Wi-Fi de la máquina virtual al volver a GraphDarium"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Correction de la brève coupure du Wi-Fi de la machine virtuelle au retour dans Andarium"
+            "value" : "Correction de la brève coupure du Wi-Fi de la machine virtuelle au retour dans GraphDarium"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumに戻ったときに仮想マシンのWi-Fiが一時的に切れる問題を修正しました"
+            "value" : "GraphDariumに戻ったときに仮想マシンのWi-Fiが一時的に切れる問題を修正しました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium으로 돌아올 때 가상 머신의 Wi-Fi가 잠시 끊어지는 문제 수정"
+            "value" : "GraphDarium으로 돌아올 때 가상 머신의 Wi-Fi가 잠시 끊어지는 문제 수정"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Naprawiono chwilowe rozłączanie Wi‑Fi maszyny wirtualnej po powrocie do Andarium"
+            "value" : "Naprawiono chwilowe rozłączanie Wi‑Fi maszyny wirtualnej po powrocie do GraphDarium"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Corrigida a breve queda do Wi-Fi da máquina virtual ao voltar ao Andarium"
+            "value" : "Corrigida a breve queda do Wi-Fi da máquina virtual ao voltar ao GraphDarium"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Исправлено: Wi‑Fi виртуальной машины ненадолго отключался при возвращении в Andarium"
+            "value" : "Исправлено: Wi‑Fi виртуальной машины ненадолго отключался при возвращении в GraphDarium"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium’a döndüğünüzde sanal makinenin Wi-Fi bağlantısının kısa süreliğine kesilmesi sorunu giderildi"
+            "value" : "GraphDarium’a döndüğünüzde sanal makinenin Wi-Fi bağlantısının kısa süreliğine kesilmesi sorunu giderildi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виправлено короткочасне зникнення Wi‑Fi віртуальної машини під час повернення до Andarium"
+            "value" : "Виправлено короткочасне зникнення Wi‑Fi віртуальної машини під час повернення до GraphDarium"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đã sửa lỗi Wi-Fi của máy ảo bị ngắt trong chốc lát khi bạn quay lại Andarium"
+            "value" : "Đã sửa lỗi Wi-Fi của máy ảo bị ngắt trong chốc lát khi bạn quay lại GraphDarium"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "修复了返回Andarium时虚拟机的Wi-Fi短暂断开的问题"
+            "value" : "修复了返回GraphDarium时虚拟机的Wi-Fi短暂断开的问题"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "修正返回Andarium時虛擬機器的Wi-Fi短暫中斷的問題"
+            "value" : "修正返回GraphDarium時虛擬機器的Wi-Fi短暫中斷的問題"
           }
         }
       }
@@ -5706,85 +5760,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعرض الرئيسية الآن تحذيرًا عند تثبيت Andarium من دون إمكانية Increased Memory Limit"
+            "value" : "تعرض الرئيسية الآن تحذيرًا عند تثبيت GraphDarium من دون إمكانية Increased Memory Limit"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Startseite warnt jetzt, wenn Andarium ohne die Berechtigung „Increased Memory Limit“ installiert wurde"
+            "value" : "Die Startseite warnt jetzt, wenn GraphDarium ohne die Berechtigung „Increased Memory Limit“ installiert wurde"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home now warns when GraphDarium was installed without the Increased Memory Limit capability"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inicio ahora avisa si Andarium se instaló sin la capacidad Increased Memory Limit"
+            "value" : "Inicio ahora avisa si GraphDarium se instaló sin la capacidad Increased Memory Limit"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accueil vous avertit désormais si Andarium a été installé sans la fonctionnalité Increased Memory Limit"
+            "value" : "Accueil vous avertit désormais si GraphDarium a été installé sans la fonctionnalité Increased Memory Limit"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Increased Memory Limit機能なしでAndariumがインストールされた場合、“ホーム”に警告が表示されるようになりました"
+            "value" : "Increased Memory Limit機能なしでGraphDariumがインストールされた場合、“ホーム”に警告が表示されるようになりました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이제 Andarium이 Increased Memory Limit 기능 없이 설치된 경우 홈에 경고 표시"
+            "value" : "이제 GraphDarium이 Increased Memory Limit 기능 없이 설치된 경우 홈에 경고 표시"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ekran startowy ostrzega teraz, gdy Andarium zainstalowano bez uprawnienia Increased Memory Limit"
+            "value" : "Ekran startowy ostrzega teraz, gdy GraphDarium zainstalowano bez uprawnienia Increased Memory Limit"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Andarium agora avisa em Início quando foi instalado sem o recurso Increased Memory Limit"
+            "value" : "O GraphDarium agora avisa em Início quando foi instalado sem o recurso Increased Memory Limit"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Главный экран теперь предупреждает, если Andarium установлен без функции Increased Memory Limit"
+            "value" : "Главный экран теперь предупреждает, если GraphDarium установлен без функции Increased Memory Limit"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium, Increased Memory Limit özelliği olmadan yüklendiyse Ana Sayfa artık uyarıyor"
+            "value" : "GraphDarium, Increased Memory Limit özelliği olmadan yüklendiyse Ana Sayfa artık uyarıyor"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Головна сторінка тепер попереджає, якщо Andarium інстальовано без можливості Increased Memory Limit"
+            "value" : "Головна сторінка тепер попереджає, якщо GraphDarium інстальовано без можливості Increased Memory Limit"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trang chủ giờ sẽ cảnh báo khi Andarium được cài đặt mà không có tính năng Increased Memory Limit"
+            "value" : "Trang chủ giờ sẽ cảnh báo khi GraphDarium được cài đặt mà không có tính năng Increased Memory Limit"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "如果安装Andarium时缺少Increased Memory Limit功能，“主页”现在会提示你"
+            "value" : "如果安装GraphDarium时缺少Increased Memory Limit功能，“主页”现在会提示你"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "如果安裝Andarium時缺少Increased Memory Limit功能，「首頁」現在會提示你"
+            "value" : "如果安裝GraphDarium時缺少Increased Memory Limit功能，「首頁」現在會提示你"
           }
         }
       }
@@ -6021,7 +6081,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На одном устройстве может быть несколько систем Android: у каждого профиля свои приложения, учетные записи и файлы. Создавайте и выбирайте профили в разделе «Профили» на главном экране Andarium. Там же находятся и снимки."
+            "value" : "На одном устройстве может быть несколько систем Android: у каждого профиля свои приложения, учетные записи и файлы. Создавайте и выбирайте профили в разделе «Профили» на главном экране GraphDarium. Там же находятся и снимки."
           }
         },
         "tr" : {
@@ -6733,7 +6793,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На главном экране Andarium можно выбрать разрешение экрана виртуальной машины — вплоть до нативного разрешения Вашего экрана."
+            "value" : "На главном экране GraphDarium можно выбрать разрешение экрана виртуальной машины — вплоть до нативного разрешения Вашего экрана."
           }
         },
         "tr" : {
@@ -6822,7 +6882,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На iPhone или iPad с ProMotion Android теперь может работать с частотой 120 Hz: движение плавнее, но расход аккумулятора выше. Функция выключена, пока Вы не включите ее в разделе «Экран» на главном экране Andarium."
+            "value" : "На iPhone или iPad с ProMotion Android теперь может работать с частотой 120 Hz: движение плавнее, но расход аккумулятора выше. Функция выключена, пока Вы не включите ее в разделе «Экран» на главном экране GraphDarium."
           }
         },
         "tr" : {
@@ -7219,85 +7279,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "على iPhone، تدور إشعارات Andarium حسب اتجاه Android"
+            "value" : "على iPhone، تدور إشعارات GraphDarium حسب اتجاه Android"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auf dem iPhone drehen sich die Hinweise von Andarium zusammen mit Android"
+            "value" : "Auf dem iPhone drehen sich die Hinweise von GraphDarium zusammen mit Android"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On iPhone, GraphDarium’s notices rotate with Android"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En iPhone, los avisos de Andarium giran con Android"
+            "value" : "En iPhone, los avisos de GraphDarium giran con Android"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sur iPhone, les avis d’Andarium pivotent avec Android"
+            "value" : "Sur iPhone, les avis d’GraphDarium pivotent avec Android"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhoneで、Andariumの通知がAndroidの向きに合わせて回転するようになりました"
+            "value" : "iPhoneで、GraphDariumの通知がAndroidの向きに合わせて回転するようになりました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone에서 Andarium의 알림이 Android와 함께 회전"
+            "value" : "iPhone에서 GraphDarium의 알림이 Android와 함께 회전"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na iPhonie komunikaty Andarium obracają się razem z Androidem"
+            "value" : "Na iPhonie komunikaty GraphDarium obracają się razem z Androidem"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No iPhone, os avisos do Andarium giram com o Android"
+            "value" : "No iPhone, os avisos do GraphDarium giram com o Android"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На iPhone сообщения Andarium поворачиваются вместе с Android"
+            "value" : "На iPhone сообщения GraphDarium поворачиваются вместе с Android"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone’da Andarium’un uyarıları Android ile birlikte dönüyor"
+            "value" : "iPhone’da GraphDarium’un uyarıları Android ile birlikte dönüyor"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На iPhone повідомлення Andarium повертаються разом з Android"
+            "value" : "На iPhone повідомлення GraphDarium повертаються разом з Android"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trên iPhone, các thông báo của Andarium xoay theo Android"
+            "value" : "Trên iPhone, các thông báo của GraphDarium xoay theo Android"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在iPhone上，Andarium的提示会随Android旋转"
+            "value" : "在iPhone上，GraphDarium的提示会随Android旋转"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在iPhone上，Andarium的提示會隨Android旋轉"
+            "value" : "在iPhone上，GraphDarium的提示會隨Android旋轉"
           }
         }
       }
@@ -7356,7 +7422,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На iPhone вибрация виртуальной машины теперь воспроизводится с помощью Taptic Engine. Ее можно выключить в разделе «Возможности» на главном экране Andarium."
+            "value" : "На iPhone вибрация виртуальной машины теперь воспроизводится с помощью Taptic Engine. Ее можно выключить в разделе «Возможности» на главном экране GraphDarium."
           }
         },
         "tr" : {
@@ -7980,7 +8046,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разрешение и область экрана теперь находятся вместе в разделе «Экран» на главном экране Andarium, а на iPhone или iPad с ProMotion там же есть и 120 Hz."
+            "value" : "Разрешение и область экрана теперь находятся вместе в разделе «Экран» на главном экране GraphDarium, а на iPhone или iPad с ProMotion там же есть и 120 Hz."
           }
         },
         "tr" : {
@@ -8247,7 +8313,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сохраняйте данные виртуальной машины и восстанавливайте их позже с главного экрана Andarium."
+            "value" : "Сохраняйте данные виртуальной машины и восстанавливайте их позже с главного экрана GraphDarium."
           }
         },
         "tr" : {
@@ -8694,7 +8760,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Передавайте геопозицию этого устройства виртуальной машине. Функция выключена, пока Вы не включите ее в разделе «Возможности» на главном экране Andarium."
+            "value" : "Передавайте геопозицию этого устройства виртуальной машине. Функция выключена, пока Вы не включите ее в разделе «Возможности» на главном экране GraphDarium."
           }
         },
         "tr" : {
@@ -9407,7 +9473,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Используйте Face ID или Touch ID, чтобы разблокировать Android и входить в приложения. Включите эту функцию в разделе «Безопасность» на главном экране Andarium."
+            "value" : "Используйте Face ID или Touch ID, чтобы разблокировать Android и входить в приложения. Включите эту функцию в разделе «Безопасность» на главном экране GraphDarium."
           }
         },
         "tr" : {
@@ -9448,85 +9514,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يمكن استخدام «تثبيت APK» لتثبيت تطبيق مصمم لإصدار أقدم بكثير من Android. ويحذر Andarium أولًا من أن التطبيق قد لا يعمل بشكل صحيح."
+            "value" : "يمكن استخدام «تثبيت APK» لتثبيت تطبيق مصمم لإصدار أقدم بكثير من Android. ويحذر GraphDarium أولًا من أن التطبيق قد لا يعمل بشكل صحيح."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Installiere mit „APK installieren“ eine App, die für eine viel ältere Android-Version entwickelt wurde. Andarium warnt dich zuerst, dass die App eventuell nicht richtig funktioniert."
+            "value" : "Installiere mit „APK installieren“ eine App, die für eine viel ältere Android-Version entwickelt wurde. GraphDarium warnt dich zuerst, dass die App eventuell nicht richtig funktioniert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Install APK to install an app built for a much older version of Android. GraphDarium warns you first that the app may not work properly."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa Instalar APK para instalar una aplicación diseñada para una versión mucho más antigua de Android. Andarium te avisa antes de instalarla de que podría no funcionar correctamente."
+            "value" : "Usa Instalar APK para instalar una aplicación diseñada para una versión mucho más antigua de Android. GraphDarium te avisa antes de instalarla de que podría no funcionar correctamente."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilisez « Installer un APK » pour installer une app conçue pour une version d’Android beaucoup plus ancienne. Andarium vous avertit d’abord que l’app risque de ne pas fonctionner correctement."
+            "value" : "Utilisez « Installer un APK » pour installer une app conçue pour une version d’Android beaucoup plus ancienne. GraphDarium vous avertit d’abord que l’app risque de ne pas fonctionner correctement."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“APKをインストール”で、はるかに古いバージョンのAndroid向けに作られたアプリをインストールできます。インストールの前に、正しく動作しない場合があることをAndariumがお知らせします。"
+            "value" : "“APKをインストール”で、はるかに古いバージョンのAndroid向けに作られたアプリをインストールできます。インストールの前に、正しく動作しない場合があることをGraphDariumがお知らせします。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‘APK 설치’를 사용하여 훨씬 오래된 Android 버전용으로 제작된 앱을 설치할 수 있습니다. 앱이 제대로 작동하지 않을 수 있다고 Andarium에서 먼저 경고합니다."
+            "value" : "‘APK 설치’를 사용하여 훨씬 오래된 Android 버전용으로 제작된 앱을 설치할 수 있습니다. 앱이 제대로 작동하지 않을 수 있다고 GraphDarium에서 먼저 경고합니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Użyj opcji Zainstaluj APK, aby zainstalować aplikację utworzoną dla znacznie starszej wersji Androida. Andarium najpierw ostrzega, że może ona nie działać prawidłowo."
+            "value" : "Użyj opcji Zainstaluj APK, aby zainstalować aplikację utworzoną dla znacznie starszej wersji Androida. GraphDarium najpierw ostrzega, że może ona nie działać prawidłowo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use Instalar APK para instalar um app criado para uma versão muito mais antiga do Android. Antes, o Andarium avisa que o app pode não funcionar corretamente."
+            "value" : "Use Instalar APK para instalar um app criado para uma versão muito mais antiga do Android. Antes, o GraphDarium avisa que o app pode não funcionar corretamente."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "С помощью «Установить APK» можно установить приложение, созданное для гораздо более старой версии Android. Andarium сначала предупредит, что оно может работать неправильно."
+            "value" : "С помощью «Установить APK» можно установить приложение, созданное для гораздо более старой версии Android. GraphDarium сначала предупредит, что оно может работать неправильно."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Çok daha eski bir Android sürümü için yapılmış bir uygulamayı yüklemek için “APK yükle” seçeneğini kullanın. Andarium önce uygulamanın düzgün çalışmayabileceği konusunda sizi uyarır."
+            "value" : "Çok daha eski bir Android sürümü için yapılmış bir uygulamayı yüklemek için “APK yükle” seçeneğini kullanın. GraphDarium önce uygulamanın düzgün çalışmayabileceği konusunda sizi uyarır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "За допомогою «Інсталювати APK» можна інсталювати програму, створену для значно старішої версії Android. Спочатку Andarium попередить, що програма може не працювати належним чином."
+            "value" : "За допомогою «Інсталювати APK» можна інсталювати програму, створену для значно старішої версії Android. Спочатку GraphDarium попередить, що програма може не працювати належним чином."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dùng Cài APK để cài ứng dụng dành cho phiên bản Android cũ hơn nhiều. Trước tiên, Andarium sẽ cảnh báo rằng ứng dụng có thể không hoạt động đúng cách."
+            "value" : "Dùng Cài APK để cài ứng dụng dành cho phiên bản Android cũ hơn nhiều. Trước tiên, GraphDarium sẽ cảnh báo rằng ứng dụng có thể không hoạt động đúng cách."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通过“安装APK”安装为非常旧的Android版本开发的应用。安装前，Andarium会提醒你该应用可能无法正常运行。"
+            "value" : "通过“安装APK”安装为非常旧的Android版本开发的应用。安装前，GraphDarium会提醒你该应用可能无法正常运行。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "透過「安裝APK」安裝為非常舊的Android版本所開發的應用程式。安裝前，Andarium會提醒你該應用程式可能無法正常運作。"
+            "value" : "透過「安裝APK」安裝為非常舊的Android版本所開發的應用程式。安裝前，GraphDarium會提醒你該應用程式可能無法正常運作。"
           }
         }
       }
@@ -9674,7 +9746,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Используйте камеры этого устройства в виртуальной машине. Функция выключена, пока Вы не включите ее в разделе «Возможности» на главном экране Andarium."
+            "value" : "Используйте камеры этого устройства в виртуальной машине. Функция выключена, пока Вы не включите ее в разделе «Возможности» на главном экране GraphDarium."
           }
         },
         "tr" : {
@@ -10160,85 +10232,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "عند صدور إصدار أحدث من Andarium، تعرض الرئيسية إشعارًا بذلك مع طريقة التحديث. يتم التحقق مرة واحدة يوميًا، ويمكن إيقاف ذلك من «معلومات»."
+            "value" : "عند صدور إصدار أحدث من GraphDarium، تعرض الرئيسية إشعارًا بذلك مع طريقة التحديث. يتم التحقق مرة واحدة يوميًا، ويمكن إيقاف ذلك من «معلومات»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn eine neuere Version von Andarium verfügbar ist, informiert dich die Startseite und zeigt, wie du aktualisierst. Es wird einmal täglich gesucht. Du kannst dies unter „Info“ deaktivieren."
+            "value" : "Wenn eine neuere Version von GraphDarium verfügbar ist, informiert dich die Startseite und zeigt, wie du aktualisierst. Es wird einmal täglich gesucht. Du kannst dies unter „Info“ deaktivieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When a newer version of GraphDarium is out, Home tells you and shows how to update. It checks once a day, and you can turn it off in Info."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuando hay una versión nueva de Andarium, Inicio te avisa y te muestra cómo actualizar. La búsqueda se realiza una vez al día y puedes desactivarla en Información."
+            "value" : "Cuando hay una versión nueva de GraphDarium, Inicio te avisa y te muestra cómo actualizar. La búsqueda se realiza una vez al día y puedes desactivarla en Información."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorsqu’une version plus récente d’Andarium est disponible, Accueil vous l’indique et vous montre comment effectuer la mise à jour. La vérification a lieu une fois par jour, et vous pouvez la désactiver dans Infos."
+            "value" : "Lorsqu’une version plus récente d’GraphDarium est disponible, Accueil vous l’indique et vous montre comment effectuer la mise à jour. La vérification a lieu une fois par jour, et vous pouvez la désactiver dans Infos."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumの新しいバージョンが公開されると、“ホーム”でお知らせし、アップデート方法を表示します。確認は1日に1回で、“情報”でオフにできます。"
+            "value" : "GraphDariumの新しいバージョンが公開されると、“ホーム”でお知らせし、アップデート方法を表示します。確認は1日に1回で、“情報”でオフにできます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium의 새로운 버전이 출시되면 홈에서 알려 주고 업데이트 방법을 표시합니다. 하루에 한 번 확인하며, 정보에서 끌 수 있습니다."
+            "value" : "GraphDarium의 새로운 버전이 출시되면 홈에서 알려 주고 업데이트 방법을 표시합니다. 하루에 한 번 확인하며, 정보에서 끌 수 있습니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gdy pojawi się nowsza wersja Andarium, ekran startowy poinformuje o tym i pokaże, jak uaktualnić. Andarium sprawdza to raz dziennie, a wyłączysz to w Informacjach."
+            "value" : "Gdy pojawi się nowsza wersja GraphDarium, ekran startowy poinformuje o tym i pokaże, jak uaktualnić. GraphDarium sprawdza to raz dziennie, a wyłączysz to w Informacjach."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando há uma versão mais recente do Andarium, ele avisa em Início e mostra como atualizar. A busca é feita uma vez por dia, e você pode desativá-la em Informações."
+            "value" : "Quando há uma versão mais recente do GraphDarium, ele avisa em Início e mostra como atualizar. A busca é feita uma vez por dia, e você pode desativá-la em Informações."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Когда выходит новая версия Andarium, главный экран сообщает об этом и показывает, как обновиться. Проверка выполняется раз в день, ее можно выключить в разделе «Информация»."
+            "value" : "Когда выходит новая версия GraphDarium, главный экран сообщает об этом и показывает, как обновиться. Проверка выполняется раз в день, ее можно выключить в разделе «Информация»."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium’un daha yeni bir sürümü çıktığında Ana Sayfa bunu bildirir ve nasıl güncelleneceğini gösterir. Günde bir kez denetler; bunu Bilgi bölümünde kapatabilirsiniz."
+            "value" : "GraphDarium’un daha yeni bir sürümü çıktığında Ana Sayfa bunu bildirir ve nasıl güncelleneceğini gösterir. Günde bir kez denetler; bunu Bilgi bölümünde kapatabilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коли виходить новіша версія Andarium, головна сторінка повідомляє про це й показує, як оновити. Перевірка відбувається раз на день, і її можна вимкнути в розділі «Інфо»."
+            "value" : "Коли виходить новіша версія GraphDarium, головна сторінка повідомляє про це й показує, як оновити. Перевірка відбувається раз на день, і її можна вимкнути в розділі «Інфо»."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi có phiên bản Andarium mới hơn, Trang chủ sẽ báo cho bạn và chỉ cách cập nhật. Andarium kiểm tra mỗi ngày một lần, và bạn có thể tắt tính năng này trong Thông tin."
+            "value" : "Khi có phiên bản GraphDarium mới hơn, Trang chủ sẽ báo cho bạn và chỉ cách cập nhật. GraphDarium kiểm tra mỗi ngày một lần, và bạn có thể tắt tính năng này trong Thông tin."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium有新版本时，会在“主页”中提示你并说明如何更新。每天检查一次，可在“信息”中关闭。"
+            "value" : "GraphDarium有新版本时，会在“主页”中提示你并说明如何更新。每天检查一次，可在“信息”中关闭。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium有較新的版本時，會在「首頁」中提示你並說明如何更新。每天檢查一次，可在「資訊」中關閉。"
+            "value" : "GraphDarium有較新的版本時，會在「首頁」中提示你並說明如何更新。每天檢查一次，可在「資訊」中關閉。"
           }
         }
       }

@@ -21,7 +21,7 @@ struct FolderPage: View {
     var body: some View {
         content
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color(.systemGroupedBackground))
+            .background(Color.black)
             .background { FileDateProbe(width: $dateWidth) }
             .onGeometryChange(for: Bool.self) { $0.size.width >= 520 } action: { wide = $0 }
             .navigationTitle(GuestPath.name(of: path))

@@ -1074,85 +1074,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعطل Andarium"
+            "value" : "تعطل GraphDarium"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium ist abgestürzt"
+            "value" : "GraphDarium ist abgestürzt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GraphDarium crashed"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium se cerró inesperadamente"
+            "value" : "GraphDarium se cerró inesperadamente"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium a planté"
+            "value" : "GraphDarium a planté"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumがクラッシュしました"
+            "value" : "GraphDariumがクラッシュしました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium에 충돌이 발생함"
+            "value" : "GraphDarium에 충돌이 발생함"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium uległo awarii"
+            "value" : "GraphDarium uległo awarii"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Andarium falhou"
+            "value" : "O GraphDarium falhou"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сбой в работе Andarium"
+            "value" : "Сбой в работе GraphDarium"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium çöktü"
+            "value" : "GraphDarium çöktü"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Аварійне завершення Andarium"
+            "value" : "Аварійне завершення GraphDarium"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium đã gặp sự cố"
+            "value" : "GraphDarium đã gặp sự cố"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium已崩溃"
+            "value" : "GraphDarium已崩溃"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium已當機"
+            "value" : "GraphDarium已當機"
           }
         }
       }
@@ -1163,85 +1169,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "انتهى عمل Andarium أثناء تشغيل Android."
+            "value" : "انتهى عمل GraphDarium أثناء تشغيل Android."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium wurde beendet, während Android lief."
+            "value" : "GraphDarium wurde beendet, während Android lief."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GraphDarium ended while Android was running."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium se cerró mientras Android estaba en ejecución."
+            "value" : "GraphDarium se cerró mientras Android estaba en ejecución."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium s’est arrêté pendant l’exécution d’Android."
+            "value" : "GraphDarium s’est arrêté pendant l’exécution d’Android."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Androidの実行中にAndariumが終了しました。"
+            "value" : "Androidの実行中にGraphDariumが終了しました。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android가 실행되는 동안 Andarium이 종료되었습니다."
+            "value" : "Android가 실행되는 동안 GraphDarium이 종료되었습니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium zakończyło działanie, gdy Android był uruchomiony."
+            "value" : "GraphDarium zakończyło działanie, gdy Android był uruchomiony."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Andarium foi encerrado enquanto o Android estava em execução."
+            "value" : "O GraphDarium foi encerrado enquanto o Android estava em execução."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Работа Andarium завершилась, когда Android был запущен."
+            "value" : "Работа GraphDarium завершилась, когда Android был запущен."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium, Android çalışırken sonlandı."
+            "value" : "GraphDarium, Android çalışırken sonlandı."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium завершив роботу, поки працював Android."
+            "value" : "GraphDarium завершив роботу, поки працював Android."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium đã dừng khi Android đang chạy."
+            "value" : "GraphDarium đã dừng khi Android đang chạy."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android运行期间，Andarium已结束。"
+            "value" : "Android运行期间，GraphDarium已结束。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android執行期間，Andarium已結束。"
+            "value" : "Android執行期間，GraphDarium已結束。"
           }
         }
       }
@@ -1252,85 +1264,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "توقف Andarium بسبب خطأ خاص به أثناء تشغيل Android."
+            "value" : "توقف GraphDarium بسبب خطأ خاص به أثناء تشغيل Android."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium wurde wegen eines eigenen Fehlers beendet, während Android lief."
+            "value" : "GraphDarium wurde wegen eines eigenen Fehlers beendet, während Android lief."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GraphDarium stopped on an error of its own while Android was running."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium se detuvo debido a un error propio mientras Android estaba en ejecución."
+            "value" : "GraphDarium se detuvo debido a un error propio mientras Android estaba en ejecución."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium s’est arrêté à cause d’une erreur interne pendant l’exécution d’Android."
+            "value" : "GraphDarium s’est arrêté à cause d’une erreur interne pendant l’exécution d’Android."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Androidの実行中に、Andarium自身のエラーで停止しました。"
+            "value" : "Androidの実行中に、GraphDarium自身のエラーで停止しました。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android가 실행되는 동안 Andarium이 자체 오류로 중단되었습니다."
+            "value" : "Android가 실행되는 동안 GraphDarium이 자체 오류로 중단되었습니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium zatrzymało się z powodu własnego błędu, gdy Android był uruchomiony."
+            "value" : "GraphDarium zatrzymało się z powodu własnego błędu, gdy Android był uruchomiony."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Andarium parou por um erro próprio enquanto o Android estava em execução."
+            "value" : "O GraphDarium parou por um erro próprio enquanto o Android estava em execução."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Работа Andarium прервалась из‑за его собственной ошибки, когда Android был запущен."
+            "value" : "Работа GraphDarium прервалась из‑за его собственной ошибки, когда Android был запущен."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium, Android çalışırken kendi hatası nedeniyle durdu."
+            "value" : "GraphDarium, Android çalışırken kendi hatası nedeniyle durdu."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium зупинився через власну помилку, поки працював Android."
+            "value" : "GraphDarium зупинився через власну помилку, поки працював Android."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium đã dừng do lỗi của chính ứng dụng khi Android đang chạy."
+            "value" : "GraphDarium đã dừng do lỗi của chính ứng dụng khi Android đang chạy."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android运行期间，Andarium因自身错误而停止。"
+            "value" : "Android运行期间，GraphDarium因自身错误而停止。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android執行期間，Andarium因自身錯誤而停止。"
+            "value" : "Android執行期間，GraphDarium因自身錯誤而停止。"
           }
         }
       }
@@ -1341,85 +1359,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "توقف Andarium بسبب خطأ خاص به أثناء تشغيل Android. يساعد إرسال الملاحظات في إصلاح هذا الخطأ."
+            "value" : "توقف GraphDarium بسبب خطأ خاص به أثناء تشغيل Android. يساعد إرسال الملاحظات في إصلاح هذا الخطأ."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium wurde wegen eines eigenen Fehlers beendet, während Android lief. Dein Feedback hilft, den Fehler zu beheben."
+            "value" : "GraphDarium wurde wegen eines eigenen Fehlers beendet, während Android lief. Dein Feedback hilft, den Fehler zu beheben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GraphDarium stopped on an error of its own while Android was running. Sending feedback helps fix it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium se detuvo debido a un error propio mientras Android estaba en ejecución. Enviar comentarios ayuda a solucionarlo."
+            "value" : "GraphDarium se detuvo debido a un error propio mientras Android estaba en ejecución. Enviar comentarios ayuda a solucionarlo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium s’est arrêté à cause d’une erreur interne pendant l’exécution d’Android. Envoyer des commentaires aide à corriger cette erreur."
+            "value" : "GraphDarium s’est arrêté à cause d’une erreur interne pendant l’exécution d’Android. Envoyer des commentaires aide à corriger cette erreur."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Androidの実行中に、Andarium自身のエラーで停止しました。フィードバックを送信すると、問題の修正に役立ちます。"
+            "value" : "Androidの実行中に、GraphDarium自身のエラーで停止しました。フィードバックを送信すると、問題の修正に役立ちます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android가 실행되는 동안 Andarium이 자체 오류로 중단되었습니다. 피드백을 보내면 문제를 해결하는 데 도움이 됩니다."
+            "value" : "Android가 실행되는 동안 GraphDarium이 자체 오류로 중단되었습니다. 피드백을 보내면 문제를 해결하는 데 도움이 됩니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium zatrzymało się z powodu własnego błędu, gdy Android był uruchomiony. Wysłanie opinii pomaga naprawić ten błąd."
+            "value" : "GraphDarium zatrzymało się z powodu własnego błędu, gdy Android był uruchomiony. Wysłanie opinii pomaga naprawić ten błąd."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Andarium parou por um erro próprio enquanto o Android estava em execução. Enviar feedback ajuda a corrigir o problema."
+            "value" : "O GraphDarium parou por um erro próprio enquanto o Android estava em execução. Enviar feedback ajuda a corrigir o problema."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Работа Andarium прервалась из‑за его собственной ошибки, когда Android был запущен. Ваш отзыв поможет исправить эту ошибку."
+            "value" : "Работа GraphDarium прервалась из‑за его собственной ошибки, когда Android был запущен. Ваш отзыв поможет исправить эту ошибку."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium, Android çalışırken kendi hatası nedeniyle durdu. Geri bildirim göndermek bu hatanın giderilmesine yardımcı olur."
+            "value" : "GraphDarium, Android çalışırken kendi hatası nedeniyle durdu. Geri bildirim göndermek bu hatanın giderilmesine yardımcı olur."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium зупинився через власну помилку, поки працював Android. Ваш відгук допоможе виправити цю помилку."
+            "value" : "GraphDarium зупинився через власну помилку, поки працював Android. Ваш відгук допоможе виправити цю помилку."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium đã dừng do lỗi của chính ứng dụng khi Android đang chạy. Gửi phản hồi sẽ giúp khắc phục lỗi này."
+            "value" : "GraphDarium đã dừng do lỗi của chính ứng dụng khi Android đang chạy. Gửi phản hồi sẽ giúp khắc phục lỗi này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android运行期间，Andarium因自身错误而停止。发送反馈有助于修复此问题。"
+            "value" : "Android运行期间，GraphDarium因自身错误而停止。发送反馈有助于修复此问题。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android執行期間，Andarium因自身錯誤而停止。傳送回饋有助於修正此問題。"
+            "value" : "Android執行期間，GraphDarium因自身錯誤而停止。傳送回饋有助於修正此問題。"
           }
         }
       }
@@ -1430,85 +1454,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "توقف Andarium بشكل غير متوقع"
+            "value" : "توقف GraphDarium بشكل غير متوقع"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium wurde unerwartet beendet"
+            "value" : "GraphDarium wurde unerwartet beendet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GraphDarium stopped unexpectedly"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium se detuvo inesperadamente"
+            "value" : "GraphDarium se detuvo inesperadamente"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium s’est arrêté de manière inattendue"
+            "value" : "GraphDarium s’est arrêté de manière inattendue"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumが予期せず停止しました"
+            "value" : "GraphDariumが予期せず停止しました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium이 예기치 않게 중단됨"
+            "value" : "GraphDarium이 예기치 않게 중단됨"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium nieoczekiwanie się zatrzymało"
+            "value" : "GraphDarium nieoczekiwanie się zatrzymało"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Andarium parou inesperadamente"
+            "value" : "O GraphDarium parou inesperadamente"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Работа Andarium неожиданно завершилась"
+            "value" : "Работа GraphDarium неожиданно завершилась"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium beklenmedik şekilde durdu"
+            "value" : "GraphDarium beklenmedik şekilde durdu"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium несподівано зупинився"
+            "value" : "GraphDarium несподівано зупинився"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium đã dừng bất ngờ"
+            "value" : "GraphDarium đã dừng bất ngờ"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium意外停止"
+            "value" : "GraphDarium意外停止"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium意外停止"
+            "value" : "GraphDarium意外停止"
           }
         }
       }
@@ -1784,85 +1814,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يحصل Android على ذاكرة أقل، وقد يغلق iOS تطبيق Andarium بشكل متكرر أكثر. يمكن لحساب Apple المجاني الاحتفاظ بهذه الإمكانية."
+            "value" : "يحصل Android على ذاكرة أقل، وقد يغلق iOS تطبيق GraphDarium بشكل متكرر أكثر. يمكن لحساب Apple المجاني الاحتفاظ بهذه الإمكانية."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android erhält weniger Arbeitsspeicher und iOS schließt Andarium eventuell häufiger. Mit einem kostenlosen Apple Account kann diese Berechtigung beibehalten werden."
+            "value" : "Android erhält weniger Arbeitsspeicher und iOS schließt GraphDarium eventuell häufiger. Mit einem kostenlosen Apple Account kann diese Berechtigung beibehalten werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android gets less memory, and iOS may close GraphDarium more often. A free Apple Account can keep this capability."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android tiene menos memoria e iOS puede cerrar Andarium más a menudo. Una cuenta de Apple gratuita lo admite."
+            "value" : "Android tiene menos memoria e iOS puede cerrar GraphDarium más a menudo. Una cuenta de Apple gratuita lo admite."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android reçoit moins de mémoire, et iOS peut fermer Andarium plus souvent. Un compte Apple gratuit permet de conserver cette fonctionnalité."
+            "value" : "Android reçoit moins de mémoire, et iOS peut fermer GraphDarium plus souvent. Un compte Apple gratuit permet de conserver cette fonctionnalité."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Androidが使えるメモリが少なくなり、iOSがAndariumを終了することが増えます。無料のAppleアカウントでも、この機能を維持できます。"
+            "value" : "Androidが使えるメモリが少なくなり、iOSがGraphDariumを終了することが増えます。無料のAppleアカウントでも、この機能を維持できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android에서 사용할 수 있는 메모리가 줄어들고 iOS가 Andarium을 더 자주 종료할 수 있습니다. 무료 Apple 계정으로도 이 기능을 유지할 수 있습니다."
+            "value" : "Android에서 사용할 수 있는 메모리가 줄어들고 iOS가 GraphDarium을 더 자주 종료할 수 있습니다. 무료 Apple 계정으로도 이 기능을 유지할 수 있습니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android dostaje mniej pamięci, a iOS może częściej zamykać Andarium. To uprawnienie można zachować nawet z bezpłatnym kontem Apple."
+            "value" : "Android dostaje mniej pamięci, a iOS może częściej zamykać GraphDarium. To uprawnienie można zachować nawet z bezpłatnym kontem Apple."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Android recebe menos memória, e o iOS pode fechar o Andarium com mais frequência. Uma Conta Apple gratuita pode manter este recurso."
+            "value" : "O Android recebe menos memória, e o iOS pode fechar o GraphDarium com mais frequência. Uma Conta Apple gratuita pode manter este recurso."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android получает меньше памяти, а iOS может чаще закрывать Andarium. Эту функцию можно сохранить и с бесплатным Аккаунтом Apple."
+            "value" : "Android получает меньше памяти, а iOS может чаще закрывать GraphDarium. Эту функцию можно сохранить и с бесплатным Аккаунтом Apple."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android daha az bellek alır ve iOS, Andarium’u daha sık kapatabilir. Bu özellik ücretsiz bir Apple Hesabı ile korunabilir."
+            "value" : "Android daha az bellek alır ve iOS, GraphDarium’u daha sık kapatabilir. Bu özellik ücretsiz bir Apple Hesabı ile korunabilir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android отримує менше памʼяті, а iOS може частіше закривати Andarium. Цю можливість можна зберегти з безкоштовним обліковим записом Apple."
+            "value" : "Android отримує менше памʼяті, а iOS може частіше закривати GraphDarium. Цю можливість можна зберегти з безкоштовним обліковим записом Apple."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android nhận được ít bộ nhớ hơn và iOS có thể đóng Andarium thường xuyên hơn. Tài khoản Apple miễn phí vẫn có thể giữ tính năng này."
+            "value" : "Android nhận được ít bộ nhớ hơn và iOS có thể đóng GraphDarium thường xuyên hơn. Tài khoản Apple miễn phí vẫn có thể giữ tính năng này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android可用的内存会变少，iOS也可能更常关闭Andarium。免费的Apple账户也能保留此功能。"
+            "value" : "Android可用的内存会变少，iOS也可能更常关闭GraphDarium。免费的Apple账户也能保留此功能。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android可用的記憶體會變少，iOS也可能更常關閉Andarium。免費的Apple帳號也能保留此功能。"
+            "value" : "Android可用的記憶體會變少，iOS也可能更常關閉GraphDarium。免費的Apple帳號也能保留此功能。"
           }
         }
       }
@@ -2050,85 +2086,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "قد يحصل Android على ذاكرة أقل أو يتعذر بدؤه. يلزم تحديث Andarium من AltStore PAL."
+            "value" : "قد يحصل Android على ذاكرة أقل أو يتعذر بدؤه. يلزم تحديث GraphDarium من AltStore PAL."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android erhält eventuell weniger Arbeitsspeicher oder startet nicht. Aktualisiere Andarium in AltStore PAL."
+            "value" : "Android erhält eventuell weniger Arbeitsspeicher oder startet nicht. Aktualisiere GraphDarium in AltStore PAL."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android may get less memory or fail to start. Update GraphDarium in AltStore PAL."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es posible que Android tenga menos memoria o que no se inicie. Actualiza Andarium en AltStore PAL."
+            "value" : "Es posible que Android tenga menos memoria o que no se inicie. Actualiza GraphDarium en AltStore PAL."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android risque de recevoir moins de mémoire ou de ne pas démarrer. Mettez à jour Andarium dans AltStore PAL."
+            "value" : "Android risque de recevoir moins de mémoire ou de ne pas démarrer. Mettez à jour GraphDarium dans AltStore PAL."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Androidが使えるメモリが少なくなったり、Androidが起動しなかったりすることがあります。AltStore PALでAndariumをアップデートしてください。"
+            "value" : "Androidが使えるメモリが少なくなったり、Androidが起動しなかったりすることがあります。AltStore PALでGraphDariumをアップデートしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android에서 사용할 수 있는 메모리가 줄어들거나 Android가 시작되지 않을 수 있습니다. AltStore PAL에서 Andarium을 업데이트하십시오."
+            "value" : "Android에서 사용할 수 있는 메모리가 줄어들거나 Android가 시작되지 않을 수 있습니다. AltStore PAL에서 GraphDarium을 업데이트하십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android może dostać mniej pamięci lub się nie uruchomić. Uaktualnij Andarium w AltStore PAL."
+            "value" : "Android może dostać mniej pamięci lub się nie uruchomić. Uaktualnij GraphDarium w AltStore PAL."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Android pode receber menos memória ou não iniciar. Atualize o Andarium no AltStore PAL."
+            "value" : "O Android pode receber menos memória ou não iniciar. Atualize o GraphDarium no AltStore PAL."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android может получить меньше памяти или не запуститься. Обновите Andarium в AltStore PAL."
+            "value" : "Android может получить меньше памяти или не запуститься. Обновите GraphDarium в AltStore PAL."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android daha az bellek alabilir veya başlamayabilir. Andarium’u AltStore PAL üzerinden güncelleyin."
+            "value" : "Android daha az bellek alabilir veya başlamayabilir. GraphDarium’u AltStore PAL üzerinden güncelleyin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android може отримати менше памʼяті або не запуститися. Оновіть Andarium в AltStore PAL."
+            "value" : "Android може отримати менше памʼяті або не запуститися. Оновіть GraphDarium в AltStore PAL."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android có thể nhận được ít bộ nhớ hơn hoặc không khởi động được. Hãy cập nhật Andarium trong AltStore PAL."
+            "value" : "Android có thể nhận được ít bộ nhớ hơn hoặc không khởi động được. Hãy cập nhật GraphDarium trong AltStore PAL."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android可能获得较少内存，或者无法启动。请在AltStore PAL中更新Andarium。"
+            "value" : "Android可能获得较少内存，或者无法启动。请在AltStore PAL中更新GraphDarium。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android可能獲得較少記憶體，或者無法啟動。請在AltStore PAL中更新Andarium。"
+            "value" : "Android可能獲得較少記憶體，或者無法啟動。請在AltStore PAL中更新GraphDarium。"
           }
         }
       }
@@ -2938,85 +2980,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أنهت نواة Android تطبيق Andarium."
+            "value" : "أنهت نواة Android تطبيق GraphDarium."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Kernel von Android hat Andarium beendet."
+            "value" : "Der Kernel von Android hat GraphDarium beendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android’s kernel ended GraphDarium."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El núcleo de Android cerró Andarium."
+            "value" : "El núcleo de Android cerró GraphDarium."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le noyau d’Android a mis fin à Andarium."
+            "value" : "Le noyau d’Android a mis fin à GraphDarium."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AndroidのカーネルがAndariumを終了しました。"
+            "value" : "AndroidのカーネルがGraphDariumを終了しました。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android 커널이 Andarium을 종료했습니다."
+            "value" : "Android 커널이 GraphDarium을 종료했습니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jądro Androida zakończyło działanie Andarium."
+            "value" : "Jądro Androida zakończyło działanie GraphDarium."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O kernel do Android encerrou o Andarium."
+            "value" : "O kernel do Android encerrou o GraphDarium."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ядро Android завершило работу Andarium."
+            "value" : "Ядро Android завершило работу GraphDarium."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android’in çekirdeği Andarium’u sonlandırdı."
+            "value" : "Android’in çekirdeği GraphDarium’u sonlandırdı."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ядро Android завершило роботу Andarium."
+            "value" : "Ядро Android завершило роботу GraphDarium."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nhân của Android đã đóng Andarium."
+            "value" : "Nhân của Android đã đóng GraphDarium."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android的内核结束了Andarium。"
+            "value" : "Android的内核结束了GraphDarium。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android的核心結束了Andarium。"
+            "value" : "Android的核心結束了GraphDarium。"
           }
         }
       }
@@ -3607,7 +3655,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Есть в настройках Andarium, пока виртуальная машина работает"
+            "value" : "Есть в настройках GraphDarium, пока виртуальная машина работает"
           }
         },
         "tr" : {
@@ -4097,85 +4145,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أنهى iOS تطبيق Andarium"
+            "value" : "أنهى iOS تطبيق GraphDarium"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS hat Andarium beendet"
+            "value" : "iOS hat GraphDarium beendet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS ended GraphDarium"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS cerró Andarium"
+            "value" : "iOS cerró GraphDarium"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS a mis fin à Andarium"
+            "value" : "iOS a mis fin à GraphDarium"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOSがAndariumを終了しました"
+            "value" : "iOSがGraphDariumを終了しました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS가 Andarium을 종료함"
+            "value" : "iOS가 GraphDarium을 종료함"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "System iOS zakończył działanie Andarium"
+            "value" : "System iOS zakończył działanie GraphDarium"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O iOS encerrou o Andarium"
+            "value" : "O iOS encerrou o GraphDarium"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS завершила работу Andarium"
+            "value" : "iOS завершила работу GraphDarium"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS, Andarium’u sonlandırdı"
+            "value" : "iOS, GraphDarium’u sonlandırdı"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS завершила роботу Andarium"
+            "value" : "iOS завершила роботу GraphDarium"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS đã đóng Andarium"
+            "value" : "iOS đã đóng GraphDarium"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS结束了Andarium"
+            "value" : "iOS结束了GraphDarium"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS結束了Andarium"
+            "value" : "iOS結束了GraphDarium"
           }
         }
       }
@@ -4185,85 +4239,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "من المحتمل أن يغلق iOS تطبيق Andarium عند تجاوز ⁨%@⁩."
+            "value" : "من المحتمل أن يغلق iOS تطبيق GraphDarium عند تجاوز ⁨%@⁩."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bei mehr als %@ schließt iOS Andarium wahrscheinlich."
+            "value" : "Bei mehr als %@ schließt iOS GraphDarium wahrscheinlich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS is likely to close GraphDarium above %@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es probable que iOS cierre Andarium por encima de %@."
+            "value" : "Es probable que iOS cierre GraphDarium por encima de %@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS risque fort de fermer Andarium au-dessus de %@."
+            "value" : "iOS risque fort de fermer GraphDarium au-dessus de %@."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@を超えると、iOSによってAndariumが終了される可能性が高くなります。"
+            "value" : "%@を超えると、iOSによってGraphDariumが終了される可能性が高くなります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 초과 시 iOS가 Andarium을 종료할 가능성이 높습니다."
+            "value" : "%@ 초과 시 iOS가 GraphDarium을 종료할 가능성이 높습니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Powyżej %@ iOS prawdopodobnie zamknie Andarium."
+            "value" : "Powyżej %@ iOS prawdopodobnie zamknie GraphDarium."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "É provável que o iOS feche o Andarium acima de %@."
+            "value" : "É provável que o iOS feche o GraphDarium acima de %@."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если памяти больше %@, iOS, скорее всего, закроет Andarium."
+            "value" : "Если памяти больше %@, iOS, скорее всего, закроет GraphDarium."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS, %@ değerinin üzerinde Andarium’u büyük olasılıkla kapatır."
+            "value" : "iOS, %@ değerinin üzerinde GraphDarium’u büyük olasılıkla kapatır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Якщо вибрати понад %@, iOS, імовірно, закриватиме Andarium."
+            "value" : "Якщо вибрати понад %@, iOS, імовірно, закриватиме GraphDarium."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS rất có thể sẽ đóng Andarium khi vượt quá %@."
+            "value" : "iOS rất có thể sẽ đóng GraphDarium khi vượt quá %@."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "超过%@时，iOS很可能会关闭Andarium。"
+            "value" : "超过%@时，iOS很可能会关闭GraphDarium。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "超過%@時，iOS很可能會關閉Andarium。"
+            "value" : "超過%@時，iOS很可能會關閉GraphDarium。"
           }
         }
       }
@@ -4274,85 +4334,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "قد يغلق iOS تطبيق Andarium. يمكن خفض الذاكرة إلى ⁨%@⁩ أو أقل من «تعديل» ضمن «الجهاز الافتراضي»."
+            "value" : "قد يغلق iOS تطبيق GraphDarium. يمكن خفض الذاكرة إلى ⁨%@⁩ أو أقل من «تعديل» ضمن «الجهاز الافتراضي»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS schließt Andarium möglicherweise. Verringere den Arbeitsspeicher mit „Bearbeiten“ unter „Virtuelle Maschine“ auf höchstens %@."
+            "value" : "iOS schließt GraphDarium möglicherweise. Verringere den Arbeitsspeicher mit „Bearbeiten“ unter „Virtuelle Maschine“ auf höchstens %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS may close GraphDarium. Lower memory to %@ or less with Edit under Virtual machine."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS puede cerrar Andarium. Reduce la memoria a %@ o menos en Máquina virtual › Editar."
+            "value" : "iOS puede cerrar GraphDarium. Reduce la memoria a %@ o menos en Máquina virtual › Editar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS peut fermer Andarium. Réduisez la mémoire à %@ ou moins avec Modifier sous Machine virtuelle."
+            "value" : "iOS peut fermer GraphDarium. Réduisez la mémoire à %@ ou moins avec Modifier sous Machine virtuelle."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOSによってAndariumが終了されることがあります。“仮想マシン”の“編集”でメモリを%@以下に下げてください。"
+            "value" : "iOSによってGraphDariumが終了されることがあります。“仮想マシン”の“編集”でメモリを%@以下に下げてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS가 Andarium을 종료할 수 있습니다. ‘가상 머신’ 아래의 ‘편집’에서 메모리를 %@ 이하로 줄이십시오."
+            "value" : "iOS가 GraphDarium을 종료할 수 있습니다. ‘가상 머신’ 아래의 ‘편집’에서 메모리를 %@ 이하로 줄이십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS może zamknąć Andarium. Zmniejsz pamięć do %@ lub mniej przyciskiem Edytuj w sekcji Maszyna wirtualna."
+            "value" : "iOS może zamknąć GraphDarium. Zmniejsz pamięć do %@ lub mniej przyciskiem Edytuj w sekcji Maszyna wirtualna."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O iOS pode fechar o Andarium. Diminua a memória para %@ ou menos com Editar em Máquina virtual."
+            "value" : "O iOS pode fechar o GraphDarium. Diminua a memória para %@ ou menos com Editar em Máquina virtual."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS может закрыть Andarium. Уменьшите память до %@ или меньше кнопкой «Изменить» в разделе «Виртуальная машина»."
+            "value" : "iOS может закрыть GraphDarium. Уменьшите память до %@ или меньше кнопкой «Изменить» в разделе «Виртуальная машина»."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS, Andarium’u kapatabilir. Sanal makine bölümündeki “Düzenle” ile belleği %@ veya daha aza düşürün."
+            "value" : "iOS, GraphDarium’u kapatabilir. Sanal makine bölümündeki “Düzenle” ile belleği %@ veya daha aza düşürün."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS може закрити Andarium. Зменште памʼять до %@ або менше кнопкою «Редагувати» в розділі «Віртуальна машина»."
+            "value" : "iOS може закрити GraphDarium. Зменште памʼять до %@ або менше кнопкою «Редагувати» в розділі «Віртуальна машина»."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS có thể đóng Andarium. Hãy giảm bộ nhớ xuống %@ hoặc thấp hơn bằng nút Sửa trong mục Máy ảo."
+            "value" : "iOS có thể đóng GraphDarium. Hãy giảm bộ nhớ xuống %@ hoặc thấp hơn bằng nút Sửa trong mục Máy ảo."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS可能会关闭Andarium。请使用“虚拟机”下的“编辑”将内存降至%@或更低。"
+            "value" : "iOS可能会关闭GraphDarium。请使用“虚拟机”下的“编辑”将内存降至%@或更低。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS可能會關閉Andarium。請使用「虛擬機器」下的「編輯」將記憶體降至%@或更低。"
+            "value" : "iOS可能會關閉GraphDarium。請使用「虛擬機器」下的「編輯」將記憶體降至%@或更低。"
           }
         }
       }
@@ -4458,19 +4524,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sie konnte nicht gestartet werden (Andarium wurde ohne „%@“ installiert)"
+            "value" : "Sie konnte nicht gestartet werden (GraphDarium wurde ohne „%@“ installiert)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "no se pudo iniciar (Andarium se instaló sin %@)"
+            "value" : "no se pudo iniciar (GraphDarium se instaló sin %@)"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "elle n’a pas pu démarrer (Andarium installé sans %@)"
+            "value" : "elle n’a pas pu démarrer (GraphDarium installé sans %@)"
           }
         },
         "ja" : {
@@ -4488,7 +4554,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "nie można było jej uruchomić (Andarium zainstalowano bez %@)"
+            "value" : "nie można było jej uruchomić (GraphDarium zainstalowano bez %@)"
           }
         },
         "pt-BR" : {
@@ -4717,85 +4783,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم تشغيل الجهاز الافتراضي آخر مرة بإصدار أحدث من Andarium. يمكن تثبيت إصدار أحدث، أو مسح الجهاز الافتراضي للبدء من جديد."
+            "value" : "تم تشغيل الجهاز الافتراضي آخر مرة بإصدار أحدث من GraphDarium. يمكن تثبيت إصدار أحدث، أو مسح الجهاز الافتراضي للبدء من جديد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sie lief zuletzt mit einer neueren Version von Andarium. Installiere eine neuere Version oder lösche die virtuelle Maschine, um neu zu beginnen."
+            "value" : "Sie lief zuletzt mit einer neueren Version von GraphDarium. Installiere eine neuere Version oder lösche die virtuelle Maschine, um neu zu beginnen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It last ran with a newer GraphDarium. Install a newer version, or erase the virtual machine to start over."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La última vez, la máquina virtual se ejecutó con una versión más reciente de Andarium. Instala una versión más reciente o borra la máquina virtual para empezar de nuevo."
+            "value" : "La última vez, la máquina virtual se ejecutó con una versión más reciente de GraphDarium. Instala una versión más reciente o borra la máquina virtual para empezar de nuevo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elle a été exécutée pour la dernière fois avec une version plus récente d’Andarium. Installez une version plus récente, ou effacez la machine virtuelle pour repartir de zéro."
+            "value" : "Elle a été exécutée pour la dernière fois avec une version plus récente d’GraphDarium. Installez une version plus récente, ou effacez la machine virtuelle pour repartir de zéro."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "前回は新しいバージョンのAndariumで起動されています。新しいバージョンをインストールするか、仮想マシンを消去して最初からやり直してください。"
+            "value" : "前回は新しいバージョンのGraphDariumで起動されています。新しいバージョンをインストールするか、仮想マシンを消去して最初からやり直してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "마지막으로 더 최신 버전의 Andarium에서 실행되었습니다. 더 최신 버전을 설치하거나, 가상 머신을 지우고 처음부터 시작하십시오."
+            "value" : "마지막으로 더 최신 버전의 GraphDarium에서 실행되었습니다. 더 최신 버전을 설치하거나, 가상 머신을 지우고 처음부터 시작하십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ostatnio działała w nowszej wersji Andarium. Zainstaluj nowszą wersję lub wymaż maszynę wirtualną, aby zacząć od nowa."
+            "value" : "Ostatnio działała w nowszej wersji GraphDarium. Zainstaluj nowszą wersję lub wymaż maszynę wirtualną, aby zacząć od nowa."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ela foi executada pela última vez com um Andarium mais recente. Instale uma versão mais recente ou apague a máquina virtual para começar do zero."
+            "value" : "Ela foi executada pela última vez com um GraphDarium mais recente. Instale uma versão mais recente ou apague a máquina virtual para começar do zero."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В последний раз она запускалась в более новой версии Andarium. Установите более новую версию или сотрите виртуальную машину, чтобы начать заново."
+            "value" : "В последний раз она запускалась в более новой версии GraphDarium. Установите более новую версию или сотрите виртуальную машину, чтобы начать заново."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En son daha yeni bir Andarium ile çalıştı. Daha yeni bir sürüm yükleyin veya baştan başlamak için sanal makineyi silin."
+            "value" : "En son daha yeni bir GraphDarium ile çalıştı. Daha yeni bir sürüm yükleyin veya baştan başlamak için sanal makineyi silin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Востаннє вона працювала з новішою версією Andarium. Інсталюйте новішу версію або зітріть віртуальну машину, щоб почати спочатку."
+            "value" : "Востаннє вона працювала з новішою версією GraphDarium. Інсталюйте новішу версію або зітріть віртуальну машину, щоб почати спочатку."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lần gần nhất, máy ảo chạy với phiên bản Andarium mới hơn. Hãy cài đặt phiên bản mới hơn hoặc xóa máy ảo để bắt đầu lại."
+            "value" : "Lần gần nhất, máy ảo chạy với phiên bản GraphDarium mới hơn. Hãy cài đặt phiên bản mới hơn hoặc xóa máy ảo để bắt đầu lại."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它上次是用更高版本的Andarium启动的。请安装更高版本，或抹掉虚拟机以重新开始。"
+            "value" : "它上次是用更高版本的GraphDarium启动的。请安装更高版本，或抹掉虚拟机以重新开始。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它上次是以較新版本的Andarium啟動。請安裝較新的版本，或清除虛擬機器以重新開始。"
+            "value" : "它上次是以較新版本的GraphDarium啟動。請安裝較新的版本，或清除虛擬機器以重新開始。"
           }
         }
       }
@@ -4894,85 +4966,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تتطلب بياناته إصدارًا أحدث من Andarium. يمكن مسح الجهاز الافتراضي للبدء من جديد بهذا الإصدار."
+            "value" : "تتطلب بياناته إصدارًا أحدث من GraphDarium. يمكن مسح الجهاز الافتراضي للبدء من جديد بهذا الإصدار."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ihre Daten erfordern eine neuere Version von Andarium. Lösche die virtuelle Maschine, um mit dieser Version neu zu beginnen."
+            "value" : "Ihre Daten erfordern eine neuere Version von GraphDarium. Lösche die virtuelle Maschine, um mit dieser Version neu zu beginnen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Its data needs a newer GraphDarium. Erase the virtual machine to start over with this one."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los datos requieren una versión más reciente de Andarium. Borra la máquina virtual para empezar de nuevo con esta versión."
+            "value" : "Los datos requieren una versión más reciente de GraphDarium. Borra la máquina virtual para empezar de nuevo con esta versión."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ses données nécessitent une version plus récente d’Andarium. Effacez la machine virtuelle pour repartir de zéro avec celle-ci."
+            "value" : "Ses données nécessitent une version plus récente d’GraphDarium. Effacez la machine virtuelle pour repartir de zéro avec celle-ci."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "データには新しいバージョンのAndariumが必要です。このバージョンで使うには、仮想マシンを消去して最初からやり直してください。"
+            "value" : "データには新しいバージョンのGraphDariumが必要です。このバージョンで使うには、仮想マシンを消去して最初からやり直してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 데이터에는 더 최신 버전의 Andarium이 필요합니다. 이 버전으로 처음부터 시작하려면 가상 머신을 지우십시오."
+            "value" : "이 데이터에는 더 최신 버전의 GraphDarium이 필요합니다. 이 버전으로 처음부터 시작하려면 가상 머신을 지우십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jej dane wymagają nowszej wersji Andarium. Wymaż maszynę wirtualną, aby zacząć od nowa w tej wersji."
+            "value" : "Jej dane wymagają nowszej wersji GraphDarium. Wymaż maszynę wirtualną, aby zacząć od nowa w tej wersji."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os dados dela requerem um Andarium mais recente. Apague a máquina virtual para começar do zero com este."
+            "value" : "Os dados dela requerem um GraphDarium mais recente. Apague a máquina virtual para começar do zero com este."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для ее данных нужна более новая версия Andarium. Сотрите виртуальную машину, чтобы начать заново с этой версией."
+            "value" : "Для ее данных нужна более новая версия GraphDarium. Сотрите виртуальную машину, чтобы начать заново с этой версией."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verileri daha yeni bir Andarium gerektiriyor. Bu sürümle baştan başlamak için sanal makineyi silin."
+            "value" : "Verileri daha yeni bir GraphDarium gerektiriyor. Bu sürümle baştan başlamak için sanal makineyi silin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для її даних потрібна новіша версія Andarium. Зітріть віртуальну машину, щоб почати спочатку з цією версією."
+            "value" : "Для її даних потрібна новіша версія GraphDarium. Зітріть віртуальну машину, щоб почати спочатку з цією версією."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dữ liệu của máy ảo cần Andarium mới hơn. Hãy xóa máy ảo để bắt đầu lại với phiên bản này."
+            "value" : "Dữ liệu của máy ảo cần GraphDarium mới hơn. Hãy xóa máy ảo để bắt đầu lại với phiên bản này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "其数据需要更高版本的Andarium。请抹掉虚拟机，以便用此版本重新开始。"
+            "value" : "其数据需要更高版本的GraphDarium。请抹掉虚拟机，以便用此版本重新开始。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "其資料需要較新版本的Andarium。請清除虛擬機器，以便用此版本重新開始。"
+            "value" : "其資料需要較新版本的GraphDarium。請清除虛擬機器，以便用此版本重新開始。"
           }
         }
       }
@@ -4994,7 +5072,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los archivos de la máquina virtual no coinciden con esta versión de Andarium. Borra la máquina virtual para empezar de nuevo."
+            "value" : "Los archivos de la máquina virtual no coinciden con esta versión de GraphDarium. Borra la máquina virtual para empezar de nuevo."
           }
         },
         "fr" : {
@@ -6875,85 +6953,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "التطبيق الذي يشغّل Andarium لا يتضمن هذه الإمكانية، لذا لا يوجد متسع للجهاز الافتراضي. يمكن تثبيت Andarium بشكل مستقل، أو توقيع التطبيق المضيف بهذه الإمكانية."
+            "value" : "التطبيق الذي يشغّل GraphDarium لا يتضمن هذه الإمكانية، لذا لا يوجد متسع للجهاز الافتراضي. يمكن تثبيت GraphDarium بشكل مستقل، أو توقيع التطبيق المضيف بهذه الإمكانية."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die App, in der Andarium läuft, hat diese Berechtigung nicht. Daher ist kein Platz für die virtuelle Maschine vorhanden. Installiere Andarium als eigene App oder signiere die Host-App mit dieser Berechtigung."
+            "value" : "Die App, in der GraphDarium läuft, hat diese Berechtigung nicht. Daher ist kein Platz für die virtuelle Maschine vorhanden. Installiere GraphDarium als eigene App oder signiere die Host-App mit dieser Berechtigung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app running GraphDarium lacks this capability, leaving no room for the virtual machine. Install GraphDarium on its own, or sign the host app with it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La app que ejecuta Andarium no tiene esta función, así que no hay espacio para la máquina virtual. Instala Andarium por separado o firma la app anfitriona con esta función."
+            "value" : "La app que ejecuta GraphDarium no tiene esta función, así que no hay espacio para la máquina virtual. Instala GraphDarium por separado o firma la app anfitriona con esta función."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’app qui exécute Andarium n’a pas cette fonctionnalité ; il n’y a donc pas assez de place pour la machine virtuelle. Installez Andarium séparément ou signez l’app hôte avec cette fonctionnalité."
+            "value" : "L’app qui exécute GraphDarium n’a pas cette fonctionnalité ; il n’y a donc pas assez de place pour la machine virtuelle. Installez GraphDarium séparément ou signez l’app hôte avec cette fonctionnalité."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumを実行しているアプリにこの機能がないため、仮想マシンを動かす余地がありません。Andariumを単独でインストールするか、この機能を含めてホストアプリに署名してください。"
+            "value" : "GraphDariumを実行しているアプリにこの機能がないため、仮想マシンを動かす余地がありません。GraphDariumを単独でインストールするか、この機能を含めてホストアプリに署名してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium을 실행하는 앱에 이 기능이 없어서 가상 머신을 위한 공간을 확보할 수 없습니다. Andarium을 단독으로 설치하거나 이 기능을 포함하여 호스트 앱에 서명하십시오."
+            "value" : "GraphDarium을 실행하는 앱에 이 기능이 없어서 가상 머신을 위한 공간을 확보할 수 없습니다. GraphDarium을 단독으로 설치하거나 이 기능을 포함하여 호스트 앱에 서명하십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikacja, w której działa Andarium, nie ma tego uprawnienia, więc brakuje miejsca na maszynę wirtualną. Zainstaluj Andarium jako osobną aplikację lub podpisz z tym uprawnieniem aplikację, w której teraz działa."
+            "value" : "Aplikacja, w której działa GraphDarium, nie ma tego uprawnienia, więc brakuje miejsca na maszynę wirtualną. Zainstaluj GraphDarium jako osobną aplikację lub podpisz z tym uprawnieniem aplikację, w której teraz działa."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O app que executa o Andarium não tem este recurso, por isso não há espaço para a máquina virtual. Instale o Andarium separadamente ou assine o app host com este recurso."
+            "value" : "O app que executa o GraphDarium não tem este recurso, por isso não há espaço para a máquina virtual. Instale o GraphDarium separadamente ou assine o app host com este recurso."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У приложения, в котором работает Andarium, нет этой функции, поэтому для виртуальной машины нет места. Установите Andarium отдельно или подпишите с этой функцией приложение‑контейнер."
+            "value" : "У приложения, в котором работает GraphDarium, нет этой функции, поэтому для виртуальной машины нет места. Установите GraphDarium отдельно или подпишите с этой функцией приложение‑контейнер."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium’u çalıştıran uygulamada bu özellik yok, bu yüzden sanal makineye yer kalmıyor. Andarium’u ayrı bir uygulama olarak yükleyin veya onu çalıştıran uygulamayı bu özelliği ekleyerek imzalayın."
+            "value" : "GraphDarium’u çalıştıran uygulamada bu özellik yok, bu yüzden sanal makineye yer kalmıyor. GraphDarium’u ayrı bir uygulama olarak yükleyin veya onu çalıştıran uygulamayı bu özelliği ekleyerek imzalayın."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Програма, яка запускає Andarium, не має цієї можливості, тому для віртуальної машини немає місця. Інсталюйте Andarium окремо або підпишіть із цією можливістю програму-контейнер."
+            "value" : "Програма, яка запускає GraphDarium, не має цієї можливості, тому для віртуальної машини немає місця. Інсталюйте GraphDarium окремо або підпишіть із цією можливістю програму-контейнер."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ứng dụng đang chạy Andarium không có tính năng này nên không đủ chỗ cho máy ảo. Hãy cài đặt Andarium như một ứng dụng riêng hoặc ký ứng dụng chủ với tính năng này."
+            "value" : "Ứng dụng đang chạy GraphDarium không có tính năng này nên không đủ chỗ cho máy ảo. Hãy cài đặt GraphDarium như một ứng dụng riêng hoặc ký ứng dụng chủ với tính năng này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "运行Andarium的应用缺少此功能，因此没有足够的空间运行虚拟机。请单独安装Andarium，或在为宿主应用签名时加入此功能。"
+            "value" : "运行GraphDarium的应用缺少此功能，因此没有足够的空间运行虚拟机。请单独安装GraphDarium，或在为宿主应用签名时加入此功能。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "執行Andarium的應用程式缺少此功能，因此沒有足夠的空間執行虛擬機器。請單獨安裝Andarium，或在簽署該應用程式時加入此功能。"
+            "value" : "執行GraphDarium的應用程式缺少此功能，因此沒有足夠的空間執行虛擬機器。請單獨安裝GraphDarium，或在簽署該應用程式時加入此功能。"
           }
         }
       }
@@ -6963,85 +7047,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "التطبيق الذي يشغّل Andarium لا يتضمن هذه الإمكانية، لذا يحصل Android على ذاكرة أقل. يمكن تثبيت Andarium بشكل مستقل، أو توقيع التطبيق المضيف بهذه الإمكانية."
+            "value" : "التطبيق الذي يشغّل GraphDarium لا يتضمن هذه الإمكانية، لذا يحصل Android على ذاكرة أقل. يمكن تثبيت GraphDarium بشكل مستقل، أو توقيع التطبيق المضيف بهذه الإمكانية."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die App, in der Andarium läuft, hat diese Berechtigung nicht. Daher erhält Android weniger Arbeitsspeicher. Installiere Andarium als eigene App oder signiere die Host-App mit dieser Berechtigung."
+            "value" : "Die App, in der GraphDarium läuft, hat diese Berechtigung nicht. Daher erhält Android weniger Arbeitsspeicher. Installiere GraphDarium als eigene App oder signiere die Host-App mit dieser Berechtigung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app running GraphDarium lacks this capability, so Android gets less memory. Install GraphDarium on its own, or sign the host app with it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La app que ejecuta Andarium no tiene esta función, así que Android tiene menos memoria. Instala Andarium por separado o firma la app anfitriona con esta función."
+            "value" : "La app que ejecuta GraphDarium no tiene esta función, así que Android tiene menos memoria. Instala GraphDarium por separado o firma la app anfitriona con esta función."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’app qui exécute Andarium n’a pas cette fonctionnalité ; Android reçoit donc moins de mémoire. Installez Andarium séparément ou signez l’app hôte avec cette fonctionnalité."
+            "value" : "L’app qui exécute GraphDarium n’a pas cette fonctionnalité ; Android reçoit donc moins de mémoire. Installez GraphDarium séparément ou signez l’app hôte avec cette fonctionnalité."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumを実行しているアプリにこの機能がないため、Androidが使えるメモリが少なくなります。Andariumを単独でインストールするか、この機能を含めてホストアプリに署名してください。"
+            "value" : "GraphDariumを実行しているアプリにこの機能がないため、Androidが使えるメモリが少なくなります。GraphDariumを単独でインストールするか、この機能を含めてホストアプリに署名してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium을 실행하는 앱에 이 기능이 없어서 Android에서 사용할 수 있는 메모리가 줄어듭니다. Andarium을 단독으로 설치하거나 이 기능을 포함하여 호스트 앱에 서명하십시오."
+            "value" : "GraphDarium을 실행하는 앱에 이 기능이 없어서 Android에서 사용할 수 있는 메모리가 줄어듭니다. GraphDarium을 단독으로 설치하거나 이 기능을 포함하여 호스트 앱에 서명하십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikacja, w której działa Andarium, nie ma tego uprawnienia, więc Android dostaje mniej pamięci. Zainstaluj Andarium jako osobną aplikację lub podpisz z tym uprawnieniem aplikację, w której teraz działa."
+            "value" : "Aplikacja, w której działa GraphDarium, nie ma tego uprawnienia, więc Android dostaje mniej pamięci. Zainstaluj GraphDarium jako osobną aplikację lub podpisz z tym uprawnieniem aplikację, w której teraz działa."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O app que executa o Andarium não tem este recurso, por isso o Android recebe menos memória. Instale o Andarium separadamente ou assine o app host com este recurso."
+            "value" : "O app que executa o GraphDarium não tem este recurso, por isso o Android recebe menos memória. Instale o GraphDarium separadamente ou assine o app host com este recurso."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У приложения, в котором работает Andarium, нет этой функции, поэтому Android получает меньше памяти. Установите Andarium отдельно или подпишите с этой функцией приложение‑контейнер."
+            "value" : "У приложения, в котором работает GraphDarium, нет этой функции, поэтому Android получает меньше памяти. Установите GraphDarium отдельно или подпишите с этой функцией приложение‑контейнер."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium’u çalıştıran uygulamada bu özellik yok, bu yüzden Android daha az bellek alıyor. Andarium’u ayrı bir uygulama olarak yükleyin veya onu çalıştıran uygulamayı bu özelliği ekleyerek imzalayın."
+            "value" : "GraphDarium’u çalıştıran uygulamada bu özellik yok, bu yüzden Android daha az bellek alıyor. GraphDarium’u ayrı bir uygulama olarak yükleyin veya onu çalıştıran uygulamayı bu özelliği ekleyerek imzalayın."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Програма, яка запускає Andarium, не має цієї можливості, тому Android отримує менше памʼяті. Інсталюйте Andarium окремо або підпишіть із цією можливістю програму-контейнер."
+            "value" : "Програма, яка запускає GraphDarium, не має цієї можливості, тому Android отримує менше памʼяті. Інсталюйте GraphDarium окремо або підпишіть із цією можливістю програму-контейнер."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ứng dụng đang chạy Andarium không có tính năng này nên Android nhận được ít bộ nhớ hơn. Hãy cài đặt Andarium như một ứng dụng riêng hoặc ký ứng dụng chủ với tính năng này."
+            "value" : "Ứng dụng đang chạy GraphDarium không có tính năng này nên Android nhận được ít bộ nhớ hơn. Hãy cài đặt GraphDarium như một ứng dụng riêng hoặc ký ứng dụng chủ với tính năng này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "运行Andarium的应用缺少此功能，因此Android可用的内存会变少。请单独安装Andarium，或在为宿主应用签名时加入此功能。"
+            "value" : "运行GraphDarium的应用缺少此功能，因此Android可用的内存会变少。请单独安装GraphDarium，或在为宿主应用签名时加入此功能。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "執行Andarium的應用程式缺少此功能，因此Android可用的記憶體會變少。請單獨安裝Andarium，或在簽署該應用程式時加入此功能。"
+            "value" : "執行GraphDarium的應用程式缺少此功能，因此Android可用的記憶體會變少。請單獨安裝GraphDarium，或在簽署該應用程式時加入此功能。"
           }
         }
       }
@@ -7051,85 +7141,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "التطبيق الذي يشغّل Andarium لا يتضمن هذه الإمكانية، لذا تعذر بدء الجهاز الافتراضي. يمكن الاطلاع على «كيفية الإصلاح» لتثبيت Andarium بشكل مستقل أو توقيع التطبيق المضيف بهذه الإمكانية."
+            "value" : "التطبيق الذي يشغّل GraphDarium لا يتضمن هذه الإمكانية، لذا تعذر بدء الجهاز الافتراضي. يمكن الاطلاع على «كيفية الإصلاح» لتثبيت GraphDarium بشكل مستقل أو توقيع التطبيق المضيف بهذه الإمكانية."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die App, in der Andarium läuft, hat diese Berechtigung nicht. Daher konnte die virtuelle Maschine nicht gestartet werden. Unter „Lösung anzeigen“ erfährst du, wie du Andarium als eigene App installierst oder die Host-App mit dieser Berechtigung signierst."
+            "value" : "Die App, in der GraphDarium läuft, hat diese Berechtigung nicht. Daher konnte die virtuelle Maschine nicht gestartet werden. Unter „Lösung anzeigen“ erfährst du, wie du GraphDarium als eigene App installierst oder die Host-App mit dieser Berechtigung signierst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app running GraphDarium lacks this capability, so the virtual machine couldn’t start. See How to fix to install GraphDarium on its own or sign the host app with it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La app que ejecuta Andarium no tiene esta función, así que no se pudo iniciar la máquina virtual. Consulta Cómo solucionarlo para instalar Andarium por separado o firmar la app anfitriona con esta función."
+            "value" : "La app que ejecuta GraphDarium no tiene esta función, así que no se pudo iniciar la máquina virtual. Consulta Cómo solucionarlo para instalar GraphDarium por separado o firmar la app anfitriona con esta función."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’app qui exécute Andarium n’a pas cette fonctionnalité ; la machine virtuelle n’a donc pas pu démarrer. Consultez « Comment y remédier » pour installer Andarium séparément ou signer l’app hôte avec cette fonctionnalité."
+            "value" : "L’app qui exécute GraphDarium n’a pas cette fonctionnalité ; la machine virtuelle n’a donc pas pu démarrer. Consultez « Comment y remédier » pour installer GraphDarium séparément ou signer l’app hôte avec cette fonctionnalité."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumを実行しているアプリにこの機能がないため、仮想マシンを起動できませんでした。“対処方法”を確認して、Andariumを単独でインストールするか、この機能を含めてホストアプリに署名してください。"
+            "value" : "GraphDariumを実行しているアプリにこの機能がないため、仮想マシンを起動できませんでした。“対処方法”を確認して、GraphDariumを単独でインストールするか、この機能を含めてホストアプリに署名してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium을 실행하는 앱에 이 기능이 없어서 가상 머신을 시작할 수 없습니다. Andarium을 단독으로 설치하거나 이 기능을 포함하여 호스트 앱에 서명하려면 ‘해결 방법’을 참조하십시오."
+            "value" : "GraphDarium을 실행하는 앱에 이 기능이 없어서 가상 머신을 시작할 수 없습니다. GraphDarium을 단독으로 설치하거나 이 기능을 포함하여 호스트 앱에 서명하려면 ‘해결 방법’을 참조하십시오."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikacja, w której działa Andarium, nie ma tego uprawnienia, więc nie można było uruchomić maszyny wirtualnej. Przycisk Jak to naprawić pokazuje, jak zainstalować Andarium jako osobną aplikację lub podpisać z tym uprawnieniem aplikację, w której teraz działa."
+            "value" : "Aplikacja, w której działa GraphDarium, nie ma tego uprawnienia, więc nie można było uruchomić maszyny wirtualnej. Przycisk Jak to naprawić pokazuje, jak zainstalować GraphDarium jako osobną aplikację lub podpisać z tym uprawnieniem aplikację, w której teraz działa."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O app que executa o Andarium não tem este recurso, por isso não foi possível iniciar a máquina virtual. Veja Como resolver para instalar o Andarium separadamente ou assinar o app host com este recurso."
+            "value" : "O app que executa o GraphDarium não tem este recurso, por isso não foi possível iniciar a máquina virtual. Veja Como resolver para instalar o GraphDarium separadamente ou assinar o app host com este recurso."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У приложения, в котором работает Andarium, нет этой функции, поэтому виртуальную машину не удалось запустить. Нажмите «Как исправить», чтобы узнать, как установить Andarium отдельно или подписать с этой функцией приложение‑контейнер."
+            "value" : "У приложения, в котором работает GraphDarium, нет этой функции, поэтому виртуальную машину не удалось запустить. Нажмите «Как исправить», чтобы узнать, как установить GraphDarium отдельно или подписать с этой функцией приложение‑контейнер."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium’u çalıştıran uygulamada bu özellik olmadığı için sanal makine başlatılamadı. Andarium’u ayrı bir uygulama olarak yüklemek veya onu çalıştıran uygulamayı bu özelliği ekleyerek imzalamak için “Nasıl giderilir” seçeneğine bakın."
+            "value" : "GraphDarium’u çalıştıran uygulamada bu özellik olmadığı için sanal makine başlatılamadı. GraphDarium’u ayrı bir uygulama olarak yüklemek veya onu çalıştıran uygulamayı bu özelliği ekleyerek imzalamak için “Nasıl giderilir” seçeneğine bakın."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Програма, яка запускає Andarium, не має цієї можливості, тому віртуальну машину не вдалося запустити. Відкрийте «Як виправити», щоб інсталювати Andarium окремо або підписати із цією можливістю програму-контейнер."
+            "value" : "Програма, яка запускає GraphDarium, не має цієї можливості, тому віртуальну машину не вдалося запустити. Відкрийте «Як виправити», щоб інсталювати GraphDarium окремо або підписати із цією можливістю програму-контейнер."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ứng dụng đang chạy Andarium không có tính năng này nên không thể khởi động máy ảo. Hãy xem Cách khắc phục để cài đặt Andarium như một ứng dụng riêng hoặc ký ứng dụng chủ với tính năng này."
+            "value" : "Ứng dụng đang chạy GraphDarium không có tính năng này nên không thể khởi động máy ảo. Hãy xem Cách khắc phục để cài đặt GraphDarium như một ứng dụng riêng hoặc ký ứng dụng chủ với tính năng này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "运行Andarium的应用缺少此功能，因此虚拟机无法启动。请查看“如何解决”，了解如何单独安装Andarium，或在为宿主应用签名时加入此功能。"
+            "value" : "运行GraphDarium的应用缺少此功能，因此虚拟机无法启动。请查看“如何解决”，了解如何单独安装GraphDarium，或在为宿主应用签名时加入此功能。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "執行Andarium的應用程式缺少此功能，因此虛擬機器無法啟動。請查看「如何解決」，瞭解如何單獨安裝Andarium，或在簽署該應用程式時加入此功能。"
+            "value" : "執行GraphDarium的應用程式缺少此功能，因此虛擬機器無法啟動。請查看「如何解決」，瞭解如何單獨安裝GraphDarium，或在簽署該應用程式時加入此功能。"
           }
         }
       }
@@ -7352,7 +7448,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maszyna wirtualna nie mogła otrzymać %@ pamięci w aplikacji, w której działa Andarium. Stuknij w Jak to naprawić albo otwórz tę aplikację ponownie i zmniejsz pamięć przyciskiem Edytuj w sekcji Maszyna wirtualna."
+            "value" : "Maszyna wirtualna nie mogła otrzymać %@ pamięci w aplikacji, w której działa GraphDarium. Stuknij w Jak to naprawić albo otwórz tę aplikację ponownie i zmniejsz pamięć przyciskiem Edytuj w sekcji Maszyna wirtualna."
           }
         },
         "pt-BR" : {
@@ -7370,7 +7466,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sanal makine, Andarium’u çalıştıran uygulamanın içinde %@ bellek alamadı. “Nasıl giderilir” seçeneğine bakın ya da o uygulamayı yeniden açıp Sanal makine bölümündeki “Düzenle” ile belleği azaltın."
+            "value" : "Sanal makine, GraphDarium’u çalıştıran uygulamanın içinde %@ bellek alamadı. “Nasıl giderilir” seçeneğine bakın ya da o uygulamayı yeniden açıp Sanal makine bölümündeki “Düzenle” ile belleği azaltın."
           }
         },
         "uk" : {
@@ -7394,7 +7490,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "虛擬機器在執行Andarium的應用程式中未能取得%@記憶體。請查看「如何解決」，或重新打開該應用程式，然後使用「虛擬機器」下的「編輯」降低記憶體。"
+            "value" : "虛擬機器在執行GraphDarium的應用程式中未能取得%@記憶體。請查看「如何解決」，或重新打開該應用程式，然後使用「虛擬機器」下的「編輯」降低記憶體。"
           }
         }
       }
@@ -7405,85 +7501,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يتمكن الجهاز الافتراضي من الحصول على ⁨%@⁩ من الذاكرة. يمكن إغلاق Andarium من مُبدِّل التطبيقات، ثم فتحه من جديد وخفض الذاكرة من «تعديل» ضمن «الجهاز الافتراضي». أو يمكن الاطلاع على «كيفية الإصلاح» لتثبيت Andarium مرة أخرى مع إمكانية الذاكرة الخاصة به. حذف Andarium أولًا يؤدي إلى مسح الجهاز الافتراضي."
+            "value" : "لم يتمكن الجهاز الافتراضي من الحصول على ⁨%@⁩ من الذاكرة. يمكن إغلاق GraphDarium من مُبدِّل التطبيقات، ثم فتحه من جديد وخفض الذاكرة من «تعديل» ضمن «الجهاز الافتراضي». أو يمكن الاطلاع على «كيفية الإصلاح» لتثبيت GraphDarium مرة أخرى مع إمكانية الذاكرة الخاصة به. حذف GraphDarium أولًا يؤدي إلى مسح الجهاز الافتراضي."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Für die virtuelle Maschine waren keine %@ Arbeitsspeicher verfügbar. Schließe Andarium im App-Umschalter, öffne es erneut und verringere den Arbeitsspeicher mit „Bearbeiten“ unter „Virtuelle Maschine“. Oder sieh unter „Lösung anzeigen“ nach, wie du Andarium mit der Berechtigung für mehr Arbeitsspeicher erneut installierst. Wenn du Andarium vorher löschst, wird auch die virtuelle Maschine gelöscht."
+            "value" : "Für die virtuelle Maschine waren keine %@ Arbeitsspeicher verfügbar. Schließe GraphDarium im App-Umschalter, öffne es erneut und verringere den Arbeitsspeicher mit „Bearbeiten“ unter „Virtuelle Maschine“. Oder sieh unter „Lösung anzeigen“ nach, wie du GraphDarium mit der Berechtigung für mehr Arbeitsspeicher erneut installierst. Wenn du GraphDarium vorher löschst, wird auch die virtuelle Maschine gelöscht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The virtual machine couldn’t get %@ of memory. Close GraphDarium in the App Switcher, open it again and lower memory with Edit under Virtual machine. Or see How to fix to install GraphDarium again with its memory capability. Your virtual machine is erased if you delete GraphDarium first."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La máquina virtual no pudo obtener %@ de memoria. Cierra Andarium desde el selector de apps, vuelve a abrirlo y reduce la memoria en Máquina virtual › Editar. O consulta Cómo solucionarlo para volver a instalar Andarium con su función de memoria. Si antes eliminas Andarium, se borrará la máquina virtual."
+            "value" : "La máquina virtual no pudo obtener %@ de memoria. Cierra GraphDarium desde el selector de apps, vuelve a abrirlo y reduce la memoria en Máquina virtual › Editar. O consulta Cómo solucionarlo para volver a instalar GraphDarium con su función de memoria. Si antes eliminas GraphDarium, se borrará la máquina virtual."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La machine virtuelle n’a pas pu obtenir %@ de mémoire. Fermez Andarium dans le sélecteur d’app, rouvrez l’app et réduisez la mémoire avec Modifier sous Machine virtuelle. Ou consultez « Comment y remédier » pour installer de nouveau Andarium avec sa fonctionnalité de mémoire. Si vous supprimez d’abord Andarium, la machine virtuelle sera effacée."
+            "value" : "La machine virtuelle n’a pas pu obtenir %@ de mémoire. Fermez GraphDarium dans le sélecteur d’app, rouvrez l’app et réduisez la mémoire avec Modifier sous Machine virtuelle. Ou consultez « Comment y remédier » pour installer de nouveau GraphDarium avec sa fonctionnalité de mémoire. Si vous supprimez d’abord GraphDarium, la machine virtuelle sera effacée."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "仮想マシンに%@のメモリを確保できませんでした。AppスイッチャーでAndariumを終了してから開き直し、“仮想マシン”の“編集”でメモリを下げてください。または、“対処方法”を確認して、メモリ関連の機能を含めてAndariumをもう一度インストールしてください。先にAndariumを削除すると、仮想マシンも消去されます。"
+            "value" : "仮想マシンに%@のメモリを確保できませんでした。AppスイッチャーでGraphDariumを終了してから開き直し、“仮想マシン”の“編集”でメモリを下げてください。または、“対処方法”を確認して、メモリ関連の機能を含めてGraphDariumをもう一度インストールしてください。先にGraphDariumを削除すると、仮想マシンも消去されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "가상 머신에 %@의 메모리를 할당할 수 없습니다. 앱 전환기에서 Andarium을 종료하고 다시 연 다음, ‘가상 머신’ 아래의 ‘편집’에서 메모리를 줄이십시오. 또는 메모리 관련 기능을 포함하여 Andarium을 다시 설치하려면 ‘해결 방법’을 참조하십시오. Andarium을 먼저 삭제하면 가상 머신도 지워집니다."
+            "value" : "가상 머신에 %@의 메모리를 할당할 수 없습니다. 앱 전환기에서 GraphDarium을 종료하고 다시 연 다음, ‘가상 머신’ 아래의 ‘편집’에서 메모리를 줄이십시오. 또는 메모리 관련 기능을 포함하여 GraphDarium을 다시 설치하려면 ‘해결 방법’을 참조하십시오. GraphDarium을 먼저 삭제하면 가상 머신도 지워집니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maszyna wirtualna nie mogła otrzymać %@ pamięci. Zamknij Andarium na ekranie zmiany aplikacji, otwórz je ponownie i zmniejsz pamięć przyciskiem Edytuj w sekcji Maszyna wirtualna. Przycisk Jak to naprawić pokazuje też, jak zainstalować Andarium ponownie z uprawnieniem dotyczącym pamięci. Jeśli najpierw usuniesz Andarium, maszyna wirtualna zostanie wymazana."
+            "value" : "Maszyna wirtualna nie mogła otrzymać %@ pamięci. Zamknij GraphDarium na ekranie zmiany aplikacji, otwórz je ponownie i zmniejsz pamięć przyciskiem Edytuj w sekcji Maszyna wirtualna. Przycisk Jak to naprawić pokazuje też, jak zainstalować GraphDarium ponownie z uprawnieniem dotyczącym pamięci. Jeśli najpierw usuniesz GraphDarium, maszyna wirtualna zostanie wymazana."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A máquina virtual não conseguiu obter %@ de memória. Feche o Andarium no Seletor de Apps, abra-o de novo e diminua a memória com Editar em Máquina virtual. Ou veja Como resolver para instalar o Andarium novamente com o recurso de memória. Se você apagar o Andarium antes, a máquina virtual também será apagada."
+            "value" : "A máquina virtual não conseguiu obter %@ de memória. Feche o GraphDarium no Seletor de Apps, abra-o de novo e diminua a memória com Editar em Máquina virtual. Ou veja Como resolver para instalar o GraphDarium novamente com o recurso de memória. Se você apagar o GraphDarium antes, a máquina virtual também será apagada."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виртуальная машина не смогла получить %@ памяти. Закройте Andarium в переключателе приложений, откройте снова и уменьшите память кнопкой «Изменить» в разделе «Виртуальная машина». Или нажмите «Как исправить», чтобы узнать, как еще раз установить Andarium с функцией для работы с памятью. Если сначала удалить Andarium, виртуальная машина будет стерта."
+            "value" : "Виртуальная машина не смогла получить %@ памяти. Закройте GraphDarium в переключателе приложений, откройте снова и уменьшите память кнопкой «Изменить» в разделе «Виртуальная машина». Или нажмите «Как исправить», чтобы узнать, как еще раз установить GraphDarium с функцией для работы с памятью. Если сначала удалить GraphDarium, виртуальная машина будет стерта."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sanal makine %@ bellek alamadı. Uygulama Değiştirici’de Andarium’u kapatıp yeniden açın ve Sanal makine bölümündeki “Düzenle” ile belleği azaltın. Ya da Andarium’u bellek özelliğiyle yeniden yüklemek için “Nasıl giderilir” seçeneğine bakın. Önce Andarium’u silerseniz sanal makine de silinir."
+            "value" : "Sanal makine %@ bellek alamadı. Uygulama Değiştirici’de GraphDarium’u kapatıp yeniden açın ve Sanal makine bölümündeki “Düzenle” ile belleği azaltın. Ya da GraphDarium’u bellek özelliğiyle yeniden yüklemek için “Nasıl giderilir” seçeneğine bakın. Önce GraphDarium’u silerseniz sanal makine de silinir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Віртуальна машина не змогла отримати %@ памʼяті. Закрийте Andarium у перемикачі програм, відкрийте знову й зменште памʼять кнопкою «Редагувати» в розділі «Віртуальна машина». Або відкрийте «Як виправити», щоб інсталювати Andarium знову з можливістю для роботи з памʼяттю. Якщо спершу видалити Andarium, віртуальну машину буде стерто."
+            "value" : "Віртуальна машина не змогла отримати %@ памʼяті. Закрийте GraphDarium у перемикачі програм, відкрийте знову й зменште памʼять кнопкою «Редагувати» в розділі «Віртуальна машина». Або відкрийте «Як виправити», щоб інсталювати GraphDarium знову з можливістю для роботи з памʼяттю. Якщо спершу видалити GraphDarium, віртуальну машину буде стерто."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Máy ảo không nhận được %@ bộ nhớ. Hãy đóng Andarium trong Bộ chuyển đổi ứng dụng, mở lại rồi giảm bộ nhớ bằng nút Sửa trong mục Máy ảo. Hoặc xem Cách khắc phục để cài đặt lại Andarium với tính năng về bộ nhớ. Nếu xóa Andarium trước, máy ảo cũng sẽ bị xóa."
+            "value" : "Máy ảo không nhận được %@ bộ nhớ. Hãy đóng GraphDarium trong Bộ chuyển đổi ứng dụng, mở lại rồi giảm bộ nhớ bằng nút Sửa trong mục Máy ảo. Hoặc xem Cách khắc phục để cài đặt lại GraphDarium với tính năng về bộ nhớ. Nếu xóa GraphDarium trước, máy ảo cũng sẽ bị xóa."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "虚拟机未能获取%@内存。请在App切换器中关闭Andarium后重新打开，再使用“虚拟机”下的“编辑”降低内存。也可以查看“如何解决”，再次安装Andarium并保留其内存相关功能。如果先删除Andarium，虚拟机也会被抹掉。"
+            "value" : "虚拟机未能获取%@内存。请在App切换器中关闭GraphDarium后重新打开，再使用“虚拟机”下的“编辑”降低内存。也可以查看“如何解决”，再次安装GraphDarium并保留其内存相关功能。如果先删除GraphDarium，虚拟机也会被抹掉。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "虛擬機器未能取得%@記憶體。請在App切換器中關閉Andarium後重新打開，再使用「虛擬機器」下的「編輯」降低記憶體。也可以查看「如何解決」，再次安裝Andarium並保留其記憶體相關功能。如果先刪除Andarium，虛擬機器也會被清除。"
+            "value" : "虛擬機器未能取得%@記憶體。請在App切換器中關閉GraphDarium後重新打開，再使用「虛擬機器」下的「編輯」降低記憶體。也可以查看「如何解決」，再次安裝GraphDarium並保留其記憶體相關功能。如果先刪除GraphDarium，虛擬機器也會被清除。"
           }
         }
       }
@@ -7494,85 +7596,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يتمكن الجهاز الافتراضي من الحصول على ذاكرة كافية للبدء. يمكن الاطلاع على «كيفية الإصلاح» لتثبيت Andarium مرة أخرى مع إمكانية الذاكرة الخاصة به. حذف Andarium أولًا يؤدي إلى مسح الجهاز الافتراضي."
+            "value" : "لم يتمكن الجهاز الافتراضي من الحصول على ذاكرة كافية للبدء. يمكن الاطلاع على «كيفية الإصلاح» لتثبيت GraphDarium مرة أخرى مع إمكانية الذاكرة الخاصة به. حذف GraphDarium أولًا يؤدي إلى مسح الجهاز الافتراضي."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Für die virtuelle Maschine war nicht genug Arbeitsspeicher zum Starten verfügbar. Unter „Lösung anzeigen“ erfährst du, wie du Andarium mit der Berechtigung für mehr Arbeitsspeicher erneut installierst. Wenn du Andarium vorher löschst, wird auch die virtuelle Maschine gelöscht."
+            "value" : "Für die virtuelle Maschine war nicht genug Arbeitsspeicher zum Starten verfügbar. Unter „Lösung anzeigen“ erfährst du, wie du GraphDarium mit der Berechtigung für mehr Arbeitsspeicher erneut installierst. Wenn du GraphDarium vorher löschst, wird auch die virtuelle Maschine gelöscht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The virtual machine couldn’t get enough memory to start. See How to fix to install GraphDarium again with its memory capability. Your virtual machine is erased if you delete GraphDarium first."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La máquina virtual no pudo obtener memoria suficiente para iniciarse. Consulta Cómo solucionarlo para volver a instalar Andarium con su función de memoria. Si antes eliminas Andarium, se borrará la máquina virtual."
+            "value" : "La máquina virtual no pudo obtener memoria suficiente para iniciarse. Consulta Cómo solucionarlo para volver a instalar GraphDarium con su función de memoria. Si antes eliminas GraphDarium, se borrará la máquina virtual."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La machine virtuelle n’a pas pu obtenir assez de mémoire pour démarrer. Consultez « Comment y remédier » pour installer de nouveau Andarium avec sa fonctionnalité de mémoire. Si vous supprimez d’abord Andarium, la machine virtuelle sera effacée."
+            "value" : "La machine virtuelle n’a pas pu obtenir assez de mémoire pour démarrer. Consultez « Comment y remédier » pour installer de nouveau GraphDarium avec sa fonctionnalité de mémoire. Si vous supprimez d’abord GraphDarium, la machine virtuelle sera effacée."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "仮想マシンを起動するのに十分なメモリを確保できませんでした。“対処方法”を確認して、メモリ関連の機能を含めてAndariumをもう一度インストールしてください。先にAndariumを削除すると、仮想マシンも消去されます。"
+            "value" : "仮想マシンを起動するのに十分なメモリを確保できませんでした。“対処方法”を確認して、メモリ関連の機能を含めてGraphDariumをもう一度インストールしてください。先にGraphDariumを削除すると、仮想マシンも消去されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "가상 머신을 시작하는 데 필요한 메모리를 할당할 수 없습니다. 메모리 관련 기능을 포함하여 Andarium을 다시 설치하려면 ‘해결 방법’을 참조하십시오. Andarium을 먼저 삭제하면 가상 머신도 지워집니다."
+            "value" : "가상 머신을 시작하는 데 필요한 메모리를 할당할 수 없습니다. 메모리 관련 기능을 포함하여 GraphDarium을 다시 설치하려면 ‘해결 방법’을 참조하십시오. GraphDarium을 먼저 삭제하면 가상 머신도 지워집니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maszyna wirtualna nie mogła otrzymać dość pamięci, aby się uruchomić. Przycisk Jak to naprawić pokazuje, jak zainstalować Andarium ponownie z uprawnieniem dotyczącym pamięci. Jeśli najpierw usuniesz Andarium, maszyna wirtualna zostanie wymazana."
+            "value" : "Maszyna wirtualna nie mogła otrzymać dość pamięci, aby się uruchomić. Przycisk Jak to naprawić pokazuje, jak zainstalować GraphDarium ponownie z uprawnieniem dotyczącym pamięci. Jeśli najpierw usuniesz GraphDarium, maszyna wirtualna zostanie wymazana."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A máquina virtual não conseguiu obter memória suficiente para iniciar. Veja Como resolver para instalar o Andarium novamente com o recurso de memória. Se você apagar o Andarium antes, a máquina virtual também será apagada."
+            "value" : "A máquina virtual não conseguiu obter memória suficiente para iniciar. Veja Como resolver para instalar o GraphDarium novamente com o recurso de memória. Se você apagar o GraphDarium antes, a máquina virtual também será apagada."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виртуальная машина не смогла получить достаточно памяти для запуска. Нажмите «Как исправить», чтобы узнать, как еще раз установить Andarium с функцией для работы с памятью. Если сначала удалить Andarium, виртуальная машина будет стерта."
+            "value" : "Виртуальная машина не смогла получить достаточно памяти для запуска. Нажмите «Как исправить», чтобы узнать, как еще раз установить GraphDarium с функцией для работы с памятью. Если сначала удалить GraphDarium, виртуальная машина будет стерта."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sanal makine başlamak için yeterli bellek alamadı. Andarium’u bellek özelliğiyle yeniden yüklemek için “Nasıl giderilir” seçeneğine bakın. Önce Andarium’u silerseniz sanal makine de silinir."
+            "value" : "Sanal makine başlamak için yeterli bellek alamadı. GraphDarium’u bellek özelliğiyle yeniden yüklemek için “Nasıl giderilir” seçeneğine bakın. Önce GraphDarium’u silerseniz sanal makine de silinir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Віртуальна машина не змогла отримати достатньо памʼяті для запуску. Відкрийте «Як виправити», щоб інсталювати Andarium знову з можливістю для роботи з памʼяттю. Якщо спершу видалити Andarium, віртуальну машину буде стерто."
+            "value" : "Віртуальна машина не змогла отримати достатньо памʼяті для запуску. Відкрийте «Як виправити», щоб інсталювати GraphDarium знову з можливістю для роботи з памʼяттю. Якщо спершу видалити GraphDarium, віртуальну машину буде стерто."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Máy ảo không nhận được đủ bộ nhớ để khởi động. Hãy xem Cách khắc phục để cài đặt lại Andarium với tính năng về bộ nhớ. Nếu xóa Andarium trước, máy ảo cũng sẽ bị xóa."
+            "value" : "Máy ảo không nhận được đủ bộ nhớ để khởi động. Hãy xem Cách khắc phục để cài đặt lại GraphDarium với tính năng về bộ nhớ. Nếu xóa GraphDarium trước, máy ảo cũng sẽ bị xóa."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "虚拟机未能获取足够内存，无法启动。请查看“如何解决”，再次安装Andarium并保留其内存相关功能。如果先删除Andarium，虚拟机也会被抹掉。"
+            "value" : "虚拟机未能获取足够内存，无法启动。请查看“如何解决”，再次安装GraphDarium并保留其内存相关功能。如果先删除GraphDarium，虚拟机也会被抹掉。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "虛擬機器未能取得足夠記憶體，無法啟動。請查看「如何解決」，再次安裝Andarium並保留其記憶體相關功能。如果先刪除Andarium，虛擬機器也會被清除。"
+            "value" : "虛擬機器未能取得足夠記憶體，無法啟動。請查看「如何解決」，再次安裝GraphDarium並保留其記憶體相關功能。如果先刪除GraphDarium，虛擬機器也會被清除。"
           }
         }
       }
@@ -7582,85 +7690,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يتمكن الجهاز الافتراضي من الحصول على ذاكرة كافية للبدء. يلزم تحديث Andarium من AltStore PAL أو تثبيته مرة أخرى. حذف Andarium أولًا يؤدي إلى مسح الجهاز الافتراضي."
+            "value" : "لم يتمكن الجهاز الافتراضي من الحصول على ذاكرة كافية للبدء. يلزم تحديث GraphDarium من AltStore PAL أو تثبيته مرة أخرى. حذف GraphDarium أولًا يؤدي إلى مسح الجهاز الافتراضي."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Für die virtuelle Maschine war nicht genug Arbeitsspeicher zum Starten verfügbar. Aktualisiere Andarium in AltStore PAL oder installiere es erneut. Wenn du Andarium vorher löschst, wird auch die virtuelle Maschine gelöscht."
+            "value" : "Für die virtuelle Maschine war nicht genug Arbeitsspeicher zum Starten verfügbar. Aktualisiere GraphDarium in AltStore PAL oder installiere es erneut. Wenn du GraphDarium vorher löschst, wird auch die virtuelle Maschine gelöscht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The virtual machine couldn’t get enough memory to start. Update GraphDarium in AltStore PAL, or install it again. Your virtual machine is erased if you delete GraphDarium first."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La máquina virtual no pudo obtener memoria suficiente para iniciarse. Actualiza Andarium en AltStore PAL o vuelve a instalarlo. Si antes eliminas Andarium, se borrará la máquina virtual."
+            "value" : "La máquina virtual no pudo obtener memoria suficiente para iniciarse. Actualiza GraphDarium en AltStore PAL o vuelve a instalarlo. Si antes eliminas GraphDarium, se borrará la máquina virtual."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La machine virtuelle n’a pas pu obtenir assez de mémoire pour démarrer. Mettez à jour ou installez de nouveau Andarium dans AltStore PAL. Si vous supprimez d’abord Andarium, la machine virtuelle sera effacée."
+            "value" : "La machine virtuelle n’a pas pu obtenir assez de mémoire pour démarrer. Mettez à jour ou installez de nouveau GraphDarium dans AltStore PAL. Si vous supprimez d’abord GraphDarium, la machine virtuelle sera effacée."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "仮想マシンを起動するのに十分なメモリを確保できませんでした。AltStore PALでAndariumをアップデートするか、もう一度インストールしてください。先にAndariumを削除すると、仮想マシンも消去されます。"
+            "value" : "仮想マシンを起動するのに十分なメモリを確保できませんでした。AltStore PALでGraphDariumをアップデートするか、もう一度インストールしてください。先にGraphDariumを削除すると、仮想マシンも消去されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "가상 머신을 시작하는 데 필요한 메모리를 할당할 수 없습니다. AltStore PAL에서 Andarium을 업데이트하거나 다시 설치하십시오. Andarium을 먼저 삭제하면 가상 머신도 지워집니다."
+            "value" : "가상 머신을 시작하는 데 필요한 메모리를 할당할 수 없습니다. AltStore PAL에서 GraphDarium을 업데이트하거나 다시 설치하십시오. GraphDarium을 먼저 삭제하면 가상 머신도 지워집니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maszyna wirtualna nie mogła otrzymać dość pamięci, aby się uruchomić. Uaktualnij Andarium w AltStore PAL lub zainstaluj je ponownie. Jeśli najpierw usuniesz Andarium, maszyna wirtualna zostanie wymazana."
+            "value" : "Maszyna wirtualna nie mogła otrzymać dość pamięci, aby się uruchomić. Uaktualnij GraphDarium w AltStore PAL lub zainstaluj je ponownie. Jeśli najpierw usuniesz GraphDarium, maszyna wirtualna zostanie wymazana."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A máquina virtual não conseguiu obter memória suficiente para iniciar. Atualize o Andarium no AltStore PAL ou instale-o novamente. Se você apagar o Andarium antes, a máquina virtual também será apagada."
+            "value" : "A máquina virtual não conseguiu obter memória suficiente para iniciar. Atualize o GraphDarium no AltStore PAL ou instale-o novamente. Se você apagar o GraphDarium antes, a máquina virtual também será apagada."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виртуальная машина не смогла получить достаточно памяти для запуска. Обновите Andarium в AltStore PAL или установите его еще раз. Если сначала удалить Andarium, виртуальная машина будет стерта."
+            "value" : "Виртуальная машина не смогла получить достаточно памяти для запуска. Обновите GraphDarium в AltStore PAL или установите его еще раз. Если сначала удалить GraphDarium, виртуальная машина будет стерта."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sanal makine başlamak için yeterli bellek alamadı. Andarium’u AltStore PAL üzerinden güncelleyin veya yeniden yükleyin. Önce Andarium’u silerseniz sanal makine de silinir."
+            "value" : "Sanal makine başlamak için yeterli bellek alamadı. GraphDarium’u AltStore PAL üzerinden güncelleyin veya yeniden yükleyin. Önce GraphDarium’u silerseniz sanal makine de silinir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Віртуальна машина не змогла отримати достатньо памʼяті для запуску. Оновіть Andarium в AltStore PAL або інсталюйте знову. Якщо спершу видалити Andarium, віртуальну машину буде стерто."
+            "value" : "Віртуальна машина не змогла отримати достатньо памʼяті для запуску. Оновіть GraphDarium в AltStore PAL або інсталюйте знову. Якщо спершу видалити GraphDarium, віртуальну машину буде стерто."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Máy ảo không nhận được đủ bộ nhớ để khởi động. Hãy cập nhật Andarium trong AltStore PAL hoặc cài đặt lại. Nếu xóa Andarium trước, máy ảo cũng sẽ bị xóa."
+            "value" : "Máy ảo không nhận được đủ bộ nhớ để khởi động. Hãy cập nhật GraphDarium trong AltStore PAL hoặc cài đặt lại. Nếu xóa GraphDarium trước, máy ảo cũng sẽ bị xóa."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "虚拟机未能获取足够内存，无法启动。请在AltStore PAL中更新或再次安装Andarium。如果先删除Andarium，虚拟机也会被抹掉。"
+            "value" : "虚拟机未能获取足够内存，无法启动。请在AltStore PAL中更新或再次安装GraphDarium。如果先删除GraphDarium，虚拟机也会被抹掉。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "虛擬機器未能取得足夠記憶體，無法啟動。請在AltStore PAL中更新或再次安裝Andarium。如果先刪除Andarium，虛擬機器也會被清除。"
+            "value" : "虛擬機器未能取得足夠記憶體，無法啟動。請在AltStore PAL中更新或再次安裝GraphDarium。如果先刪除GraphDarium，虛擬機器也會被清除。"
           }
         }
       }
@@ -8562,85 +8676,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا تتضمن هذه النسخة من Andarium صورة نظام."
+            "value" : "لا تتضمن هذه النسخة من GraphDarium صورة نظام."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Kopie von Andarium enthält kein System."
+            "value" : "Diese Kopie von GraphDarium enthält kein System."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This copy of GraphDarium does not carry a system."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta copia de Andarium no incluye una imagen del sistema."
+            "value" : "Esta copia de GraphDarium no incluye una imagen del sistema."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette copie d’Andarium ne contient pas de système."
+            "value" : "Cette copie d’GraphDarium ne contient pas de système."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このAndariumにはシステムが含まれていません。"
+            "value" : "このGraphDariumにはシステムが含まれていません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 Andarium에는 시스템이 포함되어 있지 않습니다."
+            "value" : "이 GraphDarium에는 시스템이 포함되어 있지 않습니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta kopia Andarium nie zawiera systemu."
+            "value" : "Ta kopia GraphDarium nie zawiera systemu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta cópia do Andarium não contém um sistema."
+            "value" : "Esta cópia do GraphDarium não contém um sistema."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В этой копии Andarium нет системы."
+            "value" : "В этой копии GraphDarium нет системы."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium’un bu kopyasında sistem yok."
+            "value" : "GraphDarium’un bu kopyasında sistem yok."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ця копія Andarium не містить системи."
+            "value" : "Ця копія GraphDarium не містить системи."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bản Andarium này không kèm theo hệ thống."
+            "value" : "Bản GraphDarium này không kèm theo hệ thống."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此Andarium副本不含系统。"
+            "value" : "此GraphDarium副本不含系统。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此Andarium拷貝不含系統。"
+            "value" : "此GraphDarium拷貝不含系統。"
           }
         }
       }

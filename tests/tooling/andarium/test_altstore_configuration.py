@@ -6,7 +6,7 @@ Config/AltStore.xcconfig includes Config/Release.xcconfig (Andarium/README.md#co
 The cases ask `xcodebuild -showBuildSettings` of the tracked project and bind what the
 configuration is for: it differs from Release in the settings it names and no others; its
 bundle identifier is Release's with ".pal" appended; it compiles the DuskEmber icon where
-every other configuration compiles DuskJade; the ALTSTORE and NO_JIT conditions and the
+every other configuration compiles GraphDarium; the ALTSTORE and NO_JIT conditions and the
 files that carry the JIT's words (the string tables and the notes about it) are its alone
 to leave out; and it has no update notice, so Info.plist (read through the preprocessor
 the way Xcode does) carries no stikdebug, altstore or sidestore URL scheme and no update
@@ -77,7 +77,7 @@ LEFT_OUT_FILES = (*JIT_WORDS_FILES, *BACKGROUND_WORDS_FILES)
 ALTSTORE_CONDITIONS = {"ALTSTORE", "NO_JIT", "NO_BACKGROUND_MODES"}
 ALTSTORE_DEFINITIONS = {"NO_JIT=1", "NO_BACKGROUND_MODES=1"}
 TOKEN_DIFFERENCES = {
-    "EXCLUDED_SOURCE_FILE_NAMES": ({"DuskJade.icon", *LEFT_OUT_FILES}, {"DuskEmber.icon"}),
+    "EXCLUDED_SOURCE_FILE_NAMES": ({"GraphDarium.icon", *LEFT_OUT_FILES}, {"DuskEmber.icon"}),
     "DISTRIBUTION_EXCLUDED_SOURCE_FILE_NAMES": (set(LEFT_OUT_FILES), set()),
     "SWIFT_ACTIVE_COMPILATION_CONDITIONS": (ALTSTORE_CONDITIONS, set()),
     "DISTRIBUTION_CONDITIONS": (ALTSTORE_CONDITIONS, set()),
@@ -592,10 +592,10 @@ class AltStoreConfiguration(unittest.TestCase):
 
     def test_the_icon_is_duskember_in_altstore_and_duskjade_everywhere_else(self) -> None:
         for target, configuration, icon, other in (
-            ("Andarium", "Debug", "DuskJade", "DuskEmber"),
-            ("Andarium", "Release", "DuskJade", "DuskEmber"),
-            ("Andarium", "AltStore", "DuskEmber", "DuskJade"),
-            ("AndariumPreview", "AltStore", "DuskJade", "DuskEmber"),
+            ("Andarium", "Debug", "GraphDarium", "DuskEmber"),
+            ("Andarium", "Release", "GraphDarium", "DuskEmber"),
+            ("Andarium", "AltStore", "DuskEmber", "GraphDarium"),
+            ("AndariumPreview", "AltStore", "GraphDarium", "DuskEmber"),
         ):
             with self.subTest(target=target, configuration=configuration):
                 found = settings(target, configuration)

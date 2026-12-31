@@ -1,65 +1,23 @@
-Kernarium
-===
+<img src="graphdarium/logo/graphdarium.svg" width="96" alt="">
 
-Run a real Linux kernel natively on iOS, through the magic of [User-mode Linux](https://en.wikipedia.org/wiki/User-mode_Linux).
+# GraphDarium
 
-## Apps
+A fork of [Andarium](https://github.com/imxieyi/Kernarium), which runs Android on iPhone and iPad, that aims to run a guest built from the GrapheneOS sources instead of LineageOS.
 
-### Andarium
+**Status:** the application is built and published here. Its Android system is still Andarium's LineageOS 24 image; a GrapheneOS-based image does not exist yet.
 
-The app was released on App Store but removed by Apple later due to violation of App Review Guidelines:
-```
-Guideline 2.5.2 & 1.1 - Performance - Software Requirements
+## Build
 
+The [`IPA` workflow](.github/workflows/ipa.yml) builds the application from this source and publishes it as a pre-release. It reuses the runtime frameworks and system image of the pinned upstream release ([`graphdarium/scripts/base.env`](graphdarium/scripts/base.env)).
 
-We noticed that the app includes functionality that isn’t focused on the experience for supported Apple platforms.
+An Android image needs an x86_64 Linux builder with 64 GiB of memory and 400 GiB of free disk ([`android/lineage-24`](android/lineage-24/README.md)).
 
+## Limits
 
-Specifically, your app allows users to replicate Android operating systems on iOS platforms.
-```
+A guest inside an iOS application cannot have GrapheneOS's hardware-backed protections: verified boot, hardware attestation and memory tagging.
 
-An Android emulator app built on the Kernarium runtime is **no longer** available for download in App Store. Source code is available under [`Andarium/`](/Andarium/).
-
-#### Sideloading
-
-See [Andarium's official site](https://kernarium.com/andarium/#install) for the AltStore or SideStore source, install steps and requirements.
-
-### Kernarium
-
-A generic Linux emulator app capable of running various Linux distributions. It's still at an early stage of development and isn't ready for release yet. Source code is available under [`Kernarium/`](/Kernarium/).
-
-## Overview
-
-The User-mode Linux kernel is compiled to native arm64 code, then linked to an iOS runtime framework. The kernel runs natively without emulation. Userspace programs are emulated using an [iSH](https://github.com/ish-app/ish)-style threaded interpreter, with SMP support. Guest GPU acceleration is provided by [KosmicKrisp](https://docs.mesa3d.org/drivers/kosmickrisp.html), a translation layer from Vulkan to Metal.
-
-This emulator architecture sits between a full system emulator (like [UTM](https://github.com/utmapp/UTM)) and a full userspace emulator (like [iSH](https://github.com/ish-app/ish)). It combines the benefits of a real Linux kernel and a userspace emulator that only needs to emulate userspace code. It's capable of running advanced workloads including Docker containers, Linux desktops, Wine/Proton and a full Android system at decent speed on modern iOS devices.
-
-## Features
-
-- Kernel
-    - Mainline 6.18 LTS kernel for both Linux and Android guests
-    - Supports most kernel features, including namespaces, SELinux and more
-- CPU emulation
-    - Supports `arm64`, `arm32`, `x86_64` guest instructions
-    - Both interpreter and JIT execution modes
-- GPU acceleration
-    - Vulkan 1.4 via [KosmicKrisp](https://docs.mesa3d.org/drivers/kosmickrisp.html)
-    - OpenGL 4.6 & GLES 3.2 via [Zink](https://docs.mesa3d.org/drivers/zink.html)
-    - Hardware video encoding and decoding (H.264, HEVC; VP9 decoding) via [VideoToolbox](https://developer.apple.com/documentation/videotoolbox)
-- Storage
-    - Supports virtual disks via UBD driver, with discard support
-    - Supports any Linux filesystem including ext2/3/4, erofs, xfs, ...
-    - Supports loop devices and FUSE
-- Network
-    - Full Linux networking stack
-    - Guest network access via [libslirp](https://gitlab.freedesktop.org/slirp/libslirp)
-
-## Build or Embed
-
-Point your coding agent at this repo if you want to build the project or embed its runtime in other apps. The agent guide is [`AGENTS.md`](/AGENTS.md), and the documentation is under [`docs/`](/docs/).
-
-Building Android system image requires a powerful remote x86_64 Linux building machine ([requirements](https://source.android.com/docs/setup/start/requirements)). Alternatively, you can download prebuilt images from [releases](https://github.com/imxieyi/Kernarium/releases) and point your coding agent at it.
+The rest of the documentation is upstream's: [`docs/`](docs/README.md).
 
 ## License
 
-This project is licensed under GPL-2.0-or-later, except where a file's SPDX header says otherwise; see [`LICENSES/`](/LICENSES/).
+GPL-2.0-or-later, except where a file's SPDX header says otherwise; see [`LICENSES/`](LICENSES/). Andarium and Kernarium are by imxieyi and contributors. GraphDarium is an independent project, not affiliated with or endorsed by GrapheneOS, LineageOS or Andarium's author.
