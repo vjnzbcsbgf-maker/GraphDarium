@@ -1,0 +1,16 @@
+; SPDX-License-Identifier: GPL-2.0-or-later
+; The two properties of Andarium's adbd (android/lineage-24/overlay/sepolicy).
+(type kernarium_adb_key_prop)
+(roletype object_r kernarium_adb_key_prop)
+(typeattributeset property_type (kernarium_adb_key_prop))
+(typeattributeset system_property_type (kernarium_adb_key_prop))
+(typeattributeset system_internal_property_type (kernarium_adb_key_prop))
+(allow adbd kernarium_adb_key_prop (file (read getattr map open)))
+(type kernarium_adb_host_prop)
+(roletype object_r kernarium_adb_host_prop)
+(typeattributeset property_type (kernarium_adb_host_prop))
+(typeattributeset system_property_type (kernarium_adb_host_prop))
+(typeattributeset system_public_property_type (kernarium_adb_host_prop))
+(allow adbd kernarium_adb_host_prop (property_service (set)))
+(allow adbd kernarium_adb_host_prop (file (read getattr map open)))
+(allow vendor_init kernarium_adb_host_prop (file (read getattr map open)))
