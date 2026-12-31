@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Build the application and pack an IPA with no signing identity, for tools that
 # sign on install. The ad-hoc signature only carries the entitlements they read.
-# usage: build-ipa.sh OUTPUT.ipa
+# usage: build-ipa.sh ABSOLUTE_PATH/OUTPUT.ipa
 set -euo pipefail
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
@@ -24,4 +24,4 @@ done
 codesign --force --sign - --entitlements "$ROOT/Andarium/Config/Andarium.entitlements" "$APP"
 codesign --verify --deep --strict "$APP"
 rm -f -- "$OUTPUT"
-(cd "$STAGE" && zip -qry - Payload) >"$OUTPUT"
+(cd "$STAGE" && zip -qry "$OUTPUT" Payload)
