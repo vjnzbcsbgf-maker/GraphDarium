@@ -73,15 +73,32 @@ jobs:
           cmake --build "$RUNNER_TEMP/zlib-build" --parallel
           cmake --install "$RUNNER_TEMP/zlib-build"
           ls .build/dependencies/macos-arm64-27/lib/libz.a
+      - uses: actions/cache/restore@v4
+        with:
+          path: .build/presets/macos-unit
+          key: translation-${{ hashFiles('darwin/**', 'tools/aot/**', 'graphdarium/guest/translated_libraries.sh') }}-${{ github.run_id }}
+          restore-keys: translation-${{ hashFiles('darwin/**', 'tools/aot/**', 'graphdarium/guest/translated_libraries.sh') }}-
       - name: Build the test
         run: |
+          # A checkout's new file times would rebuild all of a restored tree.
+          git ls-files -z | xargs -0 touch -h -t 202601010000
           # The unit tree's x86-64 engine needs a dependency build this test does not.
           sed -i '' 's/ OR (UML_TARGET_MACOS AND UML_BUILD_UNIT_TESTS))$/)/' CMakeLists.txt
+          touch -t 202601010000 CMakeLists.txt
+          # Three scenarios name code of LineageOS's libz by its address: the
+          # same code in GrapheneOS's.
+          sed -i '' -e 's/adler32_z = 0xd020;/adler32_z = 0xdb70;/' \
+            -e 's/first = 0x11638, last = 0x116d8;/first = 0xe218, last = 0xe2b8;/' \
+            -e 's/at = 0x8028;/at = 0x9028;/' tests/unit/arm64/arm64_aot_differential_tests.cpp
           libraries=$(graphdarium/guest/translated_libraries.sh library | paste -sd ';' -)
           cmake --preset macos-unit -DUML_BUILD_TOOLING_TESTS=OFF -DUML_AOT_DIAGNOSTICS=ON \
             "-DUML_AOT_IMAGE=$RUNNER_TEMP/release/Payload/Andarium.app/andarium-system" \
             "-DUML_AOT_FSCK_EROFS=$RUNNER_TEMP/fsck" "-DUML_AOT_LIBRARIES=$libraries"
           cmake --build .build/presets/macos-unit --target uml_arm64_aot_differential_tests
+      - uses: actions/cache/save@v4
+        with:
+          path: .build/presets/macos-unit
+          key: translation-${{ hashFiles('darwin/**', 'tools/aot/**', 'graphdarium/guest/translated_libraries.sh') }}-${{ github.run_id }}
       - name: Run the synthetic libraries on both engines
         run: |
           ctest --test-dir .build/presets/macos-unit --output-on-failure \
