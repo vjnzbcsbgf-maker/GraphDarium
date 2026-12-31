@@ -63,12 +63,14 @@ edit 's/^(ro\.product\.(odm|vendor)\.model)=.*/\1=GraphDarium Virtual Device/' "
 # It needs a hypervisor.
 edit '/^ro\.config\.isolated_compilation_enabled=/d' "$X/etc/build.prop"
 # Starting every application from a new runtime takes longer on an emulated CPU
-# than Android waits for it, so secure app spawning starts switched off.
+# than Android waits for it, so secure app spawning starts switched off. Even
+# without it, GrapheneOS's applications can take longer to open than the
+# launcher's multiplier (3 or 5) allows, and Android ends one that was only slow.
 printf '%s\n' service.sf.prime_shader_cache=0 ro.adb.secure=1 >>"$X/etc/build.prop"
 printf '%s\n' persist.adb.tcp.port=5555 sys.use_memfd=true aaudio.mmap_policy=1 aaudio.mmap_exclusive_policy=1 \
 	audio.timecheck.timeout_duration_ms=300000 audio.timecheck.second_chance_duration_ms=200000 \
 	apexd.config.use_fiemap=false ro.camera.enableLazyHal=true persist.sys.strictmode.disable=true \
-	ro.hw_timeout_multiplier=3 persist.security.exec_spawn=false \
+	ro.hw_timeout_multiplier=10 persist.security.exec_spawn=false \
 	ro.config.vc_call_vol_steps=15 ro.config.vc_call_vol_default=15 ro.config.media_vol_default=15 \
 	ro.config.alarm_vol_default=7 ro.config.system_vol_default=7 ro.config.assistant_vol_default=15 \
 	>>"$P/etc/build.prop"
