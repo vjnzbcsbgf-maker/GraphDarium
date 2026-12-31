@@ -61,6 +61,8 @@ jobs:
           "$RUNNER_TEMP/fsck" --help | grep zstd
       - name: Build the test
         run: |
+          # The unit tree's x86-64 engine needs a dependency build this test does not.
+          sed -i '' 's/ OR (UML_TARGET_MACOS AND UML_BUILD_UNIT_TESTS))$/)/' CMakeLists.txt
           libraries=$(graphdarium/guest/translated_libraries.sh library | paste -sd ';' -)
           cmake --preset macos-unit -DUML_BUILD_TOOLING_TESTS=OFF -DUML_AOT_DIAGNOSTICS=ON \
             "-DUML_AOT_IMAGE=$RUNNER_TEMP/release/Payload/Andarium.app/andarium-system" \
