@@ -2,14 +2,14 @@
 
 Before installing:
 
-- It cannot start on the data of an earlier preview, whose system was LineageOS. Erase that Android in the app, or install this one apart. Erasing deletes what is inside that Android.
+- It cannot start on the data of an earlier preview. Erase that Android in the app, or install this one apart. Erasing deletes what is inside that Android.
 - The first start takes several minutes: GrapheneOS compiles its applications in advance.
 - Tested in an emulated arm64 machine only, where Android starts to completion. Not yet tested on an iPhone, whose graphics path the emulated machine does not have.
 
 What it does not have:
 
 - GrapheneOS's own kernel. Its hardened features are absent, and two switches of an application's *Exploit protection* settings, dynamic code loading and native code debugging, show but do not restrict anything.
-- *Secure app spawning*, which starts switched off: on an emulated processor it takes longer than Android waits for an application. It can be switched on in Settings, at that price.
+- *Secure app spawning*, which starts switched off: on an emulated processor it takes longer than Android waits for an application. It can be switched on in Settings, for the system or for one application, at that price.
 - Verified boot, hardware attestation, memory tagging and GrapheneOS updates. They need a Pixel's hardware or GrapheneOS's signature.
 - Andarium's helpers inside Android: clipboard sync, speech, text messages, screen edges and 32-bit applications.
 

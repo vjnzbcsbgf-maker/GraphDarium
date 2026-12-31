@@ -3,8 +3,8 @@
 """Write the manifest of the assembled guest from the base image's.
 
 It is marked an unsigned proof, so the application never starts it on data
-another system wrote (`InstanceRules.decide`), and it declares none of the
-guest helpers that only the base image has.
+another system wrote (`InstanceRules.decide`), and of the base image's optional
+features it declares only those the guest has.
 
 usage: write_manifest.py BASE_MANIFEST SYSTEM_DIR BUILD_ID GRAPHENEOS_VERSION SECURITY_PATCH
 """
@@ -25,6 +25,7 @@ def main(base: str, system: str, build: str, version: str, patch: str) -> None:
     manifest["release_id"] = f"graphdarium-{version}-{digest[:8]}"
     manifest["android"] = {
         "abi_list": ["arm64-v8a"],
+        "boot_options": ["safe_mode"],
         "build_id": build,
         "build_number": 1,
         "build_variant": "user",

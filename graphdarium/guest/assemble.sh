@@ -74,11 +74,17 @@ printf '%s\n' persist.adb.tcp.port=5555 sys.use_memfd=true aaudio.mmap_policy=1 
 python3 -I "$HERE/patch_selinux.py" "$T/system/system/lib64/libselinux.so"
 python3 -I "$HERE/patch_meminfo.py" "$T/system/system/lib64/libmeminfo.so"
 "$HERE/repack_tethering.sh" "$TOOLS" "$T/system/system/apex/com.android.tethering.apex" "$WORK/tethering"
+"$HERE/repack_compat.sh" "$TOOLS" "$T/system/system/app/AppCompatConfig/AppCompatConfig.apk" "$WORK/compat"
 "$TOOLS/fsck.erofs" --extract="$WORK/base/system" "$WORK/base/system.img" >/dev/null
 cat "$WORK/base/system/system/apex/com.android.adbd.apex" >"$T/system/system/apex/com.android.adbd.apex"
+"$HERE/add_scripts.sh" "$REPO/android/lineage-24/overlay" "$X"
 cat "$HERE/odm_sepolicy.cil" >>"$T/odm/etc/selinux/odm_sepolicy.cil"
 printf '%s\n' 'sys.kernarium.adb.host_connected u:object_r:kernarium_adb_host_prop:s0 exact bool' \
 	'ro.boot.kernarium.adb_key u:object_r:kernarium_adb_key_prop:s0 exact string' \
+	'persist.sys.kernarium.virtwifi_saved u:object_r:kernarium_wifi_network_prop:s0 exact enum 1 2' \
+	'persist.sys.kernarium.timezone_applied u:object_r:kernarium_time_zone_prop:s0 exact string' \
+	'persist.sys.kernarium.keyboard_default u:object_r:kernarium_keyboard_default_prop:s0 exact bool' \
+	'ro.boot.kernarium.language u:object_r:kernarium_language_boot_prop:s0 exact string' \
 	>>"$T/odm/etc/selinux/odm_property_contexts"
 
 # One policy from GrapheneOS's platform and Andarium's vendor, compiled here as
