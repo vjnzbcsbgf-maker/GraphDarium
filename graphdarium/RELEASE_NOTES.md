@@ -4,6 +4,7 @@ New in this preview:
 
 - The first setup can be finished. It used to return to *Location services* for ever, because its next step needs a fingerprint or face sensor; it now offers the screen lock there, which can be skipped.
 - The libraries GrapheneOS runs most are translated to the iPhone's instructions in advance, as Andarium does with LineageOS's. Until now every instruction was translated while it ran.
+- Applications that open slowly are no longer closed as if they had stopped. Earlier previews gave them less time than Andarium does.
 - Android keeps the applications used last open for longer when memory is short, instead of closing each one as soon as it leaves the screen.
 - GrapheneOS's updater is gone: its updates are for Pixels.
 
