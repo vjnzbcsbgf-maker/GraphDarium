@@ -3,15 +3,15 @@
 # Put GrapheneOS's system, system_ext and product on Andarium's boot image,
 # vendor and odm, and write a staged system directory. Run as root on Linux.
 # WORK_DIR and OUTPUT_DIR must not exist yet; WORK_DIR is left behind.
-# usage: assemble.sh TOOLS_DIR GRAPHENEOS_DIR ANDARIUM_SYSTEM_DIR WORK_DIR OUTPUT_DIR
+# usage: assemble.sh TOOLS_DIR GRAPHENEOS_DIR ANDARIUM_SYSTEM_DIR SETUP_APK WORK_DIR OUTPUT_DIR
 set -euo pipefail
 shopt -s nullglob
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 REPO=$(CDPATH= cd -- "$HERE/../.." && pwd)
 # shellcheck source=graphdarium/guest/guest.env
 source "$HERE/guest.env"
-TOOLS=$1 GOS=$2 BASE=$3 WORK=$4 OUT=$5
-LEVEL=${EROFS_LEVEL:-15}
+TOOLS=$1 GOS=$2 BASE=$3 SETUP=$4 WORK=$5 OUT=$6
+LEVEL=${EROFS_LEVEL:-9}
 mkdir "$WORK" "$OUT"
 mkdir "$WORK"/{base,images,mount,tree} "$OUT"/{boot,guest,root}
 T=$WORK/tree
@@ -47,6 +47,8 @@ rm -r -- "${X:?}"/priv-app/{ShannonRcs,ShannonIms,EuiccGoogleOverlay,EuiccSuppor
 rm -- "${X:?}"/etc/init/{init.gs_watchdogd,vendor.google.edgetpu_app_service@1.0-service}.rc \
 	"${X:?}/bin/gs_watchdogd" "${X:?}"/bin/hw/vendor.google.edgetpu* \
 	"${X:?}"/etc/vintf/manifest/{com.google.pixel.camera.services@1.0-service-google,vendor.google.edgetpu_app_service@1.0-service}.xml
+# GrapheneOS's updates are for its own devices.
+rm -r -- "$T/system/system/priv-app/Updater"
 # Test sensors.
 rm -- "${X:?}"/apex/com.android.hardware.biometrics.{face,fingerprint}.virtual.apex
 
@@ -67,7 +69,13 @@ printf '%s\n' persist.adb.tcp.port=5555 sys.use_memfd=true aaudio.mmap_policy=1 
 	audio.timecheck.timeout_duration_ms=300000 audio.timecheck.second_chance_duration_ms=200000 \
 	apexd.config.use_fiemap=false ro.camera.enableLazyHal=true persist.sys.strictmode.disable=true \
 	ro.hw_timeout_multiplier=3 persist.security.exec_spawn=false \
+	ro.config.vc_call_vol_steps=15 ro.config.vc_call_vol_default=15 ro.config.media_vol_default=15 \
+	ro.config.alarm_vol_default=7 ro.config.system_vol_default=7 ro.config.assistant_vol_default=15 \
 	>>"$P/etc/build.prop"
+# A guest's memory is a fraction of a Pixel's, and starting an application again
+# is what it does slowest: low memory alone ends the oldest cached applications
+# and not the ones used last.
+printf '%s\n' ro.lmk.lowmem_min_oom_score=920 ro.lmk.psi_partial_stall_ms=200 >>"$P/etc/build.prop"
 
 # A kernel without a BPF JIT or GrapheneOS's own process flags, and the adbd the
 # app talks to.
@@ -78,6 +86,9 @@ python3 -I "$HERE/patch_meminfo.py" "$T/system/system/lib64/libmeminfo.so"
 "$TOOLS/fsck.erofs" --extract="$WORK/base/system" "$WORK/base/system.img" >/dev/null
 cat "$WORK/base/system/system/apex/com.android.adbd.apex" >"$T/system/system/apex/com.android.adbd.apex"
 "$HERE/add_scripts.sh" "$REPO/android/lineage-24/overlay" "$X"
+install -d "$X/priv-app/GraphDariumSetup"
+install -m 644 "$SETUP" "$X/priv-app/GraphDariumSetup/GraphDariumSetup.apk"
+setfattr -n security.selinux -v u:object_r:system_file:s0 "$X/priv-app/GraphDariumSetup"{,/GraphDariumSetup.apk}
 cat "$HERE/odm_sepolicy.cil" >>"$T/odm/etc/selinux/odm_sepolicy.cil"
 printf '%s\n' 'sys.kernarium.adb.host_connected u:object_r:kernarium_adb_host_prop:s0 exact bool' \
 	'ro.boot.kernarium.adb_key u:object_r:kernarium_adb_key_prop:s0 exact string' \
