@@ -3,6 +3,6 @@
 - GraphDarium name, logo and black interface.
 - Runtime frameworks and Android image are those of [Andarium 1.4](https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.4), unchanged.
 - No signing identity: AltStore, SideStore or LiveContainer signs it on install.
-- Needs iOS 26 or later, an A14 or newer, and the Increased Memory Limit entitlement. In LiveContainer, LiveContainer itself must be signed with that entitlement.
+- Needs iOS 26 or later and an A14 or newer. The Increased Memory Limit entitlement is optional: without it, Android gets less memory.
 
 GraphDarium is not affiliated with GrapheneOS, LineageOS or the author of Andarium.
