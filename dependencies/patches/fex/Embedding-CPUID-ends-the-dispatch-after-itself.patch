@@ -1,0 +1,105 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Mon, 19 Oct 2026 14:44:24 +0900
+Subject: [PATCH] Embedding: CPUID ends the dispatch after itself
+
+x86's protocol for code that another processor changes has the writer
+store the code and then a flag, and the processor that runs the code
+wait for the flag and execute a serializing instruction before it
+runs the new code. CPUID is the serializing instruction user code
+has besides IRET. An embedding host that keeps translations of guest
+code looks for code changes between dispatches, but embedded CPUID ran
+in line and the dispatch went on, so a thread whose only barrier was
+CPUID ran the translation it held from before the flag.
+
+Embedded CPUID now ends with a new EmbedderSerialize op, which leaves
+the dispatch at the next instruction with EMBEDDER_EXIT_SERIALIZE,
+the instruction retired, as SYSCALL leaves it for the host's kernel.
+It costs an exit per CPUID, which programs avoid on hot paths anyway.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ FEXCore/Source/Interface/Core/JIT/EmbedderMemory.cpp | 12 ++++++++++++
+ FEXCore/Source/Interface/Core/OpcodeDispatcher.cpp   |  9 +++++++++
+ FEXCore/Source/Interface/IR/IR.json                  |  8 ++++++++
+ FEXCore/include/FEXCore/Core/CoreState.h             |  5 +++++
+ 4 files changed, 34 insertions(+)
+
+diff --git a/FEXCore/Source/Interface/Core/JIT/EmbedderMemory.cpp b/FEXCore/Source/Interface/Core/JIT/EmbedderMemory.cpp
+index 48294c62c98766bd1d8152c2c3f73f31ee241cf3..2f6afecca9b968c991e9c7f7cb50c8d571f731ec 100644
+--- a/FEXCore/Source/Interface/Core/JIT/EmbedderMemory.cpp
++++ b/FEXCore/Source/Interface/Core/JIT/EmbedderMemory.cpp
+@@ -199,6 +199,18 @@ DEF_OP(EmbedderRaiseGP) {
+   cbnz_OrRestart(ARMEmitter::Size::i32Bit, GetReg(Op->Value), Entry);
+ }
+ 
++DEF_OP(EmbedderSerialize) {
++  const auto Op = IROp->C<IR::IROp_EmbedderSerialize>();
++  LOGMAN_THROW_A_FMT(Embedded(), "EmbedderSerialize outside embedding");
++  auto Site = fextl::make_unique<EmbedderBudgetSite>();
++  Site->GuestRIP = Op->NextRIP;
++  Site->ExitReason = Core::EMBEDDER_EXIT_SERIALIZE;
++  Site->Unretired = EmbedderUnretired(true);
++  auto* Entry = &Site->Entry;
++  EmbedderBudgetSites.push_back(std::move(Site));
++  b_OrRestart(Entry);
++}
++
+ void Arm64JITCore::EmbedderAtomic(ARMEmitter::Register Address, uint32_t Size, std::function<void(ARMEmitter::Register)> Op) {
+   const auto Host = EmbedderTranslate(Address, Size, Core::EMBEDDER_ACCESS_ATOMIC);
+   auto* Site = EmbedderColdSites.back().get();
+diff --git a/FEXCore/Source/Interface/Core/OpcodeDispatcher.cpp b/FEXCore/Source/Interface/Core/OpcodeDispatcher.cpp
+index 4532c7664996619b89bc796f6bfd9bf7047f740f..e0511966671169cf1f8f083e0b8234cc8928ef4f 100644
+--- a/FEXCore/Source/Interface/Core/OpcodeDispatcher.cpp
++++ b/FEXCore/Source/Interface/Core/OpcodeDispatcher.cpp
+@@ -1582,6 +1582,15 @@ void OpDispatchBuilder::CPUIDOp(OpcodeArgs) {
+   StoreGPRRegister(X86State::REG_RBX, RBX);
+   StoreGPRRegister(X86State::REG_RCX, RCX);
+   StoreGPRRegister(X86State::REG_RDX, RDX);
++
++  if (CTX->Embedded) {
++    // CPUID serializes: the code after it is the code other processors
++    // stored before it, which the host checks for between dispatches. The
++    // exit spills the static registers, so commit cached writes first.
++    CalculateDeferredFlags();
++    FlushRegisterCache();
++    _EmbedderSerialize(Op->PC + Op->InstSize);
++  }
+ }
+ 
+ uint32_t OpDispatchBuilder::GetConstantShift(X86Tables::DecodedOp Op, bool Is1Bit) {
+diff --git a/FEXCore/Source/Interface/IR/IR.json b/FEXCore/Source/Interface/IR/IR.json
+index eed79364631e09902663c3fb5bde633ae3c607b9..b7c64e5a023fa9d2b92c04e657011b23f9961dca 100644
+--- a/FEXCore/Source/Interface/IR/IR.json
++++ b/FEXCore/Source/Interface/IR/IR.json
+@@ -812,6 +812,14 @@
+         "HasSideEffects": true
+       },
+ 
++      "EmbedderSerialize u64:$NextRIP": {
++        "Desc": ["Embedded only: leaves the dispatch at NextRIP with EMBEDDER_EXIT_SERIALIZE, the",
++                 "instruction retired. Ends a serializing instruction, after which x86 runs the code",
++                 "another processor stored before it, so the host looks for code changes first."
++                ],
++        "HasSideEffects": true
++      },
++
+       "CacheLineClear GPR:$Addr, i1:$Serialize": {
+         "Desc": ["Does a 64 byte cacheline clear at the address specified",
+                  "Only clears the data cachelines. Doesn't do any zeroing",
+diff --git a/FEXCore/include/FEXCore/Core/CoreState.h b/FEXCore/include/FEXCore/Core/CoreState.h
+index c5a3f79214531f248fd400673d895f1c9fd66fa0..f18b28fb01a642d9b9cff9677b47ed5ad736b792 100644
+--- a/FEXCore/include/FEXCore/Core/CoreState.h
++++ b/FEXCore/include/FEXCore/Core/CoreState.h
+@@ -415,6 +415,11 @@ enum EmbedderExitReason : uint32_t {
+   // An access the alignment check found misaligned while RFLAGS.AC is set:
+   // RIP names the instruction, which has done nothing, and x86 raises #AC.
+   EMBEDDER_EXIT_ALIGNMENT_FAULT = 12,
++  // A serializing instruction, CPUID, retired: RIP names the next
++  // instruction. x86 runs code another processor stored before the
++  // instruction from there on, so the host looks for code changes before it
++  // runs on.
++  EMBEDDER_EXIT_SERIALIZE = 13,
+ };
+ 
+ // Access info passed to the TLB-miss stub.

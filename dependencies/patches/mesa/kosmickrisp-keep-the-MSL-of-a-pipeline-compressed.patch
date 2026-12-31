@@ -1,0 +1,909 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 21:17:54 +0900
+Subject: [PATCH] kosmickrisp: keep the MSL of a pipeline compressed
+
+A pipeline reads the MSL it was built from again only to build another
+Metal pipeline from it, for a render pass that binds fewer attachments
+than the pipeline declares, and to write a pipeline cache. The text is
+still the largest thing a pipeline keeps, tens of KiB for a small shader
+and a third of a MiB for a large one, and the vertex shader holds a
+second copy of the fragment text.
+
+A shader now compresses each text once, when its Metal pipelines are
+built, with Apple's libcompression. LZFSE gives MSL a fifth of its size
+(LZ4 a third) and decompresses at over a GB/s; it compresses at 0.12
+GB/s, which a pipeline pays once, and the vertex shader copies the
+compressed fragment bytes instead of compressing them again. A build
+from the text, a variant for another set of attachments or a pipeline
+loaded from a cache, decompresses into a temporary copy that it frees
+once Metal has the library. A pipeline library's precompile, which hands
+its text to Metal's library cache and is destroyed, and a dynamic
+vertex-input variant, which drops its text for the parent to regenerate,
+never compress.
+
+A pipeline cache carries the compressed bytes, and a shader read from
+one keeps them compressed, so a cache is smaller by what the text saves
+and loading it compresses nothing. The serialized text gains its stored
+length and codec, and the cache UUID now takes in
+KK_SHADER_BINARY_FORMAT, so an older driver's blobs are refused rather
+than read as the new layout. A length a blob cannot hold is refused
+before anything is allocated for it.
+
+Twenty-four graphics and twenty-four compute pipelines of 19 KiB and 14
+KiB texts hold 1.28 MB of MSL, now 0.25 MB; the heap grows by a third
+less, and their cache is 0.63 MB instead of 1.67 MB. Compressing costs
+about 9 us per KiB of text: 0.19 ms on a pipeline Metal already has
+cached (2.5 ms), and within the run-to-run spread on one it compiles (36
+ms).
+
+test_msl_packing checks that the MSL of created pipelines is held packed
+and that the heap holds the compressed size, that a cache is smaller
+than the text and a cache loaded from it holds the same text, still
+packed, that raster variants are packed and cached, and that a render
+pass that binds fewer attachments renders from the packed text. Run with
+--bench N it prints what N pipelines cost, for a comparison against a
+driver that keeps the text. test_msl_pack checks the compressed form on
+its own, including the bytes a cache cannot legitimately hold.
+
+Keep packed MSL and the cache format for upstream compiled graphics and
+compute pipelines. Revisit raster and attachment variants, GPL
+precompile exclusions, and the integration fixture after topics 49, 63
+and 88 land.
+---
+ src/kosmickrisp/vulkan/kk_msl_pack.c         | 241 +++++++++++++++++++
+ src/kosmickrisp/vulkan/kk_msl_pack.h         |  95 ++++++++
+ src/kosmickrisp/vulkan/kk_physical_device.c  |   5 +
+ src/kosmickrisp/vulkan/kk_shader.c           | 139 ++++++++---
+ src/kosmickrisp/vulkan/kk_shader.h           |   9 +-
+ src/kosmickrisp/vulkan/meson.build           |  22 ++
+ src/kosmickrisp/vulkan/tests/test_msl_pack.c | 167 +++++++++++++
+ 7 files changed, 635 insertions(+), 43 deletions(-)
+ create mode 100644 src/kosmickrisp/vulkan/kk_msl_pack.c
+ create mode 100644 src/kosmickrisp/vulkan/kk_msl_pack.h
+ create mode 100644 src/kosmickrisp/vulkan/tests/test_msl_pack.c
+
+diff --git a/src/kosmickrisp/vulkan/kk_msl_pack.c b/src/kosmickrisp/vulkan/kk_msl_pack.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..59a2546b4aefefa0ca3553c7b28e2295dc229f48
+--- /dev/null
++++ b/src/kosmickrisp/vulkan/kk_msl_pack.c
+@@ -0,0 +1,241 @@
++/*
++ * Copyright 2026 Google LLC
++ * SPDX-License-Identifier: MIT
++ */
++
++#include "kk_msl_pack.h"
++
++#include <stdlib.h>
++#include <string.h>
++
++#include "util/ralloc.h"
++
++#if defined(__APPLE__)
++#include <compression.h>
++#endif
++
++/* LZFSE gives MSL a fifth of its size (LZ4 a third) and decompresses at over
++ * a GB/s, so a build from the compressed text costs a few tenths of a
++ * millisecond more than one from the plain text. */
++#if defined(__APPLE__)
++#define KK_MSL_CODEC KK_MSL_CODEC_LZFSE
++#else
++#define KK_MSL_CODEC KK_MSL_CODEC_STORED
++#endif
++
++/* Compresses text[0, size) into a buffer of exactly the compressed size, or
++ * returns NULL when the codec does not make it smaller. */
++static uint8_t *
++kk_msl_compress(const char *text, uint32_t size, uint32_t *packed_size)
++{
++#if defined(__APPLE__)
++   /* The codec writes at most `size - 1` bytes, because anything that does not
++    * fit is not worth keeping. */
++   if (size < 2)
++      return NULL;
++
++   uint8_t *buffer = malloc(size - 1);
++   if (buffer == NULL)
++      return NULL;
++
++   const size_t written = compression_encode_buffer(
++      buffer, size - 1, (const uint8_t *)text, size, NULL,
++      COMPRESSION_LZFSE);
++   if (written == 0) {
++      free(buffer);
++      return NULL;
++   }
++
++   /* The buffer is as large as the text.  Keep a block of exactly the
++    * compressed size, since holding the rest would defeat the purpose of
++    * compressing. */
++   uint8_t *packed = malloc(written);
++   if (packed != NULL) {
++      memcpy(packed, buffer, written);
++      *packed_size = written;
++   }
++   free(buffer);
++   return packed;
++#else
++   (void)text;
++   (void)size;
++   (void)packed_size;
++   return NULL;
++#endif
++}
++
++bool
++kk_msl_pack(struct msl_compile_data *data)
++{
++   if (data->code == NULL || data->packed != NULL)
++      return data->packed != NULL;
++
++   const size_t length = strlen(data->code) + 1;
++   if (length > KK_MSL_MAX_CODE_SIZE)
++      return false;
++
++   uint32_t packed_size = 0;
++   uint8_t *packed = kk_msl_compress(data->code, length, &packed_size);
++   if (packed == NULL)
++      return false;
++
++   ralloc_free(data->code);
++   data->code = NULL;
++   data->packed = packed;
++   data->packed_size = packed_size;
++   data->code_size = length;
++   data->codec = KK_MSL_CODEC;
++   return true;
++}
++
++bool
++kk_msl_pack_copy(struct msl_compile_data *dst,
++                 const struct msl_compile_data *src)
++{
++   if (dst->code == NULL || dst->packed != NULL || src->packed == NULL)
++      return false;
++
++   /* The same text compresses to the same bytes, so the sizes tell the texts
++    * apart cheaply; the caller says they are the same text. */
++   if (strlen(dst->code) + 1 != src->code_size)
++      return false;
++
++   uint8_t *packed = malloc(src->packed_size);
++   if (packed == NULL)
++      return false;
++   memcpy(packed, src->packed, src->packed_size);
++
++   ralloc_free(dst->code);
++   dst->code = NULL;
++   dst->packed = packed;
++   dst->packed_size = src->packed_size;
++   dst->code_size = src->code_size;
++   dst->codec = src->codec;
++   return true;
++}
++
++bool
++kk_msl_adopt(struct msl_compile_data *data, enum kk_msl_codec codec,
++             const void *bytes, uint32_t packed_size, uint32_t code_size)
++{
++   if (codec >= KK_MSL_CODEC_COUNT || code_size < 1 ||
++       code_size > KK_MSL_MAX_CODE_SIZE || packed_size < 1 ||
++       packed_size > code_size)
++      return false;
++   if (codec == KK_MSL_CODEC_STORED && packed_size != code_size)
++      return false;
++#if !defined(__APPLE__)
++   if (codec != KK_MSL_CODEC_STORED)
++      return false;
++#endif
++
++   if (codec == KK_MSL_CODEC_STORED) {
++      /* The text itself is no smaller packed than plain, so keep it plain. */
++      char *code = ralloc_size(NULL, code_size);
++      if (code == NULL)
++         return false;
++      memcpy(code, bytes, code_size);
++      if (code[code_size - 1] != '\0') {
++         ralloc_free(code);
++         return false;
++      }
++      data->code = code;
++      return true;
++   }
++
++   uint8_t *packed = malloc(packed_size);
++   if (packed == NULL)
++      return false;
++   memcpy(packed, bytes, packed_size);
++
++   data->packed = packed;
++   data->packed_size = packed_size;
++   data->code_size = code_size;
++   data->codec = codec;
++   return true;
++}
++
++bool
++kk_msl_has_text(const struct msl_compile_data *data)
++{
++   return data->code != NULL || data->packed != NULL;
++}
++
++const char *
++kk_msl_text(const struct msl_compile_data *data, char **scratch)
++{
++   *scratch = NULL;
++   if (data->code != NULL)
++      return data->code;
++   if (data->packed == NULL)
++      return NULL;
++
++#if defined(__APPLE__)
++   if (data->codec != KK_MSL_CODEC_LZFSE)
++      return NULL;
++
++   char *text = malloc(data->code_size);
++   if (text == NULL)
++      return NULL;
++
++   const size_t read = compression_decode_buffer(
++      (uint8_t *)text, data->code_size, data->packed, data->packed_size, NULL,
++      COMPRESSION_LZFSE);
++   /* The terminator is part of the text, and a text that is not terminated is
++    * not one this driver compressed. */
++   if (read != data->code_size || text[data->code_size - 1] != '\0') {
++      free(text);
++      return NULL;
++   }
++
++   *scratch = text;
++   return text;
++#else
++   return NULL;
++#endif
++}
++
++void
++kk_msl_text_release(char *scratch)
++{
++   free(scratch);
++}
++
++size_t
++kk_msl_resident_bytes(const struct msl_compile_data *data)
++{
++   if (data->packed != NULL)
++      return data->packed_size;
++   if (data->code != NULL)
++      return strlen(data->code) + 1;
++   return 0;
++}
++
++size_t
++kk_msl_text_bytes(const struct msl_compile_data *data)
++{
++   if (data->packed != NULL)
++      return data->code_size;
++   if (data->code != NULL)
++      return strlen(data->code) + 1;
++   return 0;
++}
++
++void
++kk_msl_drop(struct msl_compile_data *data)
++{
++   ralloc_free(data->code);
++   data->code = NULL;
++   free(data->packed);
++   data->packed = NULL;
++   data->packed_size = 0;
++   data->code_size = 0;
++}
++
++void
++kk_msl_finish(struct msl_compile_data *data)
++{
++   kk_msl_drop(data);
++   ralloc_free(data->entrypoint_name);
++   data->entrypoint_name = NULL;
++}
+diff --git a/src/kosmickrisp/vulkan/kk_msl_pack.h b/src/kosmickrisp/vulkan/kk_msl_pack.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..116e3f3cb4b3ed4fde9e440832d10bac8fe8ac6f
+--- /dev/null
++++ b/src/kosmickrisp/vulkan/kk_msl_pack.h
+@@ -0,0 +1,95 @@
++/*
++ * Copyright 2026 Google LLC
++ * SPDX-License-Identifier: MIT
++ */
++
++#ifndef KK_MSL_PACK_H
++#define KK_MSL_PACK_H 1
++
++#include <stdbool.h>
++#include <stddef.h>
++#include <stdint.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/* The MSL source of one Metal function and the name of the entrypoint to build
++ * it from.
++ *
++ * A shader needs its MSL again only to build another Metal pipeline from it
++ * (a render pass that binds fewer attachments than the pipeline declares) and
++ * to write it to a pipeline cache, and the text is the largest thing a
++ * pipeline keeps: tens of KiB for a small shader, a third of a MiB for a large
++ * one.  So a finished shader holds it compressed.  Exactly one of three forms
++ * is live: the plain text in `code`, the compressed text in `packed`, or
++ * neither once the owner dropped it.  kk_msl_text() gives the text of either
++ * of the first two.
++ */
++struct msl_compile_data {
++   char *code;
++   char *entrypoint_name;
++   /* malloc'd, so the heap accounts exactly for the bytes it holds. */
++   uint8_t *packed;
++   /* Bytes of `packed`, and of the text with its terminator. */
++   uint32_t packed_size;
++   uint32_t code_size;
++   /* An enum kk_msl_codec. */
++   uint8_t codec;
++};
++
++/* The serialized form of a text carries its codec, so the one a build picks
++ * can change without making the bytes of an older one unreadable. */
++enum kk_msl_codec {
++   /* The bytes are the text itself. */
++   KK_MSL_CODEC_STORED = 0,
++   KK_MSL_CODEC_LZFSE = 1,
++   KK_MSL_CODEC_COUNT,
++};
++
++/* The most a text may hold, which is what a cache can ask a driver to hold. */
++#define KK_MSL_MAX_CODE_SIZE (256u << 20)
++
++/* Replaces the plain text by its compressed form when that is smaller.  The
++ * text stays when it is not, or when memory is short.  Returns whether the
++ * text is now compressed. */
++bool kk_msl_pack(struct msl_compile_data *data);
++
++/* Gives `dst`, whose plain text is the same as the compressed text of `src`, a
++ * copy of that compressed text instead of compressing it again.  Returns
++ * whether it did, and otherwise leaves `dst` alone. */
++bool kk_msl_pack_copy(struct msl_compile_data *dst,
++                      const struct msl_compile_data *src);
++
++/* Adopts compressed bytes read from a cache without decompressing them.  The
++ * bytes are copied.  Returns false when the sizes cannot be a text or memory
++ * is short. */
++bool kk_msl_adopt(struct msl_compile_data *data, enum kk_msl_codec codec,
++                  const void *bytes, uint32_t packed_size,
++                  uint32_t code_size);
++
++/* Whether the data holds a text in either form. */
++bool kk_msl_has_text(const struct msl_compile_data *data);
++
++/* The plain text, or NULL when there is none or when decompressing it ran out
++ * of memory or found the bytes corrupt.  A compressed text is decompressed into
++ * a temporary copy, which `*scratch` points to and the caller releases with
++ * kk_msl_text_release() once it is done with the returned text. */
++const char *kk_msl_text(const struct msl_compile_data *data, char **scratch);
++void kk_msl_text_release(char *scratch);
++
++/* The bytes of the text the data holds now, and of the text it stands for. */
++size_t kk_msl_resident_bytes(const struct msl_compile_data *data);
++size_t kk_msl_text_bytes(const struct msl_compile_data *data);
++
++/* Frees the text in whichever form it is held; the entrypoint stays. */
++void kk_msl_drop(struct msl_compile_data *data);
++
++/* Frees the text and the entrypoint. */
++void kk_msl_finish(struct msl_compile_data *data);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* KK_MSL_PACK_H */
+diff --git a/src/kosmickrisp/vulkan/kk_physical_device.c b/src/kosmickrisp/vulkan/kk_physical_device.c
+index 13b592059c8660a153ebcec545de71a78a8ac248..911c27d3255d7762569f3f0819c138c67f2fe7ef 100644
+--- a/src/kosmickrisp/vulkan/kk_physical_device.c
++++ b/src/kosmickrisp/vulkan/kk_physical_device.c
+@@ -12,6 +12,7 @@
+ #include "kk_image.h"
+ #include "kk_instance.h"
+ #include "kk_nir_lower_vbo.h"
++#include "kk_shader.h"
+ #include "kk_sync.h"
+ #include "kk_wsi.h"
+ 
+@@ -1055,6 +1056,10 @@ kk_physical_device_init_pipeline_cache(struct kk_physical_device *pdev)
+ 
+    _mesa_blake3_update(&blake3_ctx, instance->driver_build_sha,
+                        sizeof(instance->driver_build_sha));
++   /* The build identity changes with every build, but a driver that reads a
++    * cache must also refuse the layout of the blobs an older one wrote. */
++   const uint32_t binary_format = KK_SHADER_BINARY_FORMAT;
++   _mesa_blake3_update(&blake3_ctx, &binary_format, sizeof(binary_format));
+ 
+    unsigned char blake3[BLAKE3_KEY_LEN];
+    _mesa_blake3_final(&blake3_ctx, blake3);
+diff --git a/src/kosmickrisp/vulkan/kk_shader.c b/src/kosmickrisp/vulkan/kk_shader.c
+index 3945b7937d2bbc3efe6f3a45f9fbaf70baeba01e..02d8378a152fa254101adaddfccbf74c8a149f7c 100644
+--- a/src/kosmickrisp/vulkan/kk_shader.c
++++ b/src/kosmickrisp/vulkan/kk_shader.c
+@@ -1009,26 +1009,16 @@ kk_shader_destroy(struct vk_device *vk_dev, struct kk_shader *shader,
+          mtl_release(pipe->gfx.pre_render[i]);
+ 
+       /* Serialization data. */
+-      u_foreach_bit(i, shader->info.vs.additional_stages_bits) {
+-         struct msl_compile_data *data = &shader->msl_data[i];
+-         ralloc_free((void *)data->entrypoint_name);
+-         ralloc_free((void *)data->code);
+-      }
++      u_foreach_bit(i, shader->info.vs.additional_stages_bits)
++         kk_msl_finish(&shader->msl_data[i]);
+ 
+-      ralloc_free(
+-         (void *)shader->transform_feedback_pre_gs_msl.entrypoint_name);
+-      ralloc_free((void *)shader->transform_feedback_pre_gs_msl.code);
+-      ralloc_free((void *)shader->geometry_main_msl.entrypoint_name);
+-      ralloc_free((void *)shader->geometry_main_msl.code);
+-      ralloc_free((void *)shader->geometry_count_msl.entrypoint_name);
+-      ralloc_free((void *)shader->geometry_count_msl.code);
+-      ralloc_free((void *)shader->geometry_pre_gs_msl.entrypoint_name);
+-      ralloc_free((void *)shader->geometry_pre_gs_msl.code);
++      kk_msl_finish(&shader->transform_feedback_pre_gs_msl);
++      kk_msl_finish(&shader->geometry_main_msl);
++      kk_msl_finish(&shader->geometry_count_msl);
++      kk_msl_finish(&shader->geometry_pre_gs_msl);
+    }
+ 
+-   struct msl_compile_data *data = &shader->msl_data[shader->info.stage];
+-   ralloc_free((void *)data->entrypoint_name);
+-   ralloc_free((void *)data->code);
++   kk_msl_finish(&shader->msl_data[shader->info.stage]);
+ 
+    vk_shader_free(&dev->vk, pAllocator, &shader->vk);
+ }
+@@ -1919,17 +1909,29 @@ get_empty_nir(struct kk_device *dev, mesa_shader_stage stage,
+    return nir;
+ }
+ 
++static mtl_library *
++kk_msl_new_library(struct kk_device *device, const struct msl_compile_data *data)
++{
++   char *scratch = NULL;
++   const char *code = kk_msl_text(data, &scratch);
++   if (code == NULL)
++      return NULL;
++
++   struct kk_physical_device *pdev = kk_device_physical(device);
++   mtl_library *library = mtl_new_library(
++      device->mtl_compiler_handle, code, pdev->info.msl_version,
++      MTL_MATH_MODE_SAFE, MTL_MATH_FLOATING_POINT_FUNCTIONS_PRECISE);
++   kk_msl_text_release(scratch);
++   return library;
++}
++
+ static VkResult
+ kk_compile_compute_pipeline(struct kk_device *device,
+                             const struct msl_compile_data *data,
+                             uint32_t local_size_threads,
+                             mtl_compute_pipeline_state **pipe)
+ {
+-   struct kk_physical_device *pdev = kk_device_physical(device);
+-
+-   mtl_library *library = mtl_new_library(
+-      device->mtl_compiler_handle, data->code, pdev->info.msl_version,
+-      MTL_MATH_MODE_SAFE, MTL_MATH_FLOATING_POINT_FUNCTIONS_PRECISE);
++   mtl_library *library = kk_msl_new_library(device, data);
+    if (library == NULL)
+       return VK_ERROR_INVALID_SHADER_NV;
+ 
+@@ -2235,8 +2237,6 @@ gather_graphics_pipeline_create_info(
+ static VkResult
+ kk_compile_graphics_pipeline(struct kk_device *device, struct kk_shader *vs)
+ {
+-   struct kk_physical_device *pdev = kk_device_physical(device);
+-
+    VkResult result = VK_SUCCESS;
+    struct kk_pipeline_handles *pipe = &vs->pipeline;
+    mesa_shader_stage vs_stage = MESA_SHADER_VERTEX;
+@@ -2290,9 +2290,7 @@ kk_compile_graphics_pipeline(struct kk_device *device, struct kk_shader *vs)
+    }
+ 
+    const struct msl_compile_data *vs_data = &vs->msl_data[vs_stage];
+-   mtl_library *vertex_library = mtl_new_library(
+-      device->mtl_compiler_handle, vs_data->code, pdev->info.msl_version,
+-      MTL_MATH_MODE_SAFE, MTL_MATH_FLOATING_POINT_FUNCTIONS_PRECISE);
++   mtl_library *vertex_library = kk_msl_new_library(device, vs_data);
+    if (vertex_library == NULL)
+       return VK_ERROR_INVALID_SHADER_NV;
+ 
+@@ -2301,9 +2299,7 @@ kk_compile_graphics_pipeline(struct kk_device *device, struct kk_shader *vs)
+                                           vs_data->entrypoint_name);
+ 
+    const struct msl_compile_data *fs_data = &vs->msl_data[MESA_SHADER_FRAGMENT];
+-   mtl_library *fragment_library = mtl_new_library(
+-      device->mtl_compiler_handle, fs_data->code, pdev->info.msl_version,
+-      MTL_MATH_MODE_SAFE, MTL_MATH_FLOATING_POINT_FUNCTIONS_PRECISE);
++   mtl_library *fragment_library = kk_msl_new_library(device, fs_data);
+    if (fragment_library == NULL) {
+       result = VK_ERROR_INVALID_SHADER_NV;
+       goto destroy_vertex;
+@@ -2425,6 +2421,46 @@ kk_defer_graphics_shaders(struct kk_device *dev, uint32_t shader_count,
+    return vk_error(dev, VK_ERROR_OUT_OF_HOST_MEMORY);
+ }
+ 
++/* Every Metal pipeline a shader needs is built by now, so the MSL it was built
++ * from is kept compressed for pipeline cache serialization. */
++static void
++kk_pack_shader_msl(struct kk_shader *shader, struct kk_shader *const *sources,
++                   uint32_t source_count)
++{
++   for (uint32_t stage = 0; stage < MESA_SHADER_STAGES; stage++) {
++      struct msl_compile_data *data = &shader->msl_data[stage];
++      if (data->code == NULL)
++         continue;
++
++      /* The vertex shader of a pipeline carries a copy of each other stage's
++       * text, which that stage's own shader has compressed by now. */
++      bool copied = false;
++      if (stage != shader->info.stage) {
++         for (uint32_t i = 0; i < source_count && !copied; i++) {
++            if (sources[i] != shader && sources[i]->info.stage == stage)
++               copied = kk_msl_pack_copy(data, &sources[i]->msl_data[stage]);
++         }
++      }
++      if (!copied)
++         kk_msl_pack(data);
++   }
++
++   kk_msl_pack(&shader->transform_feedback_pre_gs_msl);
++   kk_msl_pack(&shader->geometry_main_msl);
++   kk_msl_pack(&shader->geometry_count_msl);
++   kk_msl_pack(&shader->geometry_pre_gs_msl);
++}
++
++static void
++kk_pack_shaders_msl(struct kk_shader *const *shaders, uint32_t shader_count)
++{
++   /* The shaders that only hold their own text go first, so that the vertex
++    * shader copies theirs. */
++   for (uint32_t i = 1; i < shader_count; i++)
++      kk_pack_shader_msl(shaders[i], shaders, shader_count);
++   kk_pack_shader_msl(shaders[0], shaders, shader_count);
++}
++
+ static VkResult
+ kk_compile_shaders_impl(struct vk_device *device, uint32_t shader_count,
+                         struct vk_shader_compile_info *infos,
+@@ -2796,6 +2832,8 @@ kk_compile_shaders_impl(struct vk_device *device, uint32_t shader_count,
+       /* Memset the output array */
+       memset(shaders_out, 0, shader_count * sizeof(*shaders_out));
+    } else {
++      if (shader_count > 0)
++         kk_pack_shaders_msl(shaders, shader_count);
+       memcpy(shaders_out, shaders, shader_count * sizeof(*shaders_out));
+    }
+ 
+@@ -3079,15 +3117,29 @@ kk_link_graphics_pipeline(
+    return VK_SUCCESS;
+ }
+ 
++/* The text goes to the blob in the form the shader holds it, so a pipeline
++ * cache holds the compressed text and loading it compresses nothing:
++ *
++ *    u32 entrypoint length, u32 text length, u32 stored length, u8 codec,
++ *    the entrypoint, the stored bytes
++ *
++ * where the stored bytes are the text itself for KK_MSL_CODEC_STORED. */
+ static void
+ kk_msl_data_serialize(const struct msl_compile_data *data, struct blob *blob)
+ {
+    uint32_t entrypoint_length = strlen(data->entrypoint_name) + 1;
+-   uint32_t code_length = strlen(data->code) + 1;
++   const void *bytes = data->packed != NULL ? (const void *)data->packed
++                                            : (const void *)data->code;
++   const uint32_t stored_length = kk_msl_resident_bytes(data);
++   const uint32_t code_length = kk_msl_text_bytes(data);
++   const uint8_t codec =
++      data->packed != NULL ? data->codec : KK_MSL_CODEC_STORED;
+    blob_write_uint32(blob, entrypoint_length);
+    blob_write_uint32(blob, code_length);
++   blob_write_uint32(blob, stored_length);
++   blob_write_uint8(blob, codec);
+    blob_write_bytes(blob, data->entrypoint_name, entrypoint_length);
+-   blob_write_bytes(blob, data->code, code_length);
++   blob_write_bytes(blob, bytes, stored_length);
+ }
+ 
+ static void
+@@ -3139,18 +3191,27 @@ kk_msl_data_deserialize(struct blob_reader *blob,
+ {
+    const uint32_t entrypoint_length = blob_read_uint32(blob);
+    const uint32_t code_length = blob_read_uint32(blob);
++   const uint32_t stored_length = blob_read_uint32(blob);
++   const uint8_t codec = blob_read_uint8(blob);
++   /* Lengths a blob cannot hold are corrupt, and are refused before anything
++    * is allocated for them. */
++   if (blob->overrun || entrypoint_length == 0 ||
++       entrypoint_length > blob->end - blob->current ||
++       stored_length > blob->end - blob->current - entrypoint_length)
++      return VK_ERROR_INCOMPATIBLE_SHADER_BINARY_EXT;
++
+    data->entrypoint_name = ralloc_array(NULL, char, entrypoint_length);
+    if (data->entrypoint_name == NULL)
+       return VK_ERROR_OUT_OF_HOST_MEMORY;
+-
+-   data->code = ralloc_array(NULL, char, code_length);
+-   if (data->code == NULL)
+-      return VK_ERROR_OUT_OF_HOST_MEMORY;
+-
+    blob_copy_bytes(blob, (void *)data->entrypoint_name, entrypoint_length);
+-   blob_copy_bytes(blob, (void *)data->code, code_length);
++   if (data->entrypoint_name[entrypoint_length - 1] != '\0')
++      return VK_ERROR_INCOMPATIBLE_SHADER_BINARY_EXT;
+ 
+-   if (blob->overrun)
++   /* The compressed text stays compressed: it is decompressed only to build a
++    * pipeline from it. */
++   const void *bytes = blob_read_bytes(blob, stored_length);
++   if (blob->overrun ||
++       !kk_msl_adopt(data, codec, bytes, stored_length, code_length))
+       return VK_ERROR_INCOMPATIBLE_SHADER_BINARY_EXT;
+ 
+    return VK_SUCCESS;
+diff --git a/src/kosmickrisp/vulkan/kk_shader.h b/src/kosmickrisp/vulkan/kk_shader.h
+index 9e7698191dc11fa4e2d5a5c58e3e7a4af8ebf34d..6427f81ddbe1ab5e2a2ce904421f2c1d049b15d8 100644
+--- a/src/kosmickrisp/vulkan/kk_shader.h
++++ b/src/kosmickrisp/vulkan/kk_shader.h
+@@ -9,6 +9,7 @@
+ #define KK_SHADER_H 1
+ 
+ #include "kk_device_memory.h"
++#include "kk_msl_pack.h"
+ #include "kk_private.h"
+ 
+ #include "kosmickrisp/bridge/mtl_format.h"
+@@ -158,10 +159,10 @@ struct kk_pipeline_handles {
+    };
+ };
+ 
+-struct msl_compile_data {
+-   char *code;
+-   char *entrypoint_name;
+-};
++/* Layout of a serialized shader, in the pipeline cache identity: a blob of
++ * another layout is not offered to this driver.  2: MSL is serialized
++ * compressed. */
++#define KK_SHADER_BINARY_FORMAT 2
+ 
+ struct kk_shader {
+    struct vk_shader vk;
+diff --git a/src/kosmickrisp/vulkan/meson.build b/src/kosmickrisp/vulkan/meson.build
+index 3b18381f995c7a13b4d9f7c99255512d8dc35843..35bc9228b35992c074c1f31d1fa15fcb8107a58c 100644
+--- a/src/kosmickrisp/vulkan/meson.build
++++ b/src/kosmickrisp/vulkan/meson.build
+@@ -116,6 +116,8 @@ kk_files = files(
+   'kk_sampler.h',
+   'kk_sampler.c',
+   'kk_shader.h',
++  'kk_msl_pack.h',
++  'kk_msl_pack.c',
+   'kk_shader.c',
+   'kk_sync.h',
+   'kk_sync.c',
+@@ -137,7 +139,16 @@ kk_entrypoints = custom_target(
+ 
+ relative_dir = fs.relative_to(meson.global_source_root(), meson.global_build_root())
+ 
++# The MSL text a shader keeps is compressed (kk_msl_pack.c).  The SDK has
++# libcompression as a text stub only, which find_library does not look for
++# when the build prefers static libraries.
++kk_compression_dep = []
++if host_machine.system() == 'darwin'
++  kk_compression_dep = declare_dependency(link_args : ['-lcompression'])
++endif
++
+ kk_deps = [
++  kk_compression_dep,
+   idep_nir,
+   idep_mesautil,
+   idep_vulkan_runtime,
+@@ -960,4 +971,15 @@ if with_tests
+     suite : ['kosmickrisp'],
+   )
+ 
++  test(
++    'kosmickrisp_msl_pack',
++    executable(
++      'test_kosmickrisp_msl_pack',
++      files('tests/test_msl_pack.c', 'kk_msl_pack.c'),
++      include_directories : kk_test_include_directories,
++      dependencies : [idep_mesautil, kk_compression_dep],
++    ),
++    suite : ['kosmickrisp'],
++  )
++
+ endif
+diff --git a/src/kosmickrisp/vulkan/tests/test_msl_pack.c b/src/kosmickrisp/vulkan/tests/test_msl_pack.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..ca4496d78152ffea230e1e148a66c41ebacfbad1
+--- /dev/null
++++ b/src/kosmickrisp/vulkan/tests/test_msl_pack.c
+@@ -0,0 +1,167 @@
++/*
++ * Copyright 2026 Google LLC
++ * SPDX-License-Identifier: MIT
++ *
++ * The compressed form of a shader's MSL text: what packs and what stays plain,
++ * that the text comes back from either form, that a copy of the compressed
++ * bytes stands for the text, and that bytes that cannot be a compressed text
++ * are refused rather than decompressed into a buffer the wrong size.
++ */
++
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "kosmickrisp/vulkan/kk_msl_pack.h"
++#include "util/ralloc.h"
++
++#define CHECK(condition)                                                       \
++   do {                                                                        \
++      if (!(condition)) {                                                      \
++         fprintf(stderr, "%s:%d: check failed: %s\n", __FILE__, __LINE__,      \
++                 #condition);                                                  \
++         abort();                                                              \
++      }                                                                        \
++   } while (0)
++
++/* Text of about `size` bytes that looks like generated MSL. */
++static char *
++msl_like(unsigned size, unsigned seed)
++{
++   char *text = ralloc_strdup(NULL, "#include <metal_stdlib>\n");
++   for (unsigned i = 0; strlen(text) < size; i++) {
++      ralloc_asprintf_append(&text,
++                             "    t%u = t%u * float(%u.5e-01) + in.vary_%02u;\n",
++                             i, i / 2, (i * 7 + seed) % 97, i % 16);
++   }
++   return text;
++}
++
++static void
++set_text(struct msl_compile_data *data, char *text)
++{
++   memset(data, 0, sizeof(*data));
++   data->code = text;
++   data->entrypoint_name = ralloc_strdup(NULL, "main_entrypoint");
++}
++
++int main(void)
++{
++   struct msl_compile_data data;
++
++   /* A text of real size packs to a fraction of it, and comes back whole. */
++   char *original = msl_like(20000, 1);
++   const size_t original_size = strlen(original) + 1;
++   set_text(&data, ralloc_strdup(NULL, original));
++   CHECK(kk_msl_has_text(&data));
++   CHECK(kk_msl_resident_bytes(&data) == original_size);
++   CHECK(kk_msl_pack(&data));
++   CHECK(data.code == NULL && data.packed != NULL);
++   CHECK(data.code_size == original_size);
++   CHECK(data.packed_size * 3 < original_size);
++   CHECK(kk_msl_resident_bytes(&data) == data.packed_size);
++   CHECK(kk_msl_text_bytes(&data) == original_size);
++   CHECK(kk_msl_has_text(&data));
++   CHECK(kk_msl_pack(&data));
++   char *scratch = NULL;
++   const char *text = kk_msl_text(&data, &scratch);
++   CHECK(text != NULL && scratch == text);
++   CHECK(strcmp(text, original) == 0);
++   kk_msl_text_release(scratch);
++
++   /* A copy of the compressed bytes stands for the same text, and only for
++    * text of that size. */
++   struct msl_compile_data copy;
++   set_text(&copy, ralloc_strdup(NULL, original));
++   CHECK(kk_msl_pack_copy(&copy, &data));
++   CHECK(copy.code == NULL && copy.packed != NULL && copy.packed != data.packed);
++   CHECK(copy.packed_size == data.packed_size &&
++         memcmp(copy.packed, data.packed, data.packed_size) == 0);
++   struct msl_compile_data other;
++   set_text(&other, msl_like(5000, 2));
++   CHECK(!kk_msl_pack_copy(&other, &data));
++   CHECK(other.code != NULL && other.packed == NULL);
++   kk_msl_finish(&other);
++   kk_msl_finish(&copy);
++
++   /* The bytes of a cache are adopted as they are, and refused when they
++    * cannot be a text of the size they claim. */
++   struct msl_compile_data adopted;
++   memset(&adopted, 0, sizeof(adopted));
++   CHECK(kk_msl_adopt(&adopted, KK_MSL_CODEC_LZFSE, data.packed,
++                      data.packed_size, data.code_size));
++   CHECK(adopted.packed != data.packed && adopted.code == NULL);
++   text = kk_msl_text(&adopted, &scratch);
++   CHECK(text != NULL && strcmp(text, original) == 0);
++   kk_msl_text_release(scratch);
++   kk_msl_drop(&adopted);
++   CHECK(!kk_msl_has_text(&adopted));
++
++   CHECK(!kk_msl_adopt(&adopted, KK_MSL_CODEC_COUNT, data.packed,
++                       data.packed_size, data.code_size));
++   CHECK(!kk_msl_adopt(&adopted, KK_MSL_CODEC_LZFSE, data.packed, 0,
++                       data.code_size));
++   CHECK(!kk_msl_adopt(&adopted, KK_MSL_CODEC_LZFSE, data.packed,
++                       data.packed_size, 0));
++   CHECK(!kk_msl_adopt(&adopted, KK_MSL_CODEC_LZFSE, data.packed,
++                       data.code_size + 1, data.code_size));
++   CHECK(!kk_msl_adopt(&adopted, KK_MSL_CODEC_LZFSE, data.packed,
++                       data.packed_size, KK_MSL_MAX_CODE_SIZE + 1));
++   CHECK(!kk_msl_adopt(&adopted, KK_MSL_CODEC_STORED, original, 10, 11));
++   CHECK(!adopted.code && !adopted.packed);
++
++   /* Bytes cut short, or that stand for a text of another size, decompress to
++    * nothing. */
++   CHECK(kk_msl_adopt(&adopted, KK_MSL_CODEC_LZFSE, data.packed,
++                      data.packed_size / 2, data.code_size));
++   CHECK(kk_msl_text(&adopted, &scratch) == NULL && scratch == NULL);
++   kk_msl_drop(&adopted);
++   CHECK(kk_msl_adopt(&adopted, KK_MSL_CODEC_LZFSE, data.packed,
++                      data.packed_size, data.code_size - 1));
++   CHECK(kk_msl_text(&adopted, &scratch) == NULL && scratch == NULL);
++   kk_msl_drop(&adopted);
++   CHECK(kk_msl_adopt(&adopted, KK_MSL_CODEC_LZFSE, data.packed,
++                      data.packed_size, data.code_size + 1));
++   CHECK(kk_msl_text(&adopted, &scratch) == NULL && scratch == NULL);
++   kk_msl_finish(&adopted);
++
++   /* A stored text, the form of one that does not compress, stays plain. */
++   CHECK(kk_msl_adopt(&adopted, KK_MSL_CODEC_STORED, "plain text", 11, 11));
++   CHECK(adopted.code != NULL && adopted.packed == NULL);
++   text = kk_msl_text(&adopted, &scratch);
++   CHECK(text == adopted.code && scratch == NULL);
++   CHECK(!kk_msl_adopt(&adopted, KK_MSL_CODEC_STORED, "unterminated", 12, 12));
++   kk_msl_finish(&adopted);
++
++   /* Text that does not get smaller, or is too small to, is left alone. */
++   char noise[2000];
++   unsigned state = 12345;
++   for (unsigned i = 0; i < sizeof(noise) - 1; i++) {
++      state = state * 1664525u + 1013904223u;
++      noise[i] = 33 + (state >> 24) % 94;
++   }
++   noise[sizeof(noise) - 1] = '\0';
++   set_text(&data, ralloc_strdup(NULL, noise));
++   struct msl_compile_data noisy = data;
++   memset(&data, 0, sizeof(data));
++   CHECK(!kk_msl_pack(&noisy) || noisy.packed_size < sizeof(noise));
++   kk_msl_finish(&noisy);
++
++   struct msl_compile_data tiny;
++   set_text(&tiny, ralloc_strdup(NULL, ""));
++   CHECK(!kk_msl_pack(&tiny));
++   CHECK(tiny.code != NULL && kk_msl_resident_bytes(&tiny) == 1);
++   kk_msl_finish(&tiny);
++
++   /* An empty entry holds nothing, whichever way it is asked. */
++   struct msl_compile_data empty;
++   memset(&empty, 0, sizeof(empty));
++   CHECK(!kk_msl_has_text(&empty) && !kk_msl_pack(&empty));
++   CHECK(kk_msl_text(&empty, &scratch) == NULL);
++   CHECK(kk_msl_resident_bytes(&empty) == 0 && kk_msl_text_bytes(&empty) == 0);
++   kk_msl_finish(&empty);
++
++   ralloc_free(original);
++   printf("MSL text packing passed\n");
++   return 0;
++}

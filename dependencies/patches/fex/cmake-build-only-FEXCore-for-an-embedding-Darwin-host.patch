@@ -1,0 +1,85 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Sun, 4 Oct 2026 01:55:26 +0900
+Subject: [PATCH] cmake: build only FEXCore for an embedding Darwin host
+
+With FEXCORE_EMBEDDED, configure on Apple, skip the frontends under
+Source/ and the range-v3 only they use, and spell link-time garbage
+collection for ld64.
+---
+ CMakeLists.txt            | 8 +++++++-
+ Data/CMake/LinkerGC.cmake | 7 ++++++-
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 89765883ffc7a95309cd072e32fba6dedc81bf6c..0c0088e77b99b005560b4a4391918ed3e97f4edb 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -49,6 +49,7 @@ option(ENABLE_GLIBC_ALLOCATOR_HOOK_FAULT "Enables glibc memory allocation hookin
+ 
+ option(USE_PDB_DEBUGINFO "Build debug info in PDB format" FALSE)
+ option(BUILD_STEAM_SUPPORT "Enable Steam integration" FALSE)
++option(FEXCORE_EMBEDDED "Build only the FEXCore library for an embedding host" FALSE)
+ 
+ set(X86_32_TOOLCHAIN_FILE
+   "${CMAKE_CURRENT_SOURCE_DIR}/Data/CMake/toolchain_x86_32.cmake"
+@@ -90,7 +91,7 @@ if (NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+   message(FATAL_ERROR "Unsupported pointer size ${CMAKE_SIZEOF_VOID_P}."
+     " FEX only supports 64-bit (8-byte pointer) systems."
+     " If you believe this is in error, file an issue.")
+-elseif (NOT (WIN32 OR CMAKE_SYSTEM_NAME STREQUAL "Linux"))
++elseif (NOT (WIN32 OR CMAKE_SYSTEM_NAME STREQUAL "Linux" OR (APPLE AND FEXCORE_EMBEDDED)))
+   message(FATAL_ERROR "Unsupported system type ${CMAKE_SYSTEM_NAME}."
+     " FEX only supports Linux and Windows."
+     " If you believe this is in error, file an issue.")
+@@ -485,6 +486,8 @@ else()
+   endif()
+ endif()
+ 
++# Only the frontends under Source/ use range-v3.
++if (NOT FEXCORE_EMBEDDED)
+ if (NOT BUILD_STEAM_SUPPORT)
+   find_package(range-v3 QUIET)
+ endif()
+@@ -494,6 +497,7 @@ if (NOT range-v3_FOUND)
+   target_compile_definitions(range-v3 INTERFACE
+     RANGES_DISABLE_DEPRECATED_WARNINGS)
+ endif()
++endif()
+ 
+ add_subdirectory(External/tiny-json/)
+ 
+@@ -698,6 +702,7 @@ add_subdirectory(FEXHeaderUtils/)
+ add_subdirectory(CodeEmitter/)
+ add_subdirectory(FEXCore/)
+ 
++if (NOT FEXCORE_EMBEDDED)
+ if (ARCHITECTURE_arm64 AND NOT MINGW AND NOT BUILD_STEAM_SUPPORT)
+   # Binfmt_misc files must be installed prior to Source/ installs
+   add_subdirectory(Data/binfmts/)
+@@ -708,6 +713,7 @@ add_subdirectory(Source/)
+ if (NOT BUILD_STEAM_SUPPORT)
+   add_subdirectory(Data/AppConfig/)
+ endif()
++endif()
+ 
+ if (NOT MINGW)
+   # Install the ThunksDB file
+diff --git a/Data/CMake/LinkerGC.cmake b/Data/CMake/LinkerGC.cmake
+index ea70bbf786bc670a44450d129060cbf963f351f9..0f965a74395c762f940d1d5e9fc41e94533c956f 100644
+--- a/Data/CMake/LinkerGC.cmake
++++ b/Data/CMake/LinkerGC.cmake
+@@ -6,7 +6,12 @@
+ # --as-needed  : Only includes libraries that are actually needed in the final output
+ 
+ macro(LinkerGC target)
+-  if (CMAKE_BUILD_TYPE MATCHES "RELEASE")
++  if (APPLE)
++    # ld64 spells link-time garbage collection differently.
++    if (CMAKE_BUILD_TYPE MATCHES "RELEASE")
++      target_link_options(${target} PRIVATE "LINKER:-dead_strip")
++    endif()
++  elseif (CMAKE_BUILD_TYPE MATCHES "RELEASE")
+     target_link_options(${target} PRIVATE
+       "LINKER:--gc-sections"
+       "LINKER:--strip-all"

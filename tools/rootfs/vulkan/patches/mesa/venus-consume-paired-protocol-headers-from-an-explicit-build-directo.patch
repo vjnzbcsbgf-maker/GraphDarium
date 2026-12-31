@@ -1,0 +1,354 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 19:53:08 +0900
+Subject: [PATCH] venus: consume paired protocol headers from an explicit build
+ directory
+
+Carry explicit paired headers across upstream's include reordering and
+use the external include path in new Venus translation units.
+---
+ meson.options                                 | 7 +++++++
+ src/virtio/vulkan/meson.build                 | 7 +++++++
+ src/virtio/vulkan/vn_acceleration_structure.c | 2 +-
+ src/virtio/vulkan/vn_buffer.c                 | 4 ++--
+ src/virtio/vulkan/vn_command_buffer.c         | 4 ++--
+ src/virtio/vulkan/vn_common.c                 | 2 +-
+ src/virtio/vulkan/vn_cs.h                     | 2 +-
+ src/virtio/vulkan/vn_descriptor_heap.c        | 2 +-
+ src/virtio/vulkan/vn_descriptor_set.c         | 8 ++++----
+ src/virtio/vulkan/vn_device.c                 | 2 +-
+ src/virtio/vulkan/vn_device_memory.c          | 4 ++--
+ src/virtio/vulkan/vn_host_copy.c              | 2 +-
+ src/virtio/vulkan/vn_image.c                  | 8 ++++----
+ src/virtio/vulkan/vn_instance.c               | 6 +++---
+ src/virtio/vulkan/vn_physical_device.c        | 2 +-
+ src/virtio/vulkan/vn_pipeline.c               | 8 ++++----
+ src/virtio/vulkan/vn_query_pool.c             | 2 +-
+ src/virtio/vulkan/vn_queue.c                  | 4 ++--
+ src/virtio/vulkan/vn_render_pass.c            | 4 ++--
+ src/virtio/vulkan/vn_ring.c                   | 2 +-
+ src/virtio/vulkan/vn_sync.c                   | 8 ++++----
+ 21 files changed, 52 insertions(+), 38 deletions(-)
+
+diff --git a/meson.options b/meson.options
+index beb2837beadd7abf001fdb03614789068c0e23a3..fd29f2e6f81451fb5a5b724555c6fdf34475485f 100644
+--- a/meson.options
++++ b/meson.options
+@@ -188,6 +188,13 @@ option(
+   description : 'Link libclc SPIR-V statically.',
+ )
+ 
++option(
++   'venus-protocol-dir',
++   type : 'string',
++   value : '',
++   description : 'Absolute build directory containing the paired generated Venus driver headers',
++)
++
+ option(
+   'vulkan-drivers',
+   type : 'array',
+diff --git a/src/virtio/vulkan/meson.build b/src/virtio/vulkan/meson.build
+index 881201a2a470023a60dcd3c60fe0c13ccf39973c..199e036cca8b0773d76a0a8967f9c85b56457774 100644
+--- a/src/virtio/vulkan/meson.build
++++ b/src/virtio/vulkan/meson.build
+@@ -92,7 +92,14 @@ libvn_files = files(
+   'vn_sync.c',
+ )
+ 
++vn_protocol_dir = get_option('venus-protocol-dir')
++if not fs.is_absolute(vn_protocol_dir) or not fs.is_file(
++    vn_protocol_dir / 'vn_protocol_driver.h')
++  error('Virtio requires -Dvenus-protocol-dir pointing to the paired generated driver headers')
++endif
++
+ vn_incs = [
++  include_directories(vn_protocol_dir),
+   inc_include,
+   inc_src,
+   inc_virtio,
+diff --git a/src/virtio/vulkan/vn_acceleration_structure.c b/src/virtio/vulkan/vn_acceleration_structure.c
+index 163c6a52736dc25f1e31fb9719db6aaa5f683ec6..fc8b3d147796e94af56035e8a70bf52ce158f91e 100644
+--- a/src/virtio/vulkan/vn_acceleration_structure.c
++++ b/src/virtio/vulkan/vn_acceleration_structure.c
+@@ -5,7 +5,7 @@
+ 
+ #include "vn_acceleration_structure.h"
+ 
+-#include "vn_protocol_driver_acceleration_structure.h"
++#include <vn_protocol_driver_acceleration_structure.h>
+ 
+ #include "vn_device.h"
+ 
+diff --git a/src/virtio/vulkan/vn_buffer.c b/src/virtio/vulkan/vn_buffer.c
+index 9b02c7eee8c034a9081bcbc4440896f8dd412f32..2b10f1d24e37450c5750d7494fbad83330de48b8 100644
+--- a/src/virtio/vulkan/vn_buffer.c
++++ b/src/virtio/vulkan/vn_buffer.c
+@@ -10,8 +10,8 @@
+ 
+ #include "vn_buffer.h"
+ 
+-#include "vn_protocol_driver_buffer.h"
+-#include "vn_protocol_driver_buffer_view.h"
++#include <vn_protocol_driver_buffer.h>
++#include <vn_protocol_driver_buffer_view.h>
+ 
+ #include "vn_device.h"
+ #include "vn_device_memory.h"
+diff --git a/src/virtio/vulkan/vn_command_buffer.c b/src/virtio/vulkan/vn_command_buffer.c
+index 0567b6d28af7d8e9f0b16165626571402ecfc1a8..059879a7d5213873f6794acbb56cdcffb4e373c0 100644
+--- a/src/virtio/vulkan/vn_command_buffer.c
++++ b/src/virtio/vulkan/vn_command_buffer.c
+@@ -11,8 +11,8 @@
+ #include "vn_command_buffer.h"
+ 
+ #include "vk_synchronization.h"
+-#include "vn_protocol_driver_command_buffer.h"
+-#include "vn_protocol_driver_command_pool.h"
++#include <vn_protocol_driver_command_buffer.h>
++#include <vn_protocol_driver_command_pool.h>
+ 
+ #include "vn_descriptor_set.h"
+ #include "vn_device.h"
+diff --git a/src/virtio/vulkan/vn_common.c b/src/virtio/vulkan/vn_common.c
+index 1288dadfc626f8822023474244a5dbc8128d4391..0687b71b020f9069c3cd05248a348579b18518aa 100644
+--- a/src/virtio/vulkan/vn_common.c
++++ b/src/virtio/vulkan/vn_common.c
+@@ -16,7 +16,7 @@
+ #include "util/os_misc.h"
+ #include "util/u_debug.h"
+ #include "vk_enum_to_str.h"
+-#include "vn_protocol_driver_info.h"
++#include <vn_protocol_driver_info.h>
+ 
+ #include "vn_instance.h"
+ #include "vn_ring.h"
+diff --git a/src/virtio/vulkan/vn_cs.h b/src/virtio/vulkan/vn_cs.h
+index 56ce13029094e13d50e36270b726f7d71b608488..156d83c7800e6df802e292e5471c7b7e4635d6b6 100644
+--- a/src/virtio/vulkan/vn_cs.h
++++ b/src/virtio/vulkan/vn_cs.h
+@@ -8,7 +8,7 @@
+ 
+ #include "vn_common.h"
+ 
+-#include "vn_protocol_driver_info.h"
++#include <vn_protocol_driver_info.h>
+ 
+ #define VN_CS_ENCODER_BUFFER_INITIALIZER(storage)                            \
+    (struct vn_cs_encoder_buffer)                                             \
+diff --git a/src/virtio/vulkan/vn_descriptor_heap.c b/src/virtio/vulkan/vn_descriptor_heap.c
+index 7ca6fb2d37866bd5f991f7a5bb57dcbe2f804dee..48891dcdd0c43cbbe6ffe9bb809efa0fad0b4a64 100644
+--- a/src/virtio/vulkan/vn_descriptor_heap.c
++++ b/src/virtio/vulkan/vn_descriptor_heap.c
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: MIT
+  */
+ 
+-#include "vn_protocol_driver_descriptor_heap.h"
++#include <vn_protocol_driver_descriptor_heap.h>
+ 
+ #include "vn_descriptor.h"
+ #include "vn_device.h"
+diff --git a/src/virtio/vulkan/vn_descriptor_set.c b/src/virtio/vulkan/vn_descriptor_set.c
+index 3542b158e3fa5b5b82c606975c988b3554df8fa2..1a498f98acad1e3b28f06aa246e546be7b542aee 100644
+--- a/src/virtio/vulkan/vn_descriptor_set.c
++++ b/src/virtio/vulkan/vn_descriptor_set.c
+@@ -10,10 +10,10 @@
+ 
+ #include "vn_descriptor_set.h"
+ 
+-#include "vn_protocol_driver_descriptor_pool.h"
+-#include "vn_protocol_driver_descriptor_set.h"
+-#include "vn_protocol_driver_descriptor_set_layout.h"
+-#include "vn_protocol_driver_descriptor_update_template.h"
++#include <vn_protocol_driver_descriptor_pool.h>
++#include <vn_protocol_driver_descriptor_set.h>
++#include <vn_protocol_driver_descriptor_set_layout.h>
++#include <vn_protocol_driver_descriptor_update_template.h>
+ 
+ #include "vn_device.h"
+ #include "vn_pipeline.h"
+diff --git a/src/virtio/vulkan/vn_device.c b/src/virtio/vulkan/vn_device.c
+index 872a6efb182aebd37247881182afb726212a4b7d..d42df4a75c4f5f4f9f1b3eee3ded7b93727409a9 100644
+--- a/src/virtio/vulkan/vn_device.c
++++ b/src/virtio/vulkan/vn_device.c
+@@ -12,7 +12,7 @@
+ 
+ #include "util/disk_cache.h"
+ #include "util/hex.h"
+-#include "vn_protocol_driver_device.h"
++#include <vn_protocol_driver_device.h>
+ 
+ #include "vn_android.h"
+ #include "vn_instance.h"
+diff --git a/src/virtio/vulkan/vn_device_memory.c b/src/virtio/vulkan/vn_device_memory.c
+index eaa2e97547355d04ec0a2a754e5030ccaa2dbc7a..078dae0da2d301ddddbfb815d46d8466f818b4c9 100644
+--- a/src/virtio/vulkan/vn_device_memory.c
++++ b/src/virtio/vulkan/vn_device_memory.c
+@@ -11,8 +11,8 @@
+ #include "vn_device_memory.h"
+ 
+ #include "vk_debug_utils.h"
+-#include "vn_protocol_driver_device_memory.h"
+-#include "vn_protocol_driver_transport.h"
++#include <vn_protocol_driver_device_memory.h>
++#include <vn_protocol_driver_transport.h>
+ 
+ #include "vn_android.h"
+ #include "vn_buffer.h"
+diff --git a/src/virtio/vulkan/vn_host_copy.c b/src/virtio/vulkan/vn_host_copy.c
+index e9b6c9a6bd022ab0317d76bb911dbdbeb062fd7f..e2f24f46b3cebbae39e4c4808ab24fd63f011927 100644
+--- a/src/virtio/vulkan/vn_host_copy.c
++++ b/src/virtio/vulkan/vn_host_copy.c
+@@ -6,7 +6,7 @@
+ #include "vn_common.h"
+ 
+ #include "vk_format.h"
+-#include "vn_protocol_driver_host_copy.h"
++#include <vn_protocol_driver_host_copy.h>
+ 
+ #include "vn_device.h"
+ 
+diff --git a/src/virtio/vulkan/vn_image.c b/src/virtio/vulkan/vn_image.c
+index caa440517c749c78e38705fcdb29954aa3c1d6cf..c6c5c905803c91d64fb2520342f72dda6fa76738 100644
+--- a/src/virtio/vulkan/vn_image.c
++++ b/src/virtio/vulkan/vn_image.c
+@@ -11,10 +11,10 @@
+ #include "vn_image.h"
+ 
+ #include "vk_format.h"
+-#include "vn_protocol_driver_image.h"
+-#include "vn_protocol_driver_image_view.h"
+-#include "vn_protocol_driver_sampler.h"
+-#include "vn_protocol_driver_sampler_ycbcr_conversion.h"
++#include <vn_protocol_driver_image.h>
++#include <vn_protocol_driver_image_view.h>
++#include <vn_protocol_driver_sampler.h>
++#include <vn_protocol_driver_sampler_ycbcr_conversion.h>
+ 
+ #include "vn_android.h"
+ #include "vn_device.h"
+diff --git a/src/virtio/vulkan/vn_instance.c b/src/virtio/vulkan/vn_instance.c
+index 393e97d51e4c02ed88b2896994936847269db571..50c4e6329f08b74b582804993ddd2ffa62410625 100644
+--- a/src/virtio/vulkan/vn_instance.c
++++ b/src/virtio/vulkan/vn_instance.c
+@@ -10,9 +10,9 @@
+ 
+ #include "vn_instance.h"
+ 
+-#include "vn_protocol_driver_info.h"
+-#include "vn_protocol_driver_instance.h"
+-#include "vn_protocol_driver_transport.h"
++#include <vn_protocol_driver_info.h>
++#include <vn_protocol_driver_instance.h>
++#include <vn_protocol_driver_transport.h>
+ 
+ #include "vn_drirc.h"
+ #include "vn_icd.h"
+diff --git a/src/virtio/vulkan/vn_physical_device.c b/src/virtio/vulkan/vn_physical_device.c
+index 099d9c286cf0176d4be5227a4864c318a0599c72..191f23608ab4326a3912784b144786b9d562c1b8 100644
+--- a/src/virtio/vulkan/vn_physical_device.c
++++ b/src/virtio/vulkan/vn_physical_device.c
+@@ -17,7 +17,7 @@
+ #include "util/os_misc.h"
+ #include "vk_android.h"
+ #include "vk_common_entrypoints.h"
+-#include "vn_protocol_driver_device.h"
++#include <vn_protocol_driver_device.h>
+ 
+ #include "vn_android.h"
+ #include "vn_instance.h"
+diff --git a/src/virtio/vulkan/vn_pipeline.c b/src/virtio/vulkan/vn_pipeline.c
+index a95a30108c80a581fafa92703a4b3417545a7e7e..050649577daf61ab240dbe7a43b1ff06e32a4684 100644
+--- a/src/virtio/vulkan/vn_pipeline.c
++++ b/src/virtio/vulkan/vn_pipeline.c
+@@ -10,10 +10,10 @@
+ 
+ #include "vn_pipeline.h"
+ 
+-#include "vn_protocol_driver_pipeline.h"
+-#include "vn_protocol_driver_pipeline_cache.h"
+-#include "vn_protocol_driver_pipeline_layout.h"
+-#include "vn_protocol_driver_shader_module.h"
++#include <vn_protocol_driver_pipeline.h>
++#include <vn_protocol_driver_pipeline_cache.h>
++#include <vn_protocol_driver_pipeline_layout.h>
++#include <vn_protocol_driver_shader_module.h>
+ 
+ #include "vn_descriptor_set.h"
+ #include "vn_device.h"
+diff --git a/src/virtio/vulkan/vn_query_pool.c b/src/virtio/vulkan/vn_query_pool.c
+index ad3ada5cb048a5c167ea8c50fcb702f649019129..bf64902c44d22b5afffc0bcbb41da8384181eb13 100644
+--- a/src/virtio/vulkan/vn_query_pool.c
++++ b/src/virtio/vulkan/vn_query_pool.c
+@@ -10,7 +10,7 @@
+ 
+ #include "vn_query_pool.h"
+ 
+-#include "vn_protocol_driver_query_pool.h"
++#include <vn_protocol_driver_query_pool.h>
+ 
+ #include "vn_device.h"
+ #include "vn_feedback.h"
+diff --git a/src/virtio/vulkan/vn_queue.c b/src/virtio/vulkan/vn_queue.c
+index dd8fc48800f8c550aed1b1b5cfe0a658f2cf830f..6718e877b1e984f0bdf250b63bf084dc60aa30f3 100644
+--- a/src/virtio/vulkan/vn_queue.c
++++ b/src/virtio/vulkan/vn_queue.c
+@@ -10,8 +10,8 @@
+ 
+ #include "vn_queue.h"
+ 
+-#include "vn_protocol_driver_queue.h"
+-#include "vn_protocol_driver_transport.h"
++#include <vn_protocol_driver_queue.h>
++#include <vn_protocol_driver_transport.h>
+ 
+ #include "vn_command_buffer.h"
+ #include "vn_device.h"
+diff --git a/src/virtio/vulkan/vn_render_pass.c b/src/virtio/vulkan/vn_render_pass.c
+index 0c58308e1fcfb4e613825d59ebfbefe4316d95c4..1a2a4964f1fcff5e3700f76a2912f7d6f9b9fe68 100644
+--- a/src/virtio/vulkan/vn_render_pass.c
++++ b/src/virtio/vulkan/vn_render_pass.c
+@@ -11,8 +11,8 @@
+ #include "vn_render_pass.h"
+ 
+ #include "vk_format.h"
+-#include "vn_protocol_driver_framebuffer.h"
+-#include "vn_protocol_driver_render_pass.h"
++#include <vn_protocol_driver_framebuffer.h>
++#include <vn_protocol_driver_render_pass.h>
+ 
+ #include "vn_device.h"
+ #include "vn_image.h"
+diff --git a/src/virtio/vulkan/vn_ring.c b/src/virtio/vulkan/vn_ring.c
+index 8b4b9f05f7d791b8574e82b70965164ce01df5d3..5de9fa011cd2978083f14a5bc0420ad22ebce0ba 100644
+--- a/src/virtio/vulkan/vn_ring.c
++++ b/src/virtio/vulkan/vn_ring.c
+@@ -9,7 +9,7 @@
+ #include <sys/resource.h>
+ #endif
+ 
+-#include "vn_protocol_driver_transport.h"
++#include <vn_protocol_driver_transport.h>
+ 
+ #include "vn_cs.h"
+ #include "vn_instance.h"
+diff --git a/src/virtio/vulkan/vn_sync.c b/src/virtio/vulkan/vn_sync.c
+index b5f71bb10c5fc376127ba5979c90da7a69a4f31b..f05fa899993a9933e4afe5ab9b689c12b4852f01 100644
+--- a/src/virtio/vulkan/vn_sync.c
++++ b/src/virtio/vulkan/vn_sync.c
+@@ -5,10 +5,10 @@
+ 
+ #include "vn_sync.h"
+ 
+-#include "vn_protocol_driver_event.h"
+-#include "vn_protocol_driver_fence.h"
+-#include "vn_protocol_driver_semaphore.h"
+-#include "vn_protocol_driver_transport.h"
++#include <vn_protocol_driver_event.h>
++#include <vn_protocol_driver_fence.h>
++#include <vn_protocol_driver_semaphore.h>
++#include <vn_protocol_driver_transport.h>
+ 
+ #include "vn_device.h"
+ #include "vn_physical_device.h"

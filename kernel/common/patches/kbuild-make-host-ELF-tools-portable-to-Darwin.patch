@@ -1,0 +1,153 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Mon, 3 Aug 2026 17:24:12 +0900
+Subject: [PATCH] kbuild: make host ELF tools portable to Darwin
+
+Apply the reviewed final-state topic without intermediate churn.
+---
+ scripts/link-vmlinux.sh   |  6 +++++-
+ scripts/mod/file2alias.c  |  6 ++++++
+ tools/lib/bpf/btf.c       | 17 ++++++++++++-----
+ tools/lib/bpf/libbpf.c    | 18 ++++++++++++------
+ tools/lib/subcmd/Makefile |  2 +-
+ 5 files changed, 36 insertions(+), 13 deletions(-)
+
+diff --git a/scripts/link-vmlinux.sh b/scripts/link-vmlinux.sh
+index 050791ea1023545e23346928c09558a0aabc516c..e37550dc46829f36df2087741db0d850ea651595 100755
+--- a/scripts/link-vmlinux.sh
++++ b/scripts/link-vmlinux.sh
+@@ -80,7 +80,11 @@ vmlinux_link()
+ 		wl=-Wl,
+ 		ld="${CC}"
+ 		ldflags="${CFLAGS_vmlinux}"
+-		ldlibs="-lutil -lrt -lpthread"
++		if [ "${UML_HOST_OS}" = "Darwin" ]; then
++			ldlibs=""
++		else
++			ldlibs="-lutil -lrt -lpthread"
++		fi
+ 	else
+ 		wl=
+ 		ld="${LD}"
+diff --git a/scripts/mod/file2alias.c b/scripts/mod/file2alias.c
+index 4e99393a35f152d7b95a6c1d2a2368dcb58875b1..5820eb1b881a89fedc691ecfdffb0d751c53169c 100644
+--- a/scripts/mod/file2alias.c
++++ b/scripts/mod/file2alias.c
+@@ -107,6 +107,9 @@ typedef struct {
+ 	__u8 b[16];
+ } guid_t;
+ 
++#ifdef __APPLE__
++#define uuid_t linux_uuid_t
++#endif
+ typedef struct {
+ 	__u8 b[16];
+ } uuid_t;
+@@ -122,6 +125,9 @@ typedef struct {
+  * even potentially has different endianness and word sizes, since
+  * we handle those differences explicitly below */
+ #include "../../include/linux/mod_devicetable.h"
++#ifdef __APPLE__
++#undef uuid_t
++#endif
+ 
+ struct devtable {
+ 	const char *device_id;
+diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
+index 4b0e99f6f5ce9cfb55fdbdecdd4bd148b96734db..8b421d7fa42597f9eb2ded0964c7b3f96335f6ff 100644
+--- a/tools/lib/bpf/btf.c
++++ b/tools/lib/bpf/btf.c
+@@ -1604,8 +1604,10 @@ const void *btf__raw_data(const struct btf *btf_ro, __u32 *size)
+ 	return data;
+ }
+ 
+-__attribute__((alias("btf__raw_data")))
+-const void *btf__get_raw_data(const struct btf *btf, __u32 *size);
++const void *btf__get_raw_data(const struct btf *btf, __u32 *size)
++{
++	return btf__raw_data(btf, size);
++}
+ 
+ const char *btf__str_by_offset(const struct btf *btf, __u32 offset)
+ {
+@@ -3379,8 +3381,10 @@ const void *btf_ext__raw_data(const struct btf_ext *btf_ext, __u32 *size)
+ 	return data;
+ }
+ 
+-__attribute__((alias("btf_ext__raw_data")))
+-const void *btf_ext__get_raw_data(const struct btf_ext *btf_ext, __u32 *size);
++const void *btf_ext__get_raw_data(const struct btf_ext *btf_ext, __u32 *size)
++{
++	return btf_ext__raw_data(btf_ext, size);
++}
+ 
+ enum btf_endianness btf_ext__endianness(const struct btf_ext *btf_ext)
+ {
+@@ -5419,7 +5423,10 @@ struct btf *btf__load_vmlinux_btf(void)
+ 	return libbpf_err_ptr(-ESRCH);
+ }
+ 
+-struct btf *libbpf_find_kernel_btf(void) __attribute__((alias("btf__load_vmlinux_btf")));
++struct btf *libbpf_find_kernel_btf(void)
++{
++	return btf__load_vmlinux_btf();
++}
+ 
+ struct btf *btf__load_module_btf(const char *module_name, struct btf *vmlinux_btf)
+ {
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index f6d29013d669783e52a5b76a3ab7cf3058737926..5da2b239d8f63dbfbc6e178f832b61564c89c087 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -8962,8 +8962,10 @@ int bpf_map__set_pin_path(struct bpf_map *map, const char *path)
+ 	return 0;
+ }
+ 
+-__alias(bpf_map__pin_path)
+-const char *bpf_map__get_pin_path(const struct bpf_map *map);
++const char *bpf_map__get_pin_path(const struct bpf_map *map)
++{
++	return bpf_map__pin_path(map);
++}
+ 
+ const char *bpf_map__pin_path(const struct bpf_map *map)
+ {
+@@ -9424,8 +9426,10 @@ int bpf_program__fd(const struct bpf_program *prog)
+ 	return prog->fd;
+ }
+ 
+-__alias(bpf_program__type)
+-enum bpf_prog_type bpf_program__get_type(const struct bpf_program *prog);
++enum bpf_prog_type bpf_program__get_type(const struct bpf_program *prog)
++{
++	return bpf_program__type(prog);
++}
+ 
+ enum bpf_prog_type bpf_program__type(const struct bpf_program *prog)
+ {
+@@ -9460,8 +9464,10 @@ int bpf_program__set_type(struct bpf_program *prog, enum bpf_prog_type type)
+ 	return 0;
+ }
+ 
+-__alias(bpf_program__expected_attach_type)
+-enum bpf_attach_type bpf_program__get_expected_attach_type(const struct bpf_program *prog);
++enum bpf_attach_type bpf_program__get_expected_attach_type(const struct bpf_program *prog)
++{
++	return bpf_program__expected_attach_type(prog);
++}
+ 
+ enum bpf_attach_type bpf_program__expected_attach_type(const struct bpf_program *prog)
+ {
+diff --git a/tools/lib/subcmd/Makefile b/tools/lib/subcmd/Makefile
+index 8703ab487b68c89406fed575217b57f58e71fb01..aee619cc0cbc55c7487b898e45f213f2510ccd2c 100644
+--- a/tools/lib/subcmd/Makefile
++++ b/tools/lib/subcmd/Makefile
+@@ -90,7 +90,7 @@ define do_install
+ 	if [ ! -d '$2' ]; then             \
+ 		$(INSTALL) -d -m 755 '$2'; \
+ 	fi;                                             \
+-	$(INSTALL) $1 $(if $3,-m $3,) '$2'
++	$(INSTALL) $(if $3,-m $3,) $1 '$2'
+ endef
+ 
+ install_lib: $(LIBFILE)

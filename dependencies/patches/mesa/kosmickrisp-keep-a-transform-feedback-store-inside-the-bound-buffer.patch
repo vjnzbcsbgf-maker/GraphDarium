@@ -1,0 +1,92 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 21:17:46 +0900
+Subject: [PATCH] kosmickrisp: keep a transform feedback store inside the bound
+ buffer
+
+A transform feedback store is addressed by a vertex index the pre-GS
+program derives from the bound buffer's capacity, its byte counter and
+the output layout.  The counter is application state -- it is copied in
+from a counter buffer the application supplies and it survives across
+draws -- so every term of that derivation is reachable from a guest, and
+the store itself had no bound of its own.
+
+Recompute each store's extent and compare it against the range that was
+actually bound.  A write that would leave that range is dropped instead
+of reaching memory the driver was never given.
+
+Guard stores on the existing Poly geometry route using the byte ranges
+already populated by kk_cmd_draw.c. Revisit the TES caller when topic 65
+lands.
+---
+ src/poly/nir/poly_nir.h          |  3 +++
+ src/poly/nir/poly_nir_lower_gs.c | 37 ++++++++++++++++++++++++++++++--
+ 2 files changed, 38 insertions(+), 2 deletions(-)
+
+diff --git a/src/poly/nir/poly_nir.h b/src/poly/nir/poly_nir.h
+index 70715618182fc3eb95dd7c06b212fe16217f97fb..7708f1206cf854f306d2e58c83f8fa6e03068f88 100644
+--- a/src/poly/nir/poly_nir.h
++++ b/src/poly/nir/poly_nir.h
+@@ -96,4 +96,7 @@ poly_passthrough_gs_key_size(uint16_t output_count)
+ }
+ 
+ 
++void poly_nir_xfb_store(struct nir_builder *b, unsigned buffer,
++                        nir_def *addr, nir_def *value, unsigned bytes);
++
+ void poly_nir_passthrough_gs(struct nir_builder *b, const void *key_);
+diff --git a/src/poly/nir/poly_nir_lower_gs.c b/src/poly/nir/poly_nir_lower_gs.c
+index bf0e74db481c8e0ba45f1aa450fa35f124304807..274665966252a1efcf430638da69f0377e7b3b43 100644
+--- a/src/poly/nir/poly_nir_lower_gs.c
++++ b/src/poly/nir/poly_nir_lower_gs.c
+@@ -206,6 +206,37 @@ load_geometry_param_offset(nir_builder *b, uint32_t offset, uint8_t bytes)
+       b, offsetof(struct poly_geometry_params, field),                         \
+       sizeof(((struct poly_geometry_params *)0)->field))
+ 
++/* A transform feedback store is addressed by a vertex index the pre-GS program
++ * derives from the bound buffer's capacity, its byte counter and the output
++ * layout. The counter is application state: it is copied in from a counter
++ * buffer the application supplies and it survives across draws, so every term
++ * of that derivation is reachable from a guest. Recompute the store's own
++ * extent here and compare it against the range that was actually bound, so no
++ * arithmetic upstream of the store can put a write outside the memory the
++ * application gave the driver.
++ */
++void
++poly_nir_xfb_store(nir_builder *b, unsigned buffer, nir_def *addr,
++                   nir_def *value, unsigned bytes)
++{
++   nir_def *base = load_geometry_param_offset(
++      b, offsetof(struct poly_geometry_params, xfb_base_original[buffer]),
++      sizeof(((struct poly_geometry_params *)0)->xfb_base_original[0]));
++   nir_def *size = load_geometry_param_offset(
++      b, offsetof(struct poly_geometry_params, xfb_size[buffer]),
++      sizeof(((struct poly_geometry_params *)0)->xfb_size[0]));
++
++   nir_def *offset = nir_isub(b, addr, base);
++   nir_def *in_bounds =
++      nir_iand(b, nir_uge(b, addr, base),
++               nir_uge(b, nir_u2u64(b, size),
++                       nir_iadd_imm(b, offset, bytes)));
++
++   nir_push_if(b, in_bounds);
++   nir_store_global(b, value, addr);
++   nir_pop_if(b, NULL);
++}
++
+ /* Helpers for lowering I/O to variables */
+ struct lower_output_to_var_slot {
+    nir_variable *output_var;
+@@ -833,8 +864,10 @@ create_gs_rast_shader(const nir_shader *gs, const struct lower_gs_state *state)
+                   nir_imm_int(b, buffer), nir_imm_int(b, stride),
+                   nir_imm_int(b, output.offset));
+ 
+-               nir_store_global(
+-                  b, nir_channels(b, value, output.component_mask), addr);
++               poly_nir_xfb_store(
++                  b, buffer, addr,
++                  nir_channels(b, value, output.component_mask),
++                  util_bitcount(output.component_mask) * 4);
+             }
+             nir_pop_if(b, NULL);
+             nir_pop_if(b, NULL);

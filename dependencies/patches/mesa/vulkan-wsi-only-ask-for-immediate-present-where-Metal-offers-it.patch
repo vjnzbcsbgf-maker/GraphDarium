@@ -1,0 +1,87 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 21:17:42 +0900
+Subject: [PATCH] vulkan/wsi: only ask for immediate present where Metal offers
+ it
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+CAMetalLayer.displaySyncEnabled is macOS-only; every other Apple
+platform composites on the display refresh boundary and the property
+does not exist, so the Metal WSI does not compile for iOS. Keep the
+macOS behaviour and make the request a no-op elsewhere, with the one
+call site routed through the setter so both paths stay in one place.
+
+The surface query agrees: it offers VK_PRESENT_MODE_IMMEDIATE_KHR only
+on macOS, so an iOS client that asks for present modes gets FIFO alone
+rather than choosing IMMEDIATE and silently waiting for the display.
+
+Keep the platform conditional next to upstream’s format mapping include.
+---
+ src/vulkan/wsi/wsi_common_metal.c       |  6 ++++++
+ src/vulkan/wsi/wsi_common_metal_layer.m | 10 +++++++++-
+ 2 files changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/src/vulkan/wsi/wsi_common_metal.c b/src/vulkan/wsi/wsi_common_metal.c
+index 12f3626eb0173a27e5b7883b136d897420904b16..684a2701d09ddeb763951f7bfc5772e525aef43d 100644
+--- a/src/vulkan/wsi/wsi_common_metal.c
++++ b/src/vulkan/wsi/wsi_common_metal.c
+@@ -20,6 +20,8 @@
+ 
+ #include <assert.h>
+ 
++#include <TargetConditionals.h>
++
+ struct wsi_metal {
+    struct wsi_interface base;
+ 
+@@ -39,8 +41,12 @@ wsi_metal_surface_get_support(VkIcdSurfaceBase *surface,
+    return VK_SUCCESS;
+ }
+ 
++/* Only macOS lets a CAMetalLayer present without waiting for the display;
++ * elsewhere the layer ignores the request, so IMMEDIATE is not offered. */
+ static const VkPresentModeKHR present_modes[] = {
++#if TARGET_OS_OSX
+    VK_PRESENT_MODE_IMMEDIATE_KHR,
++#endif
+    VK_PRESENT_MODE_FIFO_KHR,
+ };
+ 
+diff --git a/src/vulkan/wsi/wsi_common_metal_layer.m b/src/vulkan/wsi/wsi_common_metal_layer.m
+index 6308d70da1117cfb4b1939287c9a5573c7a228b7..e17d5a94f88361a529fafe31f21974c5abf917e1 100644
+--- a/src/vulkan/wsi/wsi_common_metal_layer.m
++++ b/src/vulkan/wsi/wsi_common_metal_layer.m
+@@ -7,6 +7,7 @@
+ #include "wsi_common_metal_layer.h"
+ 
+ #include "vk_format.h"
++#include <TargetConditionals.h>
+ 
+ #import <QuartzCore/CAMetalLayer.h>
+ #import <Metal/Metal.h>
+@@ -139,7 +140,14 @@
+ wsi_metal_layer_set_immediate(const CAMetalLayer *metal_layer,
+                               bool enable_immediate)
+ {
++#if TARGET_OS_OSX
+    metal_layer.displaySyncEnabled = !enable_immediate;
++#else
++   /* Only macOS lets a layer present without waiting for the display; every
++    * other Apple platform composites on the refresh boundary. */
++   (void)metal_layer;
++   (void)enable_immediate;
++#endif
+ }
+ 
+ VkResult
+@@ -170,7 +178,7 @@
+       metal_layer.maximumDrawableCount = image_count;
+       metal_layer.drawableSize = (CGSize){.width = width, .height = height};
+       metal_layer.opaque = enable_opaque;
+-      metal_layer.displaySyncEnabled = !enable_immediate;
++      wsi_metal_layer_set_immediate(metal_layer, enable_immediate);
+       metal_layer.pixelFormat = metal_format;
+ 
+       metal_layer.colorspace = cg_color_space;

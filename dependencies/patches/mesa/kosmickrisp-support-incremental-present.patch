@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 21:17:29 +0900
+Subject: [PATCH] kosmickrisp: support incremental present
+
+Keep the full-surface copy for damage hints and preserve upstream's new
+present completion handler.
+
+Keep the full-surface copy for damage hints and preserve upstream's new
+present completion handler.
+---
+ src/kosmickrisp/vulkan/kk_physical_device.c | 1 +
+ src/vulkan/wsi/wsi_common_metal.c           | 5 +++++
+ 2 files changed, 6 insertions(+)
+
+diff --git a/src/kosmickrisp/vulkan/kk_physical_device.c b/src/kosmickrisp/vulkan/kk_physical_device.c
+index 3565b443d748e6963065c88b92b7b28bb0417abe..52f33db2362db96f302b32bc066e8d958308f8bf 100644
+--- a/src/kosmickrisp/vulkan/kk_physical_device.c
++++ b/src/kosmickrisp/vulkan/kk_physical_device.c
+@@ -161,6 +161,7 @@ kk_get_device_extensions(const struct kk_instance *instance,
+       .KHR_shader_subgroup_uniform_control_flow = true,
+       .KHR_shader_untyped_pointers = true,
+ #ifdef KK_USE_WSI_PLATFORM
++      .KHR_incremental_present = true,
+       .KHR_swapchain = true,
+       .KHR_swapchain_maintenance1 = true,
+       .KHR_swapchain_mutable_format = true,
+diff --git a/src/vulkan/wsi/wsi_common_metal.c b/src/vulkan/wsi/wsi_common_metal.c
+index 54542c60c38c4f3082cf2df1650a48c5e65c1c09..12f3626eb0173a27e5b7883b136d897420904b16 100644
+--- a/src/vulkan/wsi/wsi_common_metal.c
++++ b/src/vulkan/wsi/wsi_common_metal.c
+@@ -704,6 +704,11 @@ wsi_metal_swapchain_queue_present(struct wsi_swapchain *wsi_chain,
+          image->drawable, wsi_metal_present_complete, chain->present_info,
+          present_id);
+    }
++   /* VkPresentRegionKHR is an optimization hint.  A newly acquired Metal
++    * drawable has no preserved contents, so the non-software path must keep
++    * its single full-surface GPU copy rather than add staging or another copy.
++    */
++   (void)damage;
+ 
+    if (wsi_chain->wsi->sw) {
+       wsi_metal_layer_blit_and_present(chain->blit_context,

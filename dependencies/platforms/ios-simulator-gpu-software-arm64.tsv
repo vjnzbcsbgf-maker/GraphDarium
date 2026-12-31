@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+field	value
+format	4
+product	apple-gpu-vulkan-experiment
+platform	ios-simulator
+architecture	arm64
+deployment_target	26.0
+linkage	static-and-framework
+payload	static-libepoxy,static-libvirglrenderer,dynamic-MesaEGL-framework,dynamic-MesaGallium-framework,dynamic-Lavapipe-framework,Vulkan-Headers
+gl_provider	llvmpipe,softpipe
+vk_provider	venus-lavapipe
+graphics_api	OpenGL,Vulkan
+presentation_api	Metal
+renderer_features	core-profile,software-rasterizer,readback-scanout,venus,render-server-thread,direct-vulkan-entrypoint
+components	libepoxy,virglrenderer,mesa,vulkan-headers,venus-protocol
+source_manifest	dependencies/manifest.tsv
+common_recipe	apple-gpu-vulkan-experiment-v6
+venus_dynamic_loading	disabled
+vulkan_entrypoint	direct-vkGetInstanceProcAddr
+helper_process	disabled

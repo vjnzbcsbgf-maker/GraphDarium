@@ -1,0 +1,27 @@
+{
+  "cases": 74482,
+  "excluded_records": 132,
+  "fex_records": 2170,
+  "inputs": {
+    "fex_commit": "4f9c1f1e36443d22d7655477e34f51b95b685bf1",
+    "fex_corpus_sha256": "6751eff47c3a6befd934b1244884cec8a941b384f805e1ce6a4d9bf9ee49eaf5",
+    "k_commit": "592380aea04820ea11cfa5475b343f0257f2474e",
+    "native_oracle": {
+      "cpuid_signature": "0x000c06f2",
+      "response_sha256": "22badd19a58bb6066d2e8f371979a5301eeb948fe668f818b540b318ae73e2ea",
+      "vendor": "GenuineIntel"
+    },
+    "repository_oracle": {
+      "cpuid_signature": "0x000c06f2",
+      "response_sha256": "f4d9ffdd92a03510ad73889baeef17379c4b582c16aeab0bd4e675e3f51f8760",
+      "vendor": "GenuineIntel"
+    },
+    "sdm": "325462-092, June 2026"
+  },
+  "k_records": 188,
+  "pack_sha256": "122e31e788c6aeb85924f2aae4825ddf4a55d2821b390c3b10fa14340decd390",
+  "profile": "x86-64-v3 plus AES, VAES, PCLMUL, XSAVE, FSGSBASE, ADX, and AVX-VNNI",
+  "records": 2445,
+  "repository_records": 87,
+  "schema": 1
+}

@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 21:17:51 +0900
+Subject: [PATCH] meson: build the DRI frontend for softpipe on Darwin
+
+EGL requires the DRI frontend, and a Darwin build enables that frontend
+only for zink. A Darwin build whose only Gallium driver is softpipe,
+such as one for a platform that has no Vulkan driver at all, therefore
+could not enable EGL: configuration stopped with "EGL requires DRI,
+Haiku, Windows or Android". Enable the frontend for softpipe on Darwin
+as well. The software rasterizer then reaches EGL through the
+surfaceless platform's DRM-less probe, exactly as zink does, and a build
+that includes zink is unchanged.
+---
+ meson.build | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/meson.build b/meson.build
+index d3ad233a30e701c2cb30b365ec5d0cc4083cfb23..6c01167c4ec5ccc9ba0975e0f898bcab3eac8348 100644
+--- a/meson.build
++++ b/meson.build
+@@ -370,7 +370,7 @@ if with_virtio_vk
+ endif
+ 
+ with_dri = false
+-if with_gallium and (system_has_kms_drm or (with_gallium_zink and (freedreno_kmds.contains('kgsl') or host_machine.system() == 'darwin')))
++if with_gallium and (system_has_kms_drm or (with_gallium_zink and (freedreno_kmds.contains('kgsl') or host_machine.system() == 'darwin')) or (with_gallium_softpipe and host_machine.system() == 'darwin'))
+   _glx = get_option('glx')
+   _egl = get_option('egl')
+   if _glx == 'dri' or _egl.enabled() or (_glx == 'disabled' and _egl.allowed())

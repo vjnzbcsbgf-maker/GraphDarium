@@ -1,0 +1,55 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 21:17:55 +0900
+Subject: [PATCH] zink: release what a failed map holds
+
+create_transfer() references the resource a map is for, and a map may
+make a staging resource. The failure paths of zink_buffer_map() and
+zink_image_map() freed the transfer without dropping either reference,
+so every map the driver refused memory for kept the resource, and the
+staging buffer it had made, alive for good: a texture deleted after a
+refused upload kept its storage. They release both now.
+---
+ src/gallium/drivers/zink/zink_resource.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/src/gallium/drivers/zink/zink_resource.c b/src/gallium/drivers/zink/zink_resource.c
+index 41a1963d51ee1142b6813878cac14d68a32e86e7..766af4981e1ced78ada568a5bb5b9a4cc9aa447d 100644
+--- a/src/gallium/drivers/zink/zink_resource.c
++++ b/src/gallium/drivers/zink/zink_resource.c
+@@ -2789,6 +2789,17 @@ destroy_transfer(struct zink_context *ctx, struct zink_transfer *trans)
+    }
+ }
+ 
++/* A transfer whose map failed still holds what the map had taken: the
++ * resource it names, and the staging resource it had made.
++ */
++static void
++fail_transfer(struct zink_context *ctx, struct zink_transfer *trans)
++{
++   pipe_resource_reference(&trans->staging_res, NULL);
++   pipe_resource_reference(&trans->base.b.resource, NULL);
++   destroy_transfer(ctx, trans);
++}
++
+ static void *
+ zink_buffer_map(struct pipe_context *pctx,
+                     struct pipe_resource *pres,
+@@ -3052,7 +3063,7 @@ fail:
+       u_rwlock_rdunlock(&clientptr_heap->short_lived_lock);
+    if (ctx == screen->copy_context)
+       zink_screen_unlock_context(screen);
+-   destroy_transfer(ctx, trans);
++   fail_transfer(ctx, trans);
+    return NULL;
+ }
+ 
+@@ -3185,7 +3196,7 @@ zink_image_map(struct pipe_context *pctx,
+    return ptr;
+ 
+ fail:
+-   destroy_transfer(ctx, trans);
++   fail_transfer(ctx, trans);
+    return NULL;
+ }
+ 

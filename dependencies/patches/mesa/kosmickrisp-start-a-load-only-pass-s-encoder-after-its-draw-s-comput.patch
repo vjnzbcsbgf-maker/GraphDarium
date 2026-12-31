@@ -1,0 +1,913 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 18:42:20 +0900
+Subject: [PATCH] kosmickrisp: start a load-only pass's encoder after its
+ draw's compute
+
+Zink ends its render pass for every barrier and begins another, and a GPU
+particle simulation, which steps its particles by transform feedback with
+the rasterizer discarded, has a pass for every step. A transform feedback
+draw runs compute (the vertex stage) and then a render draw that makes the
+capture, and the counter copies around the capture are compute as well.
+Compute ends an open render encoder, and BeginRendering started every pass
+that has a framebuffer at once, so each pass recorded an empty render
+encoder first and three more around its draw: a chain of 129 passes took
+388 render and 388 compute encoders and 48 MiB of command storage.
+
+A pass whose attachments are all loaded (a load and a store of an
+attachment nothing was drawn into leave it as it was; no clear, resolve,
+layer, view mask, fragment shading rate attachment or flag other than local
+read access control) now starts its render encoder at its first draw,
+whether or not the draw rasterizes, or at its first clear or render-stage
+timestamp. kk_rendering_defers_encoder decides it at BeginRendering and
+kk_CmdBeginRendering leaves the pass unstarted through the same
+need_to_start_render_pass upstream uses for a pass with no framebuffer. A
+pass without a framebuffer keeps its own start.
+
+A transform feedback draw in such a pass flushes its state to no encoder,
+records its compute in order, then starts the encoder and flushes the state
+again before the render draw. Starting an encoder marks all graphics state
+dirty, so nothing flushed to no encoder is lost, and the flush helpers
+already continue without an encoder. The draws that take tessellation, a
+geometry shader or a generated line or polygon-point stage are left out:
+each runs compute around its render draw. A pass that ends without an
+encoder leaves its compute encoder open for the next pass's counter copy,
+unless timestamp resolves are pending on it. The sample count of an encoder
+started late comes from the pass's attachments, not from a pipeline that may
+not be bound yet. The same chain now takes 130 render and 131 compute
+encoders and 18 MiB.
+
+The geometry heap needs nothing here: it resets at its first use after a
+start, and the render draw reads the heap directly.
+
+The predicates live in kk_rendering_defer.h, and the launch predicate reads
+the draw's emulation struct itself (now kk_draw_emulation.h) instead of a copy
+of its flags. The kosmickrisp_rendering_defer test runs each predicate against
+its table.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ docs/drivers/kosmickrisp/workarounds.rst      |  36 +--
+ src/kosmickrisp/vulkan/kk_cmd_buffer.c        |  16 +-
+ src/kosmickrisp/vulkan/kk_cmd_buffer.h        |  12 +
+ src/kosmickrisp/vulkan/kk_cmd_draw.c          | 111 ++++---
+ src/kosmickrisp/vulkan/kk_draw_emulation.h    |  25 ++
+ src/kosmickrisp/vulkan/kk_query_pool.c        |   8 +
+ src/kosmickrisp/vulkan/kk_rendering_defer.h   | 127 ++++++++
+ src/kosmickrisp/vulkan/meson.build            |  12 +
+ .../vulkan/tests/test_rendering_defer.c       | 305 ++++++++++++++++++
+ 9 files changed, 588 insertions(+), 64 deletions(-)
+ create mode 100644 src/kosmickrisp/vulkan/kk_draw_emulation.h
+ create mode 100644 src/kosmickrisp/vulkan/kk_rendering_defer.h
+ create mode 100644 src/kosmickrisp/vulkan/tests/test_rendering_defer.c
+
+diff --git a/docs/drivers/kosmickrisp/workarounds.rst b/docs/drivers/kosmickrisp/workarounds.rst
+index 95613f9ed011999678297b4ab97ff09ed1686747..428a48c58635f88594547904d308b3b59331e704 100644
+--- a/docs/drivers/kosmickrisp/workarounds.rst
++++ b/docs/drivers/kosmickrisp/workarounds.rst
+@@ -99,20 +99,20 @@ first checks that the draw's sizes do not overflow, with the library's
+ ``poly_u32_checked_mul``: ``b != 0 && a > UINT_MAX / b``, a 32-bit division
+ for each divisor the compiler cannot fold. Now and then the compiled kernel
+ takes the invalid branch with correct inputs, and the draw's geometry is lost.
+-On an Apple7 GPU (M1 Ultra) under macOS 27.0.1, about one iteration in a
+-hundred of the test's gs and tes-gs stages fails. The draw count, the instance
+-count, the vertex output mask and the geometry shader's output vertex count and
+-stride are correct in the GPU's view on both sides of the dispatch, and a copy
+-of the kernel dispatched before and after it computes valid from them, while
+-the kernel itself zeroes the grids and returns. It is all or nothing per
+-recording: every geometry setup of the failing command buffer is refused,
+-while the same command buffer passed every one in the recording before. The
+-same compiled kernel dispatched alone, millions of times, never fails, and an
+-edit that does not change what the kernel computes but changes the code the
+-compiler generates for the validity test makes the failure disappear. The
+-validity test runs in the constant program (the preamble) of the Apple GPU
+-binary, whose size differs between the variants that fail and those that do
+-not.
++On an Apple7 GPU (M1 Ultra) under macOS 27.0.1, with the encoder of a render
++pass started late, about one iteration in a hundred of the test's gs and tes-gs
++stages fails. The draw count, the instance count, the vertex output mask and
++the geometry shader's output vertex count and stride are correct in the GPU's
++view on both sides of the dispatch, and a copy of the kernel dispatched before
++and after it computes valid from them, while the kernel itself zeroes the grids
++and returns. It is all or nothing per recording: every geometry setup of the
++failing command buffer is refused, while the same command buffer passed every
++one in the recording before. The same compiled kernel dispatched alone,
++millions of times, never fails, and an edit that does not change what the
++kernel computes but changes the code the compiler generates for the validity
++test makes the failure disappear. The validity test runs in the constant
++program (the preamble) of the Apple GPU binary, whose size differs between the
++variants that fail and those that do not.
+ 
+ The workaround tests the overflow of the multiplications of that block with
+ ``mul_hi``, whose result is zero exactly when the product fits in 32 bits
+@@ -147,10 +147,10 @@ maintaining project's tooling checks the same of the SPIR-V it embeds.
+ 
+ To qualify removing the workaround, first show that the harness reproduces
+ the failure in its load window: run the raster-state test's gs and tes-gs
+-stages against the intact kernels (the five checks of
+-``libkk_gs_setup_indirect`` as ``poly_u32_checked_mul``, and the helper testing
+-with ``poly_u32_mul_wraps_div`` in a device kernel) on macOS 27.0.1 and an
+-Apple7 GPU, where 3 to 5 iterations in 700 fail. Then run
++stages with the late encoder start on against the intact kernels (the five
++checks of ``libkk_gs_setup_indirect`` as ``poly_u32_checked_mul``, and the
++helper testing with ``poly_u32_mul_wraps_div`` in a device kernel) on macOS
++27.0.1 and an Apple7 GPU, where 3 to 5 iterations in 700 fail. Then run
+ the intact kernels on the OS and GPU under test. A remaining defect fails at
+ least once in 600 iterations with about 93 percent probability at that rate,
+ so 600 clean iterations qualify the removal for that combination and one
+diff --git a/src/kosmickrisp/vulkan/kk_cmd_buffer.c b/src/kosmickrisp/vulkan/kk_cmd_buffer.c
+index 491682600b5846807680976060968e53e07c9201..4968e8ef13bb0b8bcc4198f56ea7c9604a8e8e98 100644
+--- a/src/kosmickrisp/vulkan/kk_cmd_buffer.c
++++ b/src/kosmickrisp/vulkan/kk_cmd_buffer.c
+@@ -386,10 +386,18 @@ cs_get_render(struct kk_cmd_buffer *cmd)
+ {
+    struct kk_graphics_state *gfx = &cmd->state.gfx;
+ 
+-   if (gfx->need_to_start_render_pass) {
+-      gfx->render.samples = gfx->pipeline_sample_count;
+-      mtl_render_pass_descriptor_set_default_raster_sample_count(
+-         cmd->state.gfx.render_pass_descriptor, gfx->render.samples);
++   /* A draw that launches compute first leaves the pass unstarted until the
++    * compute is recorded, and its state goes to no encoder; see kk_draw. */
++   if (gfx->need_to_start_render_pass && !gfx->launch_before_encoder) {
++      /* A pass with attachments gives its descriptor the sample count they
++       * have, which holds for every encoder it starts, and a clear or a
++       * timestamp may start the pass before a pipeline is bound. A pipeline's
++       * count stands for a pass that has no attachment to say. */
++      if (!gfx->render.load_only) {
++         gfx->render.samples = gfx->pipeline_sample_count;
++         mtl_render_pass_descriptor_set_default_raster_sample_count(
++            cmd->state.gfx.render_pass_descriptor, gfx->render.samples);
++      }
+       gfx->need_to_start_render_pass = false;
+       cs_start_render(cmd);
+    }
+diff --git a/src/kosmickrisp/vulkan/kk_cmd_buffer.h b/src/kosmickrisp/vulkan/kk_cmd_buffer.h
+index f39a3ee1298b883518175f1e37db49c07e0b83a9..d9c386b62c1f2db6e7405984b2808cffaa4c13da 100644
+--- a/src/kosmickrisp/vulkan/kk_cmd_buffer.h
++++ b/src/kosmickrisp/vulkan/kk_cmd_buffer.h
+@@ -157,6 +157,13 @@ struct kk_rendering_state {
+    struct kk_attachment stencil_att;
+    struct kk_attachment fsr_att;
+ 
++   /* The pass has attachments and began with every one of them loaded and
++    * nothing else to do (kk_rendering_defers_encoder), so its Metal render
++    * encoder starts at its first draw, clear or render-stage timestamp and
++    * stops for the compute that follows a draw: nothing is lost while it does
++    * not exist, and the next one loads what the last stored. */
++   bool load_only;
++
+    uint32_t bresenham_samples;
+    /* Barrier tracking to understand if we need to split render passes. */
+    bool write_available;
+@@ -190,6 +197,11 @@ struct kk_graphics_state {
+    bool is_depth_stencil_dynamic;
+    bool is_cull_front_and_back;
+    bool need_to_start_render_pass;
++   /* The draw being recorded runs compute before its render draw and its pass
++    * has no render encoder yet (kk_draw_launches_before_encoder): the encoder
++    * starts after that compute, so flushing the draw's state until then must
++    * not start one. */
++   bool launch_before_encoder;
+ 
+    enum kk_dirty dirty;
+    uint32_t pipeline_sample_count;
+diff --git a/src/kosmickrisp/vulkan/kk_cmd_draw.c b/src/kosmickrisp/vulkan/kk_cmd_draw.c
+index d08ada659b64934810e9ffdaa20ce3ed16a71fe7..05de16d6daf5cd49d18d5cac356522adfbbcd255 100644
+--- a/src/kosmickrisp/vulkan/kk_cmd_draw.c
++++ b/src/kosmickrisp/vulkan/kk_cmd_draw.c
+@@ -20,6 +20,8 @@
+ #include "kk_physical_device.h"
+ #include "kk_logic_op.h"
+ #include "kk_query_pool.h"
++#include "kk_draw_emulation.h"
++#include "kk_rendering_defer.h"
+ 
+ #include "kosmickrisp/bridge/mtl_bridge.h"
+ #include "kosmickrisp/bridge/vk_to_mtl_map.h"
+@@ -552,9 +554,14 @@ kk_CmdBeginRendering(VkCommandBuffer commandBuffer,
+    // it
+ 
+    /* Rendering with no attachments requires pushing the start of the render
+-    * pass to first pipeline binding to know sample count. */
++    * pass to first pipeline binding to know sample count. A pass that only
++    * loads its attachments starts at its first draw, clear or render-stage
++    * timestamp, whether or not the draw rasterizes: its descriptor, which
++    * loads every attachment, is complete now. */
++   const bool deferred =
++      !no_framebuffer && kk_rendering_defers_encoder(pRenderingInfo);
+    cmd->state.gfx.render_pass_descriptor = pass_descriptor;
+-   if (!no_framebuffer)
++   if (!no_framebuffer && !deferred)
+       cs_start_render(cmd);
+ 
+    /* Metal consumes the initial load actions when the encoder starts. Keep a
+@@ -563,7 +570,8 @@ kk_CmdBeginRendering(VkCommandBuffer commandBuffer,
+                             render->bound_attachments, true);
+    kk_set_depth_stencil_attachments(pass_descriptor, render,
+                                     render->bound_attachments, true);
+-   cmd->state.gfx.need_to_start_render_pass = no_framebuffer;
++   cmd->state.gfx.need_to_start_render_pass = no_framebuffer || deferred;
++   render->load_only = deferred;
+ 
+    kk_cmd_buffer_dirty_all_gfx(cmd);
+ 
+@@ -726,8 +734,13 @@ kk_CmdEndRendering2KHR(VkCommandBuffer commandBuffer,
+ 
+    kk_apply_attachment_store_ops(cmd, false);
+ 
+-   /* Clean up previous encoder */
+-   cs_end(cmd);
++   /* Clean up previous encoder. A deferred pass that ends with no render
++    * encoder keeps the compute encoder it recorded open, so the passes of a
++    * transform feedback chain share one. */
++   if (!kk_rendering_end_keeps_compute(
++          render->load_only, cmd->metal.render != NULL,
++          util_dynarray_num_elements(&cmd->ts_resolves, struct kk_ts_resolve)))
++      cs_end(cmd);
+    mtl_release(cmd->state.gfx.render_pass_descriptor);
+    cmd->state.gfx.render_pass_descriptor = NULL;
+ 
+@@ -873,9 +886,11 @@ kk_flush_vp_state(struct kk_cmd_buffer *cmd)
+       rects[i].height = maxy - miny;
+    }
+ 
+-   /* NULL when the recording could not open its Metal command buffer. This
+-    * and the two flush helpers below go on with it, because everything they
+-    * send is an Objective-C message and a nil receiver ignores it. */
++   /* NULL when the recording could not open its Metal command buffer, and for
++    * the draw of a deferred pass that records compute before its encoder
++    * starts. This and the two flush helpers below go on with it, because
++    * everything they send is an Objective-C message and a nil receiver ignores
++    * it. */
+    mtl_render_encoder *encoder = cs_get_render(cmd);
+    mtl_set_scissor_rects(encoder, rects, count);
+ 
+@@ -2486,20 +2501,6 @@ requires_unroll_restart(struct kk_cmd_buffer *cmd,
+    return data->restart_index != default_idx;
+ }
+ 
+-/* The emulations a draw takes, computed once per draw: every decision that
+- * follows reads the same answers. Tessellation and the generated stages are
+- * mutually exclusive consumers of the draw's vertices. */
+-struct kk_draw_emulation {
+-   bool tess;
+-   bool polygon_as_points;
+-   bool polygon_points;
+-   bool line_raster;
+-   bool line_materialize;
+-   bool transform_feedback;
+-   bool geometry;
+-   bool provoking_last;
+-};
+-
+ static struct kk_draw_emulation
+ kk_get_draw_emulation(const struct kk_cmd_buffer *cmd)
+ {
+@@ -3454,15 +3455,13 @@ build_draw_data(struct kk_cmd_buffer *cmd, struct kk_draw_command *data,
+    return draw;
+ }
+ 
++/* Records the draw once its state is flushed. */
+ static void
+-kk_draw(struct kk_cmd_buffer *cmd, struct kk_draw_command *data)
++kk_draw_flushed(struct kk_cmd_buffer *cmd, struct kk_draw_command *data,
++                const struct kk_draw_emulation *emulation)
+ {
+    struct vk_dynamic_graphics_state *dyn = &cmd->vk.dynamic_graphics_state;
+ 
+-   kk_cmd_select_line_raster_variant(cmd);
+-   data->upload_mask = build_per_draw_upload_mask(cmd);
+-   kk_flush_gfx_state(cmd);
+-
+    data->restart = dyn->ia.primitive_restart_enable;
+    data->restart_index = dyn->ia.primitive_restart_index;
+    data->flatshade_first =
+@@ -3472,32 +3471,31 @@ kk_draw(struct kk_cmd_buffer *cmd, struct kk_draw_command *data)
+    if (data->predicate_count > 0 && !kk_predicate_draws(cmd, data))
+       return;
+ 
+-   const struct kk_draw_emulation emulation = kk_get_draw_emulation(cmd);
+-   const bool tess = emulation.tess;
+-   const bool polygon_as_points = emulation.polygon_as_points;
+-   const bool emulate_polygon_points = emulation.polygon_points;
+-   const bool emulate_line_raster = emulation.line_raster;
+-   const bool materialize_line_raster = emulation.line_materialize;
+-   const bool emulate_transform_feedback = emulation.transform_feedback;
+-   const bool emulate_geometry = emulation.geometry;
+-   const bool provoking_last = emulation.provoking_last;
++   const bool tess = emulation->tess;
++   const bool polygon_as_points = emulation->polygon_as_points;
++   const bool emulate_polygon_points = emulation->polygon_points;
++   const bool emulate_line_raster = emulation->line_raster;
++   const bool materialize_line_raster = emulation->line_materialize;
++   const bool emulate_transform_feedback = emulation->transform_feedback;
++   const bool emulate_geometry = emulation->geometry;
++   const bool provoking_last = emulation->provoking_last;
+    struct kk_shader *vs = cmd->state.shaders[MESA_SHADER_VERTEX];
+ 
+    /* Unroll geometry. Skip draw if we fail. */
+    const bool rewrite_direct_provoking =
+-      requires_unroll_flatshade(cmd, data, &emulation);
++      requires_unroll_flatshade(cmd, data, emulation);
+    const bool discard_adjacency =
+-      requires_unroll_adjacency(data, &emulation);
+-   const bool unroll = requires_unroll(cmd, data, &emulation);
++      requires_unroll_adjacency(data, emulation);
++   const bool unroll = requires_unroll(cmd, data, emulation);
+    if (KK_DEBUG(UNROLL))
+       fprintf(stderr,
+               "KK_UNROLL unrolled=%u provoking_rewrite=%u provoking_last=%u\n",
+               unroll, unroll && rewrite_direct_provoking,
+-              emulation.provoking_last);
++              emulation->provoking_last);
+    if (unroll) {
+       data->line_raster_runs =
+-         emulation.line_raster &&
+-         (!emulation.line_materialize || emulation.transform_feedback) &&
++         emulation->line_raster &&
++         (!emulation->line_materialize || emulation->transform_feedback) &&
+          (data->prim == MESA_PRIM_LINE_STRIP ||
+           data->prim == MESA_PRIM_LINE_STRIP_ADJACENCY);
+       if (!kk_unroll_geometry(cmd, data, rewrite_direct_provoking,
+@@ -3555,6 +3553,9 @@ kk_draw(struct kk_cmd_buffer *cmd, struct kk_draw_command *data)
+           is_polygon_primitive(raster_prim))
+          draw_data.primitive_type = MTL_PRIMITIVE_TYPE_POINT;
+ 
++      /* The compute is recorded: a pass whose encoder waited for it starts
++       * now, and the flush below sends it the draw's state again. */
++      cmd->state.gfx.launch_before_encoder = false;
+       if (cmd->state.gfx.need_to_start_render_pass)
+          kk_flush_gfx_state(cmd);
+ 
+@@ -3562,6 +3563,32 @@ kk_draw(struct kk_cmd_buffer *cmd, struct kk_draw_command *data)
+    }
+ }
+ 
++static void
++kk_draw(struct kk_cmd_buffer *cmd, struct kk_draw_command *data)
++{
++   struct kk_graphics_state *gfx = &cmd->state.gfx;
++
++   kk_cmd_select_line_raster_variant(cmd);
++   data->upload_mask = build_per_draw_upload_mask(cmd);
++
++   /* The state of a draw that runs compute before its render draw is flushed
++    * to no encoder for that compute to read: the encoder that starts after the
++    * compute marks all of it dirty and receives it again before the render
++    * draw. */
++   const struct kk_draw_emulation emulation = kk_get_draw_emulation(cmd);
++   const struct kk_draw_launch launch = {
++      .load_only = gfx->render.load_only,
++      .encoder_pending = gfx->need_to_start_render_pass,
++      .render_encoder_open = cmd->metal.render != NULL,
++      .emulation = &emulation,
++   };
++   gfx->launch_before_encoder = kk_draw_launches_before_encoder(&launch);
++   kk_flush_gfx_state(cmd);
++
++   kk_draw_flushed(cmd, data, &emulation);
++   gfx->launch_before_encoder = false;
++}
++
+ VKAPI_ATTR void VKAPI_CALL
+ kk_CmdDraw(VkCommandBuffer commandBuffer, uint32_t vertexCount,
+            uint32_t instanceCount, uint32_t firstVertex, uint32_t firstInstance)
+diff --git a/src/kosmickrisp/vulkan/kk_draw_emulation.h b/src/kosmickrisp/vulkan/kk_draw_emulation.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..84c4eadc9979cd4fea56c8902ecae0f22e68bbdc
+--- /dev/null
++++ b/src/kosmickrisp/vulkan/kk_draw_emulation.h
+@@ -0,0 +1,25 @@
++/*
++ * Copyright 2026 Google LLC
++ * SPDX-License-Identifier: MIT
++ */
++
++#ifndef KK_DRAW_EMULATION_H
++#define KK_DRAW_EMULATION_H 1
++
++#include <stdbool.h>
++
++/* The emulations a draw takes, computed once per draw: every decision that
++ * follows reads the same answers. Tessellation and the generated stages are
++ * mutually exclusive consumers of the draw's vertices. */
++struct kk_draw_emulation {
++   bool tess;
++   bool polygon_as_points;
++   bool polygon_points;
++   bool line_raster;
++   bool line_materialize;
++   bool transform_feedback;
++   bool geometry;
++   bool provoking_last;
++};
++
++#endif /* KK_DRAW_EMULATION_H */
+diff --git a/src/kosmickrisp/vulkan/kk_query_pool.c b/src/kosmickrisp/vulkan/kk_query_pool.c
+index 9b8a607c5c8cd65bb294ef37295804c5b45528f5..a0c4cbd85702bbe43fb4397f2eb4b63aa648c10e 100644
+--- a/src/kosmickrisp/vulkan/kk_query_pool.c
++++ b/src/kosmickrisp/vulkan/kk_query_pool.c
+@@ -17,6 +17,7 @@
+ #include "kk_physical_device.h"
+ #include "kk_query_table.h"
+ #include "kk_queue.h"
++#include "kk_rendering_defer.h"
+ 
+ #include "kosmickrisp/bridge/mtl_bridge.h"
+ 
+@@ -383,6 +384,13 @@ kk_CmdWriteTimestamp2(VkCommandBuffer commandBuffer,
+       .availability_count = count,
+    };
+ 
++   /* The sample of a render stage belongs to the pass's render encoder. A
++    * deferred pass that has not started one starts it for the sample. */
++   if (kk_timestamp_starts_render(mtl_stage, cmd->state.gfx.render.load_only,
++                                  cmd->state.gfx.need_to_start_render_pass,
++                                  cmd->metal.render != NULL))
++      cs_get_render(cmd);
++
+    if (cmd->metal.render) {
+       /* A render stage takes one sample per encoder, shared by every pool, and
+        * the slot is the next adjacent one of the pool's heap: Metal may return
+diff --git a/src/kosmickrisp/vulkan/kk_rendering_defer.h b/src/kosmickrisp/vulkan/kk_rendering_defer.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d02281e480b4d152c6feddb7fd0791c6cac2327
+--- /dev/null
++++ b/src/kosmickrisp/vulkan/kk_rendering_defer.h
+@@ -0,0 +1,127 @@
++/*
++ * Copyright 2026 Google LLC
++ * SPDX-License-Identifier: MIT
++ */
++
++#ifndef KK_RENDERING_DEFER_H
++#define KK_RENDERING_DEFER_H 1
++
++#include "kk_draw_emulation.h"
++
++#include "kosmickrisp/bridge/mtl_types.h"
++
++#include "vulkan/util/vk_util.h"
++
++/* A pass that only loads its attachments does nothing to them until a draw is
++ * recorded: the load and the store of an attachment that nothing was drawn
++ * into leave it as it was. Its Metal render encoder can therefore start at its
++ * first draw, clear or render-stage timestamp instead of when the pass begins,
++ * and compute recorded before that runs in order in the main command buffer
++ * instead of ending an encoder that holds no draw. The predicates below decide
++ * when. */
++
++/* Whether an attachment is left as it is: nothing in it is cleared, and
++ * nothing is resolved out of it. */
++static inline bool
++kk_attachment_is_loaded_only(const VkRenderingAttachmentInfo *info)
++{
++   return info == NULL || info->imageView == VK_NULL_HANDLE ||
++          (info->loadOp == VK_ATTACHMENT_LOAD_OP_LOAD &&
++           info->resolveMode == VK_RESOLVE_MODE_NONE);
++}
++
++/* Whether a pass may start its Metal render encoder late and stop it early.
++ *
++ * Every other pass starts its encoder at once. A clear, a resolve, layers, a
++ * view mask or a flag that suspends, resumes or resolves in a custom way acts
++ * on the attachments or on how the encoder begins, and a fragment shading rate
++ * attachment is bound to it. The only flag a plain pass may carry is local
++ * read access control, which only restricts the order of a draw's accesses.
++ * A pass with no framebuffer waits for its first pipeline to know its sample
++ * count, which is a start of its own (the caller excludes it). */
++static inline bool
++kk_rendering_defers_encoder(const VkRenderingInfo *info)
++{
++   if ((info->flags &
++        ~(VkRenderingFlags)
++           VK_RENDERING_LOCAL_READ_CONCURRENT_ACCESS_CONTROL_BIT_KHR) != 0u ||
++       info->viewMask != 0u || info->layerCount != 1u)
++      return false;
++
++   const VkRenderingFragmentShadingRateAttachmentInfoKHR *fsr =
++      vk_find_struct_const(info->pNext,
++                           RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR);
++   if (fsr != NULL && fsr->imageView != VK_NULL_HANDLE)
++      return false;
++
++   for (uint32_t i = 0; i < info->colorAttachmentCount; i++) {
++      if (!kk_attachment_is_loaded_only(&info->pColorAttachments[i]))
++         return false;
++   }
++
++   return kk_attachment_is_loaded_only(info->pDepthAttachment) &&
++          kk_attachment_is_loaded_only(info->pStencilAttachment);
++}
++
++/* What decides whether a draw records its compute before its pass's encoder. */
++struct kk_draw_launch {
++   /* The pass began deferred (kk_rendering_defers_encoder). */
++   bool load_only;
++   /* The pass has no render encoder, and none is open. */
++   bool encoder_pending;
++   bool render_encoder_open;
++   /* The emulations the draw takes. */
++   const struct kk_draw_emulation *emulation;
++};
++
++/* Whether the draw about to be recorded runs compute before its render draw,
++ * and its pass has no render encoder.
++ *
++ * A draw whose vertex stage the driver runs as compute to capture transform
++ * feedback records its capture in the render draw that follows. The compute is
++ * recorded in order when no render encoder is open, so the pass's encoder
++ * starts after it and the passes of a recording share one main command buffer
++ * instead of each ending an encoder for the compute that followed its start.
++ *
++ * The emulated stages that follow vertex capture are left out: tessellation,
++ * the geometry shader, and the line and polygon-point rasterizers each
++ * produce compute of their own around the render draw. */
++static inline bool
++kk_draw_launches_before_encoder(const struct kk_draw_launch *draw)
++{
++   if (!draw->load_only || !draw->encoder_pending || draw->render_encoder_open)
++      return false;
++
++   const struct kk_draw_emulation *emulation = draw->emulation;
++   return emulation->transform_feedback && !emulation->tess &&
++          !emulation->geometry && !emulation->line_raster &&
++          !emulation->line_materialize && !emulation->polygon_points;
++}
++
++/* Whether the end of a pass leaves the compute encoder it recorded open. A
++ * deferred pass that ends without a render encoder passes the encoder on, so
++ * that the passes of a transform feedback chain, which Zink ends for every
++ * barrier between them, share one compute encoder between render encoders:
++ * the barrier between two passes is an intra-encoder barrier, and the next
++ * render encoder to start closes it. Timestamp resolves the encoder owes close
++ * with it, as at the end of any pass. */
++static inline bool
++kk_rendering_end_keeps_compute(bool load_only, bool render_encoder_open,
++                               uint32_t pending_resolves)
++{
++   return load_only && !render_encoder_open && pending_resolves == 0u;
++}
++
++/* Whether a timestamp write starts the render encoder of a deferred pass. The
++ * sample of a render stage belongs to the pass's render encoder, and a pass
++ * that has none starts it for the sample, as the encoder it would have begun
++ * with. A write that no render stage samples (BOTTOM_OF_PIPE, copies) takes
++ * the compute path whether or not an encoder is open. */
++static inline bool
++kk_timestamp_starts_render(enum mtl_render_stages stage, bool load_only,
++                           bool encoder_pending, bool render_encoder_open)
++{
++   return stage != 0 && load_only && encoder_pending && !render_encoder_open;
++}
++
++#endif /* KK_RENDERING_DEFER_H */
+diff --git a/src/kosmickrisp/vulkan/meson.build b/src/kosmickrisp/vulkan/meson.build
+index 1cd1b5d34c566a01467d679a540ffc7005911620..090cffeb74746eef7a8e289acb385882266329c9 100644
+--- a/src/kosmickrisp/vulkan/meson.build
++++ b/src/kosmickrisp/vulkan/meson.build
+@@ -62,6 +62,7 @@ kk_files = files(
+   'kk_cmd_copy.c',
+   'kk_cmd_dispatch.c',
+   'kk_cmd_draw.c',
++  'kk_draw_emulation.h',
+   'kk_depth_clip.h',
+   'kk_cmd_meta.c',
+   'kk_cmd_pool.h',
+@@ -110,6 +111,7 @@ kk_files = files(
+   'kk_query_pool.c',
+   'kk_query_table.h',
+   'kk_query_table.c',
++  'kk_rendering_defer.h',
+   'kk_queue.h',
+   'kk_queue.c',
+   'kk_queue_error.h',
+@@ -1331,6 +1333,16 @@ if with_tests
+     ),
+     suite : ['kosmickrisp'],
+   )
++  test(
++    'kosmickrisp_rendering_defer',
++    executable(
++      'test_kosmickrisp_rendering_defer',
++      files('tests/test_rendering_defer.c'),
++      include_directories : [inc_include, inc_src],
++      dependencies : [idep_vulkan_runtime_headers, idep_vulkan_util_headers],
++    ),
++    suite : ['kosmickrisp'],
++  )
+   test(
+     'kosmickrisp_line_raster',
+     executable(
+diff --git a/src/kosmickrisp/vulkan/tests/test_rendering_defer.c b/src/kosmickrisp/vulkan/tests/test_rendering_defer.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..c4bb93092dd244c487f21ba9e35ad4a239c0569a
+--- /dev/null
++++ b/src/kosmickrisp/vulkan/tests/test_rendering_defer.c
+@@ -0,0 +1,305 @@
++/*
++ * Copyright 2026 Google LLC
++ * SPDX-License-Identifier: MIT
++ */
++
++/* A pass whose encoder starts late and stops early may only be a pass that
++ * does nothing to its attachments until a draw is recorded, and a draw may
++ * record its compute ahead of the encoder only when it takes the one emulation
++ * whose compute does not itself need the encoder's order. The predicates that
++ * decide it are pure; this checks each against the table the driver relies on,
++ * exhaustively where the inputs are flags. */
++
++#include "kosmickrisp/vulkan/kk_rendering_defer.h"
++
++#include <stdio.h>
++#include <stdlib.h>
++
++#define CHECK(cond)                                                          \
++   do {                                                                      \
++      if (!(cond)) {                                                         \
++         fprintf(stderr, "%s:%d: %s\n", __FILE__, __LINE__, #cond);          \
++         exit(1);                                                            \
++      }                                                                      \
++   } while (0)
++
++static VkRenderingAttachmentInfo
++attachment(VkAttachmentLoadOp load, VkResolveModeFlagBits resolve,
++           bool has_view)
++{
++   return (VkRenderingAttachmentInfo){
++      .sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO,
++      .imageView = has_view ? (VkImageView)(uintptr_t)0x1000 : VK_NULL_HANDLE,
++      .loadOp = load,
++      .resolveMode = resolve,
++   };
++}
++
++static void
++check_attachment(void)
++{
++   CHECK(kk_attachment_is_loaded_only(NULL));
++
++   /* An attachment with no view is not an attachment, whatever else it says. */
++   const VkAttachmentLoadOp loads[] = {
++      VK_ATTACHMENT_LOAD_OP_LOAD, VK_ATTACHMENT_LOAD_OP_CLEAR,
++      VK_ATTACHMENT_LOAD_OP_DONT_CARE, VK_ATTACHMENT_LOAD_OP_NONE,
++   };
++   const VkResolveModeFlagBits resolves[] = {
++      VK_RESOLVE_MODE_NONE, VK_RESOLVE_MODE_SAMPLE_ZERO_BIT,
++      VK_RESOLVE_MODE_AVERAGE_BIT, VK_RESOLVE_MODE_MIN_BIT,
++   };
++   for (unsigned l = 0; l < ARRAY_SIZE(loads); l++) {
++      for (unsigned r = 0; r < ARRAY_SIZE(resolves); r++) {
++         VkRenderingAttachmentInfo bare = attachment(loads[l], resolves[r], false);
++         CHECK(kk_attachment_is_loaded_only(&bare));
++
++         /* With a view only a load that resolves nothing leaves it as it
++          * was. */
++         VkRenderingAttachmentInfo with_view =
++            attachment(loads[l], resolves[r], true);
++         CHECK(kk_attachment_is_loaded_only(&with_view) ==
++               (loads[l] == VK_ATTACHMENT_LOAD_OP_LOAD &&
++                resolves[r] == VK_RESOLVE_MODE_NONE));
++      }
++   }
++}
++
++struct pass {
++   VkRenderingInfo info;
++   VkRenderingAttachmentInfo color[3];
++   VkRenderingAttachmentInfo depth, stencil;
++   VkRenderingFragmentShadingRateAttachmentInfoKHR fsr;
++   bool has_depth, has_stencil;
++};
++
++/* The eligible pass: three loaded colour attachments, a loaded depth and
++ * stencil attachment, one layer, no view mask and no flag. */
++static void
++eligible(struct pass *p)
++{
++   *p = (struct pass){0};
++   for (unsigned i = 0; i < 3; i++)
++      p->color[i] = attachment(VK_ATTACHMENT_LOAD_OP_LOAD, VK_RESOLVE_MODE_NONE, true);
++   p->depth = attachment(VK_ATTACHMENT_LOAD_OP_LOAD, VK_RESOLVE_MODE_NONE, true);
++   p->stencil = attachment(VK_ATTACHMENT_LOAD_OP_LOAD, VK_RESOLVE_MODE_NONE, true);
++   p->fsr = (VkRenderingFragmentShadingRateAttachmentInfoKHR){
++      .sType = VK_STRUCTURE_TYPE_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR,
++   };
++   p->info = (VkRenderingInfo){
++      .sType = VK_STRUCTURE_TYPE_RENDERING_INFO,
++      .layerCount = 1,
++      .colorAttachmentCount = 3,
++      .pColorAttachments = p->color,
++      .pDepthAttachment = &p->depth,
++      .pStencilAttachment = &p->stencil,
++      .pNext = NULL,
++   };
++}
++
++static bool
++defers(const struct pass *p)
++{
++   return kk_rendering_defers_encoder(&p->info);
++}
++
++static void
++check_rendering(void)
++{
++   struct pass p;
++
++   eligible(&p);
++   CHECK(defers(&p));
++
++   /* Only local read access control may be set among the flags. Each of the
++    * others acts on the attachments or on how the encoder begins. */
++   eligible(&p);
++   p.info.flags = VK_RENDERING_LOCAL_READ_CONCURRENT_ACCESS_CONTROL_BIT_KHR;
++   CHECK(defers(&p));
++   const VkRenderingFlags refused[] = {
++      VK_RENDERING_CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT,
++      VK_RENDERING_SUSPENDING_BIT,
++      VK_RENDERING_RESUMING_BIT,
++      VK_RENDERING_CONTENTS_INLINE_BIT_KHR,
++      VK_RENDERING_CUSTOM_RESOLVE_BIT_EXT,
++      VK_RENDERING_FRAGMENT_REGION_BIT_EXT,
++      VK_RENDERING_ENABLE_LEGACY_DITHERING_BIT_EXT,
++      VK_RENDERING_LOCAL_READ_CONCURRENT_ACCESS_CONTROL_BIT_KHR |
++         VK_RENDERING_SUSPENDING_BIT,
++      VK_RENDERING_LOCAL_READ_CONCURRENT_ACCESS_CONTROL_BIT_KHR |
++         VK_RENDERING_RESUMING_BIT,
++   };
++   for (unsigned i = 0; i < ARRAY_SIZE(refused); i++) {
++      eligible(&p);
++      p.info.flags = refused[i];
++      CHECK(!defers(&p));
++   }
++
++   /* A view mask or a layer count other than one. */
++   eligible(&p);
++   p.info.viewMask = 1;
++   CHECK(!defers(&p));
++   eligible(&p);
++   p.info.viewMask = 0x6;
++   CHECK(!defers(&p));
++   eligible(&p);
++   p.info.layerCount = 2;
++   CHECK(!defers(&p));
++   eligible(&p);
++   p.info.layerCount = 0;
++   CHECK(!defers(&p));
++
++   /* A fragment shading rate attachment with an image binds to the encoder;
++    * one without does not. */
++   eligible(&p);
++   p.fsr.imageView = (VkImageView)(uintptr_t)0x2000;
++   p.info.pNext = &p.fsr;
++   CHECK(!defers(&p));
++   eligible(&p);
++   p.info.pNext = &p.fsr;
++   CHECK(defers(&p));
++
++   /* No attachment at all, and attachments that are not there. */
++   eligible(&p);
++   p.info.colorAttachmentCount = 0;
++   p.info.pColorAttachments = NULL;
++   p.info.pDepthAttachment = NULL;
++   p.info.pStencilAttachment = NULL;
++   CHECK(defers(&p));
++   eligible(&p);
++   for (unsigned i = 0; i < 3; i++)
++      p.color[i] = attachment(VK_ATTACHMENT_LOAD_OP_CLEAR,
++                              VK_RESOLVE_MODE_AVERAGE_BIT, false);
++   p.depth = attachment(VK_ATTACHMENT_LOAD_OP_CLEAR,
++                        VK_RESOLVE_MODE_SAMPLE_ZERO_BIT, false);
++   p.stencil = attachment(VK_ATTACHMENT_LOAD_OP_CLEAR,
++                          VK_RESOLVE_MODE_MIN_BIT, false);
++   CHECK(defers(&p));
++
++   /* Every colour attachment is looked at, and not beyond the count. */
++   for (unsigned bad = 0; bad < 3; bad++) {
++      const VkAttachmentLoadOp loads[] = {
++         VK_ATTACHMENT_LOAD_OP_CLEAR, VK_ATTACHMENT_LOAD_OP_DONT_CARE,
++      };
++      for (unsigned l = 0; l < ARRAY_SIZE(loads); l++) {
++         eligible(&p);
++         p.color[bad].loadOp = loads[l];
++         CHECK(!defers(&p));
++      }
++      eligible(&p);
++      p.color[bad].resolveMode = VK_RESOLVE_MODE_AVERAGE_BIT;
++      CHECK(!defers(&p));
++   }
++   eligible(&p);
++   p.info.colorAttachmentCount = 2;
++   p.color[2].loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
++   CHECK(defers(&p));
++
++   /* The depth and the stencil attachment, each alone. */
++   eligible(&p);
++   p.depth.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
++   CHECK(!defers(&p));
++   eligible(&p);
++   p.depth.resolveMode = VK_RESOLVE_MODE_SAMPLE_ZERO_BIT;
++   CHECK(!defers(&p));
++   eligible(&p);
++   p.stencil.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
++   CHECK(!defers(&p));
++   eligible(&p);
++   p.stencil.resolveMode = VK_RESOLVE_MODE_SAMPLE_ZERO_BIT;
++   CHECK(!defers(&p));
++   eligible(&p);
++   p.info.pDepthAttachment = NULL;
++   p.stencil.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
++   CHECK(!defers(&p));
++   eligible(&p);
++   p.info.pStencilAttachment = NULL;
++   p.depth.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
++   CHECK(!defers(&p));
++}
++
++static struct kk_draw_emulation
++emulation_of(unsigned bits)
++{
++   return (struct kk_draw_emulation){
++      .transform_feedback = bits & 1,
++      .tess = bits & 2,
++      .geometry = bits & 4,
++      .line_raster = bits & 8,
++      .line_materialize = bits & 16,
++      .polygon_points = bits & 32,
++      /* Not part of the decision: set opposite to every other flag. */
++      .polygon_as_points = !(bits & 1),
++      .provoking_last = !(bits & 2),
++   };
++}
++
++static void
++check_launch(void)
++{
++   /* The reference: a deferred pass with no encoder, and a draw that takes
++    * transform feedback emulation and none of the stages that follow it. */
++   unsigned launches = 0;
++   for (unsigned bits = 0; bits < (1u << 9); bits++) {
++      const struct kk_draw_emulation emulation = emulation_of(bits >> 3);
++      const struct kk_draw_launch draw = {
++         .load_only = bits & 1,
++         .encoder_pending = bits & 2,
++         .render_encoder_open = bits & 4,
++         .emulation = &emulation,
++      };
++      const bool expected = draw.load_only && draw.encoder_pending &&
++                            !draw.render_encoder_open &&
++                            emulation.transform_feedback && !emulation.tess &&
++                            !emulation.geometry && !emulation.line_raster &&
++                            !emulation.line_materialize &&
++                            !emulation.polygon_points;
++      CHECK(kk_draw_launches_before_encoder(&draw) == expected);
++      launches += expected;
++   }
++
++   /* Exactly one combination of the 512 launches before the encoder. */
++   CHECK(launches == 1);
++}
++
++static void
++check_end(void)
++{
++   for (unsigned load_only = 0; load_only < 2; load_only++) {
++      for (unsigned open = 0; open < 2; open++) {
++         for (uint32_t resolves = 0; resolves < 4; resolves++) {
++            CHECK(kk_rendering_end_keeps_compute(load_only, open, resolves) ==
++                  (load_only && !open && resolves == 0));
++         }
++      }
++   }
++   CHECK(!kk_rendering_end_keeps_compute(true, false, 0xffffffffu));
++}
++
++static void
++check_timestamp(void)
++{
++   const enum mtl_render_stages stages[] = {
++      0, MTL_RENDER_STAGE_VERTEX, MTL_RENDER_STAGE_FRAGMENT,
++      MTL_RENDER_STAGE_TILE, MTL_RENDER_STAGE_OBJECT, MTL_RENDER_STAGE_MESH,
++   };
++   for (unsigned s = 0; s < ARRAY_SIZE(stages); s++) {
++      for (unsigned bits = 0; bits < 8; bits++) {
++         const bool load_only = bits & 1, pending = bits & 2, open = bits & 4;
++         CHECK(kk_timestamp_starts_render(stages[s], load_only, pending, open) ==
++               (stages[s] != 0 && load_only && pending && !open));
++      }
++   }
++}
++
++int
++main(void)
++{
++   check_attachment();
++   check_rendering();
++   check_launch();
++   check_end();
++   check_timestamp();
++   printf("rendering defer predicates pass\n");
++   return 0;
++}

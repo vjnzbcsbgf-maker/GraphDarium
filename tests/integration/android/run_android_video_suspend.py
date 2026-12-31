@@ -1,0 +1,995 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Qualify the Virtio video devices of an Android release across a guest suspend.
+
+The decoder and the encoder hold the buffers a stream has queued, and a suspend
+disables the guest's rings while they do. The devices and the transport keep
+the stream through the disable (docs/architecture.md, "Devices and graphics");
+this runner shows it with the apps that use the devices:
+
+- the gallery (Glimpse, Media3 over c2.v4l2.avc.decoder) plays a clip and
+  ``screenrecord`` (the hardware encoder) records the screen while the guest
+  suspends, by the route the host's quiesce takes (``suspend`` and ``wake`` on
+  the management console, the suspend asked again while the guest answers
+  busy, as the host's client does) and by the route Android takes itself with
+  its screen off and adb disconnected, ended by a ``wake``;
+- the launcher's log from before each suspend to the end of the check that
+  follows it (output can arrive after the wake) must show no GPU error: the
+  host's own reset line fails the step as a host GPU reset across the
+  suspend, the known host defect that leaves the guest's graphics gone; the
+  guest kernel's refused commands or the host's refusal of an unknown context
+  without it fail as GPU errors, whose cause is not established;
+- after the wake the picture is moving again, no thread of the guest stays in
+  uninterruptible sleep, ``screenrecord`` ends with status 0 and a file, and
+  Back closes the player, which returns only if the device handed every
+  buffer back;
+- the host's video activity log shows one decoder stream for the player and one
+  encoder stream for the recorder, each open until its app ends, closed by a
+  destroy with no buffer pending, and none closed by a reset.
+
+The clip is made in the guest: ``screenrecord`` films the settings list being
+scrolled, so the host needs no encoder tool. Every wait has a deadline. The
+guest's launcher is stopped through its own process on any exit, and the guest
+is reached through the shared adb server, always named with ``-s``.
+
+The runner is opt-in: it needs the macos-android17 executable, an installed
+release, and an adb client.
+usage: run_android_video_suspend.py --emulator uml-darwin-android17 [--release DIR] [--instance DIR]
+
+The --screenrecord-color row uses the same guest and video player to check a
+640x360 screen recording of colour bars. It needs ffmpeg with libx264 and
+ffprobe on PATH. Pass --proof-image --release DIR for an unsigned proof image.
+"""
+
+from __future__ import annotations
+
+# Standalone runners must not leave source-adjacent bytecode caches.
+__import__("sys").dont_write_bytecode = True
+
+import argparse
+import functools
+import hashlib
+import importlib.util
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from collections.abc import Callable
+
+HERE = pathlib.Path(__file__).resolve().parent
+REPOSITORY = HERE.parents[2]
+sys.path.insert(0, str(REPOSITORY / "tests" / "integration" / "support"))
+import gpu_suspend_log  # noqa: E402
+import slot_ports  # noqa: E402
+from guest_console import GuestConsole, console_argument  # noqa: E402
+
+SPEC = importlib.util.spec_from_file_location(
+    "boot_android", REPOSITORY / "tools" / "boot_android.py"
+)
+assert SPEC is not None and SPEC.loader is not None
+boot_android = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(boot_android)
+
+DEFAULT_ADB_PORT = 5583
+COMMAND_SECONDS = 120
+SETTLE_SECONDS = 45
+CLIP_SECONDS = 120
+RECORD_SECONDS = 30
+HOLD_SECONDS = 4.0
+RESUME_SECONDS = 90
+# The host's own suspend (darwin/device/mconsole/guest_console.cpp,
+# suspend_guest()): a guest that answers "Suspend failed: -16" because a wake
+# source of its own, an Android alarm due within two seconds, ended the attempt
+# is asked again at this interval, for this long after the first refusal, and
+# the whole suspend has one deadline from the first send.
+SUSPEND_BUSY = "Suspend failed: -16"
+SUSPEND_RETRY_INTERVAL = 0.25
+SUSPEND_RETRY_WINDOW = 2.0
+SUSPEND_RETRY_GUARD = 1.0
+SUSPEND_DEADLINE = 10.0
+MOVING_SECONDS = 60
+CLOSE_SECONDS = 30
+SLEEP_SECONDS = 20
+CLIP = "/sdcard/Movies/clip.mp4"
+RECORDING = "/sdcard/Movies/rec.mp4"
+DISPLAY_SIZE = (1280, 720)
+SD_SIZE = (640, 360)
+COLOR_PATCHES = (
+    (191, 191, 191),
+    (191, 0, 0),
+    (0, 191, 0),
+    (0, 0, 191),
+    (0, 191, 191),
+    (191, 0, 191),
+    (191, 191, 0),
+    (64, 64, 64),
+    (0, 0, 0),
+    (255, 255, 255),
+    (128, 128, 128),
+    (204, 153, 128),
+)
+# Boxes inside the swatches and clear of the player's controls at DISPLAY_SIZE.
+COLOR_BOXES = (
+    (20, 185, 300, 232),
+    (340, 185, 620, 232),
+    (660, 185, 940, 232),
+    (980, 185, 1260, 232),
+    (20, 250, 300, 470),
+    (330, 250, 520, 300),
+    (760, 250, 950, 300),
+    (980, 250, 1260, 470),
+    (160, 488, 310, 548),
+    (330, 488, 630, 548),
+    (650, 488, 950, 548),
+    (970, 488, 1150, 548),
+)
+SIGILL = re.compile(r"\bSIGILL\b|\billegal instruction\b", re.IGNORECASE)
+RECORDING_STATUS = "/sdcard/rec.out"
+SCROLL_MARK = "swipe 360"
+SCROLL = f"while :; do input {SCROLL_MARK} 1000 360 300 1500; input {SCROLL_MARK} 300 360 1000 1500; done"
+SUSPEND_ENTRY = "PM: suspend entry"
+CLOSE = re.compile(r"^uml-video \S+ (encoder )?stream=(\d+) close=(\w+)(.*)$", re.M)
+THREAD_IN_D = re.compile(r"^\s*\d+\s+\d+\s+D\S*\s.*$", re.M)
+
+
+class Failure(RuntimeError):
+    pass
+
+
+def wait_for(
+    description: str, seconds: float, check: Callable[[], str | None], guest: "Guest | None" = None
+) -> None:
+    """Calls `check` until it returns None (done); its last message is the failure."""
+    deadline = time.monotonic() + seconds
+    message: str | None = "not checked"
+    while time.monotonic() < deadline:
+        if guest is not None:
+            guest.alive()
+        message = check()
+        if message is None:
+            return
+        time.sleep(1.0)
+    raise Failure(f"{description}: {message} (after {seconds:.0f} s)")
+
+
+class Console:
+    """The guest's management console, as the test's one client of it."""
+
+    def __init__(self, private: pathlib.Path) -> None:
+        self.guest_console = GuestConsole(private)
+
+    def exchange(self, command: str, seconds: float) -> tuple[int, str]:
+        """One request: the reply's error flag and text."""
+        try:
+            return self.guest_console.exchange(command, seconds)
+        except TimeoutError:
+            raise Failure(f"mconsole {command}: no reply in {seconds:.0f} s") from None
+
+    def request(self, command: str, seconds: float = 90) -> str:
+        error, text = self.exchange(command, seconds)
+        if error:
+            raise Failure(f"mconsole {command} failed: {text!r}")
+        return text
+
+    def suspend(self) -> str:
+        """The host's suspend as the product sends it: a busy refusal is asked again."""
+        deadline = time.monotonic() + SUSPEND_DEADLINE
+        retry_deadline: float | None = None
+        asks = 0
+        while True:
+            asks += 1
+            error, text = self.exchange("suspend", deadline - time.monotonic())
+            if not error or not text.startswith(SUSPEND_BUSY):
+                break
+            if retry_deadline is None:
+                retry_deadline = time.monotonic() + SUSPEND_RETRY_WINDOW
+            time.sleep(SUSPEND_RETRY_INTERVAL)
+            now = time.monotonic()
+            if now >= retry_deadline or deadline - now <= SUSPEND_RETRY_GUARD:
+                break
+        if error:
+            raise Failure(f"mconsole suspend failed after {asks} ask(s): {text!r}")
+        print(f"host suspend answered by ask {asks}")
+        return text
+
+
+class Guest:
+    def __init__(
+        self,
+        adb: str,
+        serial: str,
+        process: subprocess.Popen,
+        log: pathlib.Path,
+        activity: pathlib.Path,
+        console: Console,
+    ) -> None:
+        self.adb = adb
+        self.serial = serial
+        self.process = process
+        self.log = log
+        self.activity = activity
+        self.console = console
+
+    def adb_run(
+        self, *arguments: str, timeout: float = COMMAND_SECONDS
+    ) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [self.adb, "-s", self.serial, *arguments],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            check=False,
+            timeout=timeout,
+        )
+
+    def shell(self, command: str, timeout: float = COMMAND_SECONDS) -> str:
+        result = self.adb_run("shell", command, timeout=timeout)
+        text = result.stdout.decode(errors="replace")
+        if result.returncode != 0:
+            raise Failure(f"'{command}' exited {result.returncode}: {text.strip()[-500:]}")
+        return text
+
+    def alive(self) -> None:
+        if self.process.poll() is not None:
+            raise Failure(
+                f"the guest exited with status {self.process.returncode}:\n"
+                + self.log.read_text(errors="replace")[-3000:]
+            )
+
+    def screen(self) -> str:
+        result = self.adb_run("exec-out", "screencap", "-p", timeout=60)
+        return hashlib.md5(result.stdout).hexdigest()
+
+    def moving(self) -> bool:
+        """Whether the screen changed in at least two of three pairs of captures two seconds apart."""
+        changed = 0
+        for _ in range(3):
+            first = self.screen()
+            time.sleep(2)
+            changed += first != self.screen()
+        return changed >= 2
+
+    def threads_in_d(self) -> list[str]:
+        return [
+            line.strip()
+            for line in THREAD_IN_D.findall(self.shell("ps -A -T -o PID,TID,STAT,WCHAN,NAME"))
+        ]
+
+    def diagnose(self) -> str:
+        """What a failed check leaves to classify it by: the host's video log, the focus and the codec lines."""
+        parts = [
+            "video activity log tail:\n"
+            + (
+                self.activity.read_text(errors="replace")[-2000:]
+                if self.activity.is_file()
+                else "(none)"
+            )
+        ]
+        for title, command in (
+            (
+                "threads in uninterruptible sleep",
+                "ps -A -T -o PID,TID,STAT,WCHAN,NAME | grep ' D' | tail -20",
+            ),
+            ("focus", "dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tail -4"),
+            (
+                "codec log",
+                "logcat -d -t 600 | grep -E 'MediaCodec|ExoPlayer|CCodec|v4l2|FATAL|ANR' | tail -40",
+            ),
+        ):
+            try:
+                parts.append(f"{title}:\n{self.shell(command, timeout=30).strip()}")
+            except (Failure, subprocess.TimeoutExpired, OSError) as problem:
+                parts.append(f"{title}: unavailable ({problem})")
+        return "\n".join(parts)
+
+    def suspend_entries(self) -> int:
+        return self.log.read_text(errors="replace").count(SUSPEND_ENTRY)
+
+    def closes(self) -> list[tuple[bool, str, str]]:
+        """Each stream the host closed: whether an encoder's, how, and the rest of the line."""
+        if not self.activity.is_file():
+            return []
+        return [
+            (bool(encoder), kind, rest)
+            for encoder, _, kind, rest in CLOSE.findall(self.activity.read_text(errors="replace"))
+        ]
+
+
+# ---- The suspend, by each route.
+
+
+def suspend_by_host(guest: Guest) -> None:
+    """The route the host's quiesce takes."""
+    answer = guest.console.suspend()
+    if "suspended" not in answer:
+        raise Failure(f"host suspend: the guest replied {answer!r}")
+    time.sleep(HOLD_SECONDS)
+    answer = guest.console.request("wake")
+    if "running" not in answer:
+        raise Failure(f"host suspend: wake replied {answer!r}")
+
+
+def suspend_by_guest(guest: Guest) -> None:
+    """The route Android takes with its screen off and nothing connected over adb,
+    ended by the wake a power key sends."""
+    entries = guest.suspend_entries()
+    guest.shell("input keyevent KEYCODE_SLEEP")
+    boot_android.disconnect_adb(guest.adb, guest.serial)
+    wait_for(
+        "the guest enters its own suspend",
+        RESUME_SECONDS,
+        lambda: None if guest.suspend_entries() > entries else "no suspend entry",
+        guest,
+    )
+    time.sleep(HOLD_SECONDS)
+    answer = guest.console.request("wake")
+    if "running" not in answer:
+        raise Failure(f"guest suspend: wake replied {answer!r}")
+    subprocess.run(
+        [guest.adb, "connect", guest.serial],
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        timeout=30,
+        check=False,
+    )
+    boot_android.wait_for_adb(guest.adb, guest.serial, guest.process, RESUME_SECONDS)
+    guest.shell("input keyevent KEYCODE_WAKEUP")
+    guest.shell("wm dismiss-keyguard")
+
+
+ROUTES = {"host": suspend_by_host, "guest": suspend_by_guest}
+
+
+def pending_of(guest: Guest) -> "gpu_suspend_log.Pending":
+    """The mark of the guest's last suspend, pending until the check that suspended it settles it."""
+    pending = guest.__dict__.get("pending_suspend")
+    if pending is None:
+        pending = guest.__dict__["pending_suspend"] = gpu_suspend_log.Pending(
+            lambda: gpu_suspend_log.log_size(guest.log),
+            lambda offset: gpu_suspend_log.log_since(guest.log, offset),
+        )
+    return pending
+
+
+def suspend(guest: Guest, route: str) -> None:
+    """One suspend by `route`, and the proof that the guest answers after it. The launcher's log is marked before
+    it and the mark stays pending through the checks that follow the wake (`settles` ends it): output can arrive
+    after this returns, when the first graphics work reaches a missing context. A failure of the whole operation,
+    the route and its adb waits included, is replaced by the GPU diagnosis when the log shows one (the guest that
+    does not answer is its symptom) and kept otherwise; so is a mark an earlier suspend left pending."""
+    pending = pending_of(guest)
+    earlier = pending.begin()
+    if earlier is not None:
+        raise Failure(f"before the {route} suspend: {earlier}")
+    try:
+        ROUTES[route](guest)
+        guest.shell("echo guest-answers")
+    except Exception as problem:
+        found = pending.settle()
+        if found is not None:
+            raise Failure(
+                f"after the {route} suspend: {found} (the step had failed with: {problem})"
+            ) from problem
+        raise
+    found = pending.peek()
+    if found is not None:
+        pending.settle()
+        raise Failure(f"after the {route} suspend: {found}")
+
+
+def settles(check: Callable[..., None]) -> Callable[..., None]:
+    """A check that suspends the guest: when it ends, passed or failed, the pending mark is scanned and ended, and a
+    GPU diagnosis is the failure."""
+
+    @functools.wraps(check)
+    def settled(guest: Guest, *arguments: object) -> None:
+        try:
+            check(guest, *arguments)
+        except Exception as problem:
+            found = pending_of(guest).settle()
+            if found is not None:
+                raise Failure(f"{found} (the check had failed with: {problem})") from problem
+            raise
+        found = pending_of(guest).settle()
+        if found is not None:
+            raise Failure(found)
+
+    return settled
+
+
+# ---- What the apps do.
+
+
+def start_scrolling(guest: Guest) -> None:
+    """Something always moving on the screen: the settings list, scrolled up and down."""
+    guest.shell("input keyevent KEYCODE_WAKEUP")
+    guest.shell("wm dismiss-keyguard")
+    guest.shell("am start -a android.settings.SETTINGS")
+    time.sleep(3)
+    guest.shell(f"setsid sh -c '{SCROLL}' >/dev/null 2>&1 &")
+
+
+def stop_scrolling(guest: Guest) -> None:
+    guest.adb_run("shell", f"pkill -f '{SCROLL_MARK}'")
+
+
+def make_clip(guest: Guest) -> int:
+    """Films the scrolled settings list with the hardware encoder and returns the clip's media id."""
+    guest.shell(f"rm -f {CLIP}")
+    start_scrolling(guest)
+    try:
+        guest.shell(f"screenrecord --time-limit {CLIP_SECONDS} {CLIP}", timeout=CLIP_SECONDS + 60)
+    finally:
+        stop_scrolling(guest)
+    return index_clip(guest)
+
+
+def index_clip(guest: Guest) -> int:
+    guest.shell("content call --uri content://media/ --method scan_volume --arg external_primary")
+    found: list[int] = []
+
+    def indexed() -> str | None:
+        text = guest.shell(
+            "content query --uri content://media/external/video/media "
+            "--projection _id:_display_name --where \"_display_name='clip.mp4'\""
+        )
+        match = re.search(r"_id=(\d+)", text)
+        if match:
+            found.append(int(match[1]))
+            return None
+        return "the clip is not in the media store"
+
+    wait_for("the clip is indexed", 60, indexed, guest)
+    return found[0]
+
+
+def start_player(guest: Guest, media_id: int) -> None:
+    guest.shell("input keyevent KEYCODE_WAKEUP")
+    guest.shell("wm dismiss-keyguard")
+    guest.shell(
+        "am start -a android.intent.action.VIEW "
+        f"-d content://media/external/video/media/{media_id} -t video/mp4"
+    )
+
+
+def play(guest: Guest, media_id: int) -> None:
+    start_player(guest, media_id)
+    wait_for(
+        "the player shows a moving picture",
+        MOVING_SECONDS,
+        lambda: None if guest.moving() else "the picture is still",
+        guest,
+    )
+
+
+def check_no_thread_in_d(guest: Guest, route: str) -> None:
+    """A thread is in uninterruptible sleep for an instant at a flush or a binder
+    transaction; one still there after SLEEP_SECONDS is the wedge a device must not cause."""
+
+    def clear() -> str | None:
+        stuck = guest.threads_in_d()
+        return f"still in uninterruptible sleep: {stuck}" if stuck else None
+
+    wait_for(
+        f"no thread in uninterruptible sleep after the {route} suspend", SLEEP_SECONDS, clear, guest
+    )
+
+
+@settles
+def check_player(guest: Guest, media_id: int, route: str) -> None:
+    print(f"player across a {route} suspend")
+    opened = len(guest.closes())
+    play(guest, media_id)
+    suspend(guest, route)
+    wait_for(
+        "the picture moves after the wake",
+        MOVING_SECONDS,
+        lambda: None if guest.moving() else "the picture is still",
+        guest,
+    )
+    check_no_thread_in_d(guest, route)
+    # One decoder stream, open since the player started: a close before Back
+    # means the player released its codec and the suspend held no stream.
+    early = [close for close in guest.closes()[opened:] if not close[0]]
+    if early:
+        raise Failure(
+            f"the player's decoder stream closed before Back, so no stream spanned the {route} suspend: {early}"
+        )
+    guest.shell("input keyevent KEYCODE_BACK")
+
+    def decoder_closed() -> str | None:
+        closes = [close for close in guest.closes()[opened:] if not close[0]]
+        if not closes:
+            return "the player's decoder stream was not closed"
+        kind, rest = closes[-1][1:]
+        if kind != "destroy" or "pending_at_close=0" not in rest:
+            return f"the decoder stream closed as {kind}:{rest}"
+        return None
+
+    wait_for(
+        f"the player returns its buffers after the {route} suspend",
+        CLOSE_SECONDS,
+        decoder_closed,
+        guest,
+    )
+
+
+@settles
+def check_recording(guest: Guest, route: str) -> None:
+    print(f"screenrecord across a {route} suspend")
+    opened = len(guest.closes())
+    guest.shell(f"rm -f {RECORDING} {RECORDING_STATUS}")
+    start_scrolling(guest)
+    try:
+        guest.shell(
+            f"setsid sh -c 'screenrecord --time-limit {RECORD_SECONDS} {RECORDING} >{RECORDING_STATUS} 2>&1; "
+            f"echo screenrecord-rc=$? >>{RECORDING_STATUS}' >/dev/null 2>&1 &"
+        )
+        time.sleep(10)
+        suspend(guest, route)
+
+        def finished() -> str | None:
+            status = guest.shell(f"cat {RECORDING_STATUS}")
+            return None if "screenrecord-rc=" in status else "screenrecord has not ended"
+
+        wait_for("screenrecord ends", RECORD_SECONDS + RESUME_SECONDS, finished, guest)
+    finally:
+        stop_scrolling(guest)
+    status = guest.shell(f"cat {RECORDING_STATUS}")
+    if "screenrecord-rc=0" not in status or re.search(
+        r"Unable|failed|rror", status.replace("screenrecord-rc=0", "")
+    ):
+        raise Failure(f"screenrecord after the {route} suspend: {status.strip()[-500:]}")
+    size = int(guest.shell(f"stat -c %s {RECORDING}").strip())
+    if size < 1 << 20:
+        raise Failure(f"the recording is {size} bytes")
+    check_no_thread_in_d(guest, route)
+
+    def encoder_closes() -> list[tuple[bool, str, str]]:
+        return [close for close in guest.closes()[opened:] if close[0]]
+
+    wait_for(
+        f"the recorder's encoder stream is closed after the {route} suspend",
+        CLOSE_SECONDS,
+        lambda: None if encoder_closes() else "no encoder stream was closed",
+        guest,
+    )
+    # Exactly one stream, so the recording ran on the stream the suspend found.
+    closes = encoder_closes()
+    if len(closes) != 1 or closes[0][1] != "destroy" or "errors=0" not in closes[0][2]:
+        raise Failure(
+            f"the encoder stream did not span the {route} suspend and close cleanly: {closes}"
+        )
+
+
+def run_checks(guest: Guest) -> None:
+    media_id = make_clip(guest)
+    print(f"clip ready (media id {media_id})")
+    for route in ROUTES:
+        check_player(guest, media_id, route)
+        check_recording(guest, route)
+    resets = [close for close in guest.closes() if close[1] == "reset"]
+    if resets:
+        raise Failure(f"the host closed streams by a reset at a suspend: {resets}")
+    guest.alive()
+    guest.shell("echo guest-answers")
+
+
+# ---- The size-based encoder colour default.
+
+
+def media_tool(executable: str, *arguments: str) -> bytes:
+    result = subprocess.run(
+        [executable, "-v", "error", *arguments],
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        timeout=60,
+    )
+    if result.returncode:
+        raise Failure(
+            f"{executable} exited {result.returncode}: {result.stderr.decode(errors='replace')}"
+        )
+    return result.stdout
+
+
+def make_color_bars(ffmpeg: str, private: pathlib.Path) -> pathlib.Path:
+    width, height = DISPLAY_SIZE
+    image = private / "bars.ppm"
+    with image.open("wb") as stream:
+        stream.write(f"P6\n{width} {height}\n255\n".encode())
+        for offset in range(0, len(COLOR_PATCHES), 4):
+            row = b"".join(bytes(rgb) * (width // 4) for rgb in COLOR_PATCHES[offset : offset + 4])
+            stream.write(row * (height // 3))
+    clip = private / "clip.mp4"
+    media_tool(
+        ffmpeg,
+        "-loop",
+        "1",
+        "-framerate",
+        "30",
+        "-i",
+        str(image),
+        "-t",
+        "30",
+        "-vf",
+        "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,"
+        "format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv",
+        "-c:v",
+        "libx264",
+        "-profile:v",
+        "high",
+        "-preset",
+        "veryfast",
+        "-qp",
+        "4",
+        "-g",
+        "30",
+        "-bf",
+        "0",
+        "-threads",
+        "2",
+        str(clip),
+    )
+    return clip
+
+
+def patch_means(
+    ffmpeg: str, picture: pathlib.Path, size: tuple[int, int], at: str | None = None
+) -> list[tuple[int, ...]]:
+    width, height = size
+    display_width, display_height = DISPLAY_SIZE
+    rgb = media_tool(
+        ffmpeg,
+        *(("-ss", at) if at is not None else ()),
+        "-i",
+        str(picture),
+        "-frames:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-",
+    )
+    if len(rgb) != width * height * 3:
+        raise Failure(
+            f"{picture.name}: expected one {width}x{height} RGB frame, got {len(rgb)} bytes"
+        )
+    means = []
+    for x0, y0, x1, y1 in COLOR_BOXES:
+        left, right = x0 * width // display_width, x1 * width // display_width
+        top, bottom = y0 * height // display_height, y1 * height // display_height
+        count = (right - left) * (bottom - top)
+        channels = []
+        for channel in range(3):
+            total = 0
+            for y in range(top, bottom):
+                start = (y * width + left) * 3 + channel
+                end = start + (right - left) * 3
+                total += sum(rgb[start:end:3])
+            channels.append(round(total / count))
+        means.append(tuple(channels))
+    return means
+
+
+def check_recorded_color(
+    ffmpeg: str, ffprobe: str, recording: pathlib.Path, reference: list[tuple[int, ...]]
+) -> None:
+    expected = dict(
+        codec_name="h264",
+        width=SD_SIZE[0],
+        height=SD_SIZE[1],
+        color_space="smpte170m",
+        color_primaries="smpte170m",
+        color_transfer="bt709",
+        color_range="tv",
+    )
+    metadata = json.loads(
+        media_tool(
+            ffprobe,
+            "-select_streams",
+            "v:0",
+            "-show_entries",
+            f"stream={','.join(expected)}",
+            "-of",
+            "json",
+            str(recording),
+        )
+    )
+    if metadata.get("streams") != [expected]:
+        raise Failure(f"expected SD AVC with limited BT.601 tags, got {metadata.get('streams')}")
+
+    actual = patch_means(ffmpeg, recording, SD_SIZE, at="2")
+    worst = 0
+    for index, (patch, want) in enumerate(zip(actual, reference, strict=True), 1):
+        delta = max(abs(a - b) for a, b in zip(patch, want, strict=True))
+        worst = max(worst, delta)
+        print(f"  patch {index:2}: recording {patch} screen {want} delta {delta}")
+    if worst > 3:
+        raise Failure(f"screenrecord maximum RGB error {worst} exceeds 3 code values")
+    print(f"screenrecord maximum RGB error {worst} across {len(actual)} patches")
+
+
+def run_color_check(guest: Guest, private: pathlib.Path, ffmpeg: str, ffprobe: str) -> None:
+    clip = make_color_bars(ffmpeg, private)
+    guest.shell("mkdir -p /sdcard/Movies")
+    push = guest.adb_run("push", str(clip), CLIP)
+    if push.returncode:
+        raise Failure(f"adb push failed: {push.stdout.decode(errors='replace')}")
+    start_player(guest, index_clip(guest))
+    screenshot = private / "screen.png"
+    reference = []
+
+    def bars_visible() -> str | None:
+        shot = guest.adb_run("exec-out", "screencap", "-p", timeout=15)
+        if shot.returncode:
+            return "screencap failed"
+        screenshot.write_bytes(shot.stdout)
+        reference[:] = patch_means(ffmpeg, screenshot, DISPLAY_SIZE)
+        # Verify the bars are displayed even if recording and reference would
+        # otherwise agree on a blank screen. The display converts BT.709 to sRGB.
+        expected = [
+            (198, 198, 198),
+            (198, 0, 0),
+            (0, 198, 0),
+            (0, 0, 198),
+            (0, 198, 198),
+            (198, 0, 198),
+            (198, 198, 0),
+            (79, 79, 79),
+            (0, 0, 0),
+            (255, 255, 255),
+            (140, 140, 140),
+            (209, 163, 140),
+        ]
+        if any(
+            abs(a - b) > 3
+            for patch, want in zip(reference, expected, strict=True)
+            for a, b in zip(patch, want, strict=True)
+        ):
+            return f"colour bars not visible: {reference}"
+        return None
+
+    wait_for("the colour bars are visible", 18, bars_visible, guest)
+    before = len(guest.closes())
+    guest.shell(
+        "screenrecord --size 640x360 --time-limit 5 --bit-rate 20000000 " + RECORDING, timeout=40
+    )
+    wait_for(
+        "the hardware encoder closes",
+        CLOSE_SECONDS,
+        lambda: (
+            None
+            if any(close[0] for close in guest.closes()[before:])
+            else "no encoder stream closed"
+        ),
+        guest,
+    )
+    closes = [close for close in guest.closes()[before:] if close[0]]
+    if len(closes) != 1 or closes[0][1] != "destroy" or "errors=0" not in closes[0][2]:
+        raise Failure(f"screenrecord did not close one hardware encoder cleanly: {closes}")
+    recording = private / "rec.mp4"
+    pull = guest.adb_run("pull", RECORDING, str(recording))
+    if pull.returncode:
+        raise Failure(f"adb pull failed: {pull.stdout.decode(errors='replace')}")
+    check_recorded_color(ffmpeg, ffprobe, recording, reference)
+
+
+def check_color_crashes(guest: Guest, *, primary_failed: bool) -> None:
+    logs = [("emulator log", lambda: guest.log.read_text(errors="replace"))]
+    if guest.process.poll() is None:
+        logs.append(("Android crash log", lambda: guest.shell("logcat -d -b crash", timeout=30)))
+    for name, read in logs:
+        try:
+            contents = read()
+        except (Failure, subprocess.TimeoutExpired, OSError) as problem:
+            if not primary_failed:
+                raise
+            print(f"{name} unavailable: {problem}", file=sys.stderr)
+            continue
+        if SIGILL.search(contents):
+            raise Failure(f"guest illegal instruction in the {name}")
+
+
+# ---- Starting and stopping the guest.
+
+
+def start_guest(
+    options: argparse.Namespace,
+    adb: str,
+    private: pathlib.Path,
+    *,
+    display_size: tuple[int, int] | None = None,
+    proof_image: bool = False,
+) -> Guest:
+    instance = options.instance or private / "instance"
+    boot_options = boot_android.parse_arguments(
+        [
+            *(["--release", str(options.release)] if options.release else []),
+            *(["--emulator", str(options.emulator)] if options.emulator else []),
+            "--instance",
+            str(instance),
+            "--adb-port",
+            str(options.adb_port),
+            "--cpus",
+            str(options.cpus),
+            "--memory",
+            options.memory,
+            "--display",
+            "offscreen",
+            "--audio-output",
+            "null",
+            "--engine",
+            "gadgets",
+            f"--launcher-argument={console_argument(private)}",
+            *(
+                ["--width", str(display_size[0]), "--height", str(display_size[1])]
+                if display_size
+                else []
+            ),
+        ]
+    )
+    emulator = boot_android.resolve_executable(boot_options.emulator)
+    release = boot_android.release_path(boot_options.release)
+    identity = None
+    if proof_image:
+        instance.mkdir()
+    else:
+        identity = boot_android.android_instance.read_release(release)
+        decision = boot_android.plan_start(boot_options, identity, instance)
+        boot_android.android_instance.apply(instance, identity, decision)
+    command = boot_android.emulator_command(
+        boot_options,
+        release,
+        instance / boot_android.android_instance.DATA_DISK,
+        emulator,
+        None if identity is None else boot_android.data_capacity(boot_options, identity),
+    )
+    log = private / "emulator.log"
+    activity = private / "video.log"
+    environment = {
+        **os.environ,
+        "UML_VIDEO_ACTIVITY_LOG": str(activity),
+        "TMPDIR": str(private),
+        "PYTHONDONTWRITEBYTECODE": "1",
+    }
+    with log.open("wb") as stream:
+        process = subprocess.Popen(
+            command,
+            stdin=subprocess.DEVNULL,
+            stdout=stream,
+            stderr=stream,
+            start_new_session=True,
+            env=environment,
+        )
+    serial = f"127.0.0.1:{options.adb_port}"
+    # The emulator is this function's until it returns the guest: the caller's cleanup knows a guest only
+    # from that return, so a failure or an interrupt (a timeout, Ctrl-C) before it stops the emulator here.
+    try:
+        console = Console(private)
+        guest = Guest(adb, serial, process, log, activity, console)
+        boot_android.wait_for_adb(adb, serial, process, options.boot_timeout)
+        if not boot_android.wait_for_boot_completed(adb, serial, process, options.boot_timeout):
+            raise Failure("Android did not reach sys.boot_completed")
+        # A pending update counts as applied from here, as for the launcher; a fresh guest skips its wizard.
+        if identity is not None:
+            boot_android.android_instance.booted(instance, identity)
+        if not options.instance:
+            boot_android.provision_guest(adb, serial)
+        print(f"booted; settling for {SETTLE_SECONDS} s")
+        time.sleep(SETTLE_SECONDS)
+    except BaseException:
+        boot_android.disconnect_adb(adb, serial)
+        boot_android.stop_guest(process)
+        raise
+    return guest
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "--emulator",
+        type=pathlib.Path,
+        help="the macos-android17 uml-darwin-android17 (the launcher's default)",
+    )
+    parser.add_argument(
+        "--release", type=pathlib.Path, help="installed Android release (default: accepted)"
+    )
+    parser.add_argument(
+        "--proof-image",
+        action="store_true",
+        help="boot an unsigned proof image named by --release on a fresh instance",
+    )
+    parser.add_argument(
+        "--screenrecord-color",
+        action="store_true",
+        help="check a 640x360 recording against the colours displayed by the player",
+    )
+    parser.add_argument(
+        "--instance",
+        type=pathlib.Path,
+        help="an existing instance to boot; the default is a fresh one that is removed at the end",
+    )
+    parser.add_argument("--adb", default="adb", help="adb client to use")
+    parser.add_argument(
+        "--adb-port",
+        type=int,
+        default=slot_ports.slot_port(slot_ports.ADB_OFFSET, DEFAULT_ADB_PORT),
+        help="loopback port the launcher forwards adbd to (default: the guest slot's first port "
+        f"when GUEST_SLOT_PORT_BASE is set, else {DEFAULT_ADB_PORT})",
+    )
+    parser.add_argument("--cpus", type=int, default=4)
+    parser.add_argument("--memory", default="4G")
+    parser.add_argument(
+        "--boot-timeout",
+        type=int,
+        default=900,
+        help="seconds to wait for adbd and for boot_completed",
+    )
+    return parser
+
+
+def main() -> int:
+    parser = build_parser()
+    options = parser.parse_args()
+    if options.proof_image and (options.release is None or options.instance is not None):
+        parser.error("--proof-image requires --release and a fresh instance")
+    if options.screenrecord_color and options.instance is not None:
+        parser.error("--screenrecord-color requires a fresh instance")
+    if options.screenrecord_color:
+        ffmpeg, ffprobe = shutil.which("ffmpeg"), shutil.which("ffprobe")
+        if ffmpeg is None or ffprobe is None:
+            parser.error("--screenrecord-color requires ffmpeg and ffprobe on PATH")
+    if options.cpus <= 0 or options.boot_timeout <= 0:
+        print("counts and timeouts must be positive", file=sys.stderr)
+        return 2
+    adb = boot_android.resolve_executable(options.adb, sdk_fallback=True)
+    # Short, so the management console's socket path stays within sun_path.
+    private = pathlib.Path(tempfile.mkdtemp(prefix="uml-avs-"))
+    guest: Guest | None = None
+    try:
+        guest = start_guest(
+            options,
+            str(adb),
+            private,
+            proof_image=options.proof_image,
+            display_size=DISPLAY_SIZE if options.screenrecord_color else None,
+        )
+        if options.screenrecord_color:
+            try:
+                run_color_check(guest, private, ffmpeg, ffprobe)
+            finally:
+                check_color_crashes(guest, primary_failed=sys.exc_info()[0] is not None)
+        else:
+            run_checks(guest)
+        print("PASS")
+        return 0
+    except (Failure, boot_android.LauncherError, subprocess.TimeoutExpired, OSError) as problem:
+        print(f"FAIL: {problem}", file=sys.stderr)
+        if guest is not None:
+            print(guest.diagnose(), file=sys.stderr)
+        log = private / "emulator.log"
+        if log.is_file():
+            print(
+                "launcher log tail:\n"
+                + "\n".join(log.read_text(errors="replace").splitlines()[-30:]),
+                file=sys.stderr,
+            )
+        return 1
+    finally:
+        if guest is not None:
+            boot_android.disconnect_adb(guest.adb, guest.serial)
+            boot_android.stop_guest(guest.process)
+        shutil.rmtree(private, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

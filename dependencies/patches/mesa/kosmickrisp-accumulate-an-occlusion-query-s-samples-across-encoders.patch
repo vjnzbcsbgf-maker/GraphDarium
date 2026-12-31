@@ -1,0 +1,129 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 21:17:48 +0900
+Subject: [PATCH] kosmickrisp: accumulate an occlusion query's samples across
+ encoders
+
+A query's samples reach its slot of the visibility buffer from every
+Metal render encoder the query spans, and a query rarely stays in one:
+a pass restarts its encoder when a draw's pipeline masks every
+attachment (a static rasterizer discard), at a barrier and at a split,
+and a query can span render passes. Metal resets the slots an encoder
+counts into when it creates the encoder, unless the pass descriptor
+accumulates, so the last encoder's count replaced the earlier ones. A
+precise query read only the samples of the encoder that counted last,
+and an encoder that set the query's mode and drew nothing it could see
+left the slot at zero.
+
+Create every pass with the accumulating result type, so that each
+encoder adds to the slot. That is sound because a slot is zero when its
+query begins: the query table zeroes a slot when a pool takes or gives
+it back, the pool's reset flag and vkResetQueryPool zero it on the host,
+and vkCmdResetQueryPool zeroes it on the GPU, in order, before the
+render pass that counts into it. Vulkan lets a query begin only after
+one of those (VUID-vkCmdBeginQuery-None-00807). A fragment function that
+counts its samples itself already adds to the slot.
+
+Add the visibility accumulation enum without the skipped native
+vertex-fetch enum. The descriptor also applies to current render encoder
+restarts.
+---
+ src/kosmickrisp/bridge/mtl_render_state.h       |  4 ++++
+ src/kosmickrisp/bridge/mtl_render_state.m       | 10 ++++++++++
+ src/kosmickrisp/bridge/mtl_types.h              |  7 +++++++
+ src/kosmickrisp/bridge/stubs/mtl_render_state.c |  6 ++++++
+ src/kosmickrisp/vulkan/kk_cmd_draw.c            | 10 ++++++++++
+ 5 files changed, 37 insertions(+)
+
+diff --git a/src/kosmickrisp/bridge/mtl_render_state.h b/src/kosmickrisp/bridge/mtl_render_state.h
+index c90216130156610be30ee5fde2dd91dbcbdb2581..8b2932b757e92d2aa9ce0f6c37183c05439cbf95 100644
+--- a/src/kosmickrisp/bridge/mtl_render_state.h
++++ b/src/kosmickrisp/bridge/mtl_render_state.h
+@@ -105,6 +105,10 @@ void mtl_render_pass_descriptor_set_sample_positions(
+ void mtl_render_pass_descriptor_set_visibility_buffer(
+    mtl_render_pass_descriptor *descriptor, mtl_buffer *visibility_buffer);
+ 
++void mtl_render_pass_descriptor_set_visibility_result_type(
++   mtl_render_pass_descriptor *descriptor,
++   enum mtl_visibility_result_type type);
++
+ /* Stencil descriptor */
+ mtl_stencil_descriptor *mtl_new_stencil_descriptor(void);
+ 
+diff --git a/src/kosmickrisp/bridge/mtl_render_state.m b/src/kosmickrisp/bridge/mtl_render_state.m
+index a1af91d68490ab88969c088d3e160c3e68b0194f..b25f30cacb1f4c48a632f371298497ecede1e409 100644
+--- a/src/kosmickrisp/bridge/mtl_render_state.m
++++ b/src/kosmickrisp/bridge/mtl_render_state.m
+@@ -280,6 +280,16 @@
+    }
+ }
+ 
++void
++mtl_render_pass_descriptor_set_visibility_result_type(
++   mtl_render_pass_descriptor *descriptor, enum mtl_visibility_result_type type)
++{
++   @autoreleasepool {
++      MTL4RenderPassDescriptor *desc = (MTL4RenderPassDescriptor *)descriptor;
++      desc.visibilityResultType = (MTLVisibilityResultType)type;
++   }
++}
++
+ /* Stencil descriptor */
+ mtl_stencil_descriptor *
+ mtl_new_stencil_descriptor()
+diff --git a/src/kosmickrisp/bridge/mtl_types.h b/src/kosmickrisp/bridge/mtl_types.h
+index 2b0f8ed31c22344ca000f54d88531a9ec5d56334..3914566f80db74ae81f95d584b4ca6d260c2a5fc 100644
+--- a/src/kosmickrisp/bridge/mtl_types.h
++++ b/src/kosmickrisp/bridge/mtl_types.h
+@@ -246,6 +246,13 @@ enum mtl_visibility_result_mode {
+    MTL_VISIBILITY_RESULT_MODE_COUNTING = 2,
+ };
+ 
++/* MTLVisibilityResultType: what an encoder does with the result it counts
++ * into when it is created. */
++enum mtl_visibility_result_type {
++   MTL_VISIBILITY_RESULT_TYPE_RESET = 0,
++   MTL_VISIBILITY_RESULT_TYPE_ACCUMULATE = 1,
++};
++
+ /* MTLBlendFactor.  Metal has no equivalent of a Vulkan logic op or of an
+  * advanced blend operation, so a pipeline that asks for either keeps the
+  * shader-lowered blend path instead. */
+diff --git a/src/kosmickrisp/bridge/stubs/mtl_render_state.c b/src/kosmickrisp/bridge/stubs/mtl_render_state.c
+index c02ba3fd91645683b3bdfd10df295e868caadc5b..3156cf6746370e6925381413d03976aeea86aa48 100644
+--- a/src/kosmickrisp/bridge/stubs/mtl_render_state.c
++++ b/src/kosmickrisp/bridge/stubs/mtl_render_state.c
+@@ -173,6 +173,12 @@ mtl_render_pass_descriptor_set_visibility_buffer(
+ {
+ }
+ 
++void
++mtl_render_pass_descriptor_set_visibility_result_type(
++   mtl_render_pass_descriptor *descriptor, enum mtl_visibility_result_type type)
++{
++}
++
+ /* Stencil descriptor */
+ mtl_stencil_descriptor *
+ mtl_new_stencil_descriptor(void)
+diff --git a/src/kosmickrisp/vulkan/kk_cmd_draw.c b/src/kosmickrisp/vulkan/kk_cmd_draw.c
+index ac7d764ca04a97a9e3356fd7f6108e695eee4cac..c28cbef4ffcf1e597e2c948db92d20f7569fd7b7 100644
+--- a/src/kosmickrisp/vulkan/kk_cmd_draw.c
++++ b/src/kosmickrisp/vulkan/kk_cmd_draw.c
+@@ -474,6 +474,16 @@ kk_CmdBeginRendering(VkCommandBuffer commandBuffer,
+    /* Set global visibility buffer */
+    mtl_render_pass_descriptor_set_visibility_buffer(
+       pass_descriptor, dev->occlusion_queries.bo->map);
++   /* A query's samples reach its slot from every encoder the query spans: a
++    * pass restarts its encoder (a draw whose pipeline masks every attachment,
++    * a barrier, a split), and a query can span passes. An encoder created
++    * with the default type resets the slots it counts into, so each would
++    * overwrite what the encoders before it counted. Accumulating adds to the
++    * slot instead. It holds zero when its query begins: the pool or the
++    * table made it zero, and vkResetQueryPool and vkCmdResetQueryPool zero
++    * it before a query is begun again (VUID-vkCmdBeginQuery-None-00807). */
++   mtl_render_pass_descriptor_set_visibility_result_type(
++      pass_descriptor, MTL_VISIBILITY_RESULT_TYPE_ACCUMULATE);
+ 
+    // TODO_KOSMICKRISP Fragment shading rate support goes here if Metal supports
+    // it

@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 21:17:54 +0900
+Subject: [PATCH] kosmickrisp: bound the ycbcr conversion lookup in every build
+
+lookup_ycbcr_conversion() asserted that the set, and the binding in it,
+exist in the pipeline layouts, and read the binding's immutable samplers
+through them. The asserts compile out of a release build, which then
+read past the layout's bindings for a binding it does not hold and used
+what it found as a sampler pointer.
+
+Return no conversion for a set or binding the layouts do not hold.
+---
+ src/kosmickrisp/vulkan/kk_shader.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/src/kosmickrisp/vulkan/kk_shader.c b/src/kosmickrisp/vulkan/kk_shader.c
+index 02d8378a152fa254101adaddfccbf74c8a149f7c..cd990a0d8573be9c2cb936923637259a15d94af1 100644
+--- a/src/kosmickrisp/vulkan/kk_shader.c
++++ b/src/kosmickrisp/vulkan/kk_shader.c
+@@ -237,11 +237,17 @@ lookup_ycbcr_conversion(const void *_state, uint32_t set, uint32_t binding,
+                         uint32_t array_index)
+ {
+    const struct lower_ycbcr_state *state = _state;
+-   assert(set < state->set_layout_count);
+-   assert(state->set_layouts[set] != NULL);
++
++   /* A binding the layouts do not hold has no conversion. The bounds are
++    * checked in every build: an assert compiles out of a release build, which
++    * then reads the immutable samplers of a binding past the layout's. */
++   if (set >= state->set_layout_count || state->set_layouts[set] == NULL)
++      return NULL;
++
+    const struct kk_descriptor_set_layout *set_layout =
+       vk_to_kk_descriptor_set_layout(state->set_layouts[set]);
+-   assert(binding < set_layout->binding_count);
++   if (binding >= set_layout->binding_count)
++      return NULL;
+ 
+    const struct kk_descriptor_set_binding_layout *bind_layout =
+       &set_layout->binding[binding];

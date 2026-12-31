@@ -1,0 +1,130 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yi Xie <imxieyi@users.noreply.github.com>
+Date: Sat, 17 Oct 2026 03:15:50 +0900
+Subject: [PATCH] drm/virtio: offer the standard 32-bit RGB formats as a plane
+ option
+
+The primary plane offers XRGB8888 and ARGB8888, and framebuffer creation
+refuses every other format. Android's composer allocates its RGBA and
+RGBX buffers as ABGR8888 and XBGR8888 and scans them out directly, so on
+this plane its framebuffers would be refused and nothing would reach the
+display.
+
+CONFIG_DRM_VIRTIO_GPU_STANDARD_FORMATS adds BGRX8888, BGRA8888,
+RGBX8888, RGBA8888, XBGR8888 and ABGR8888 after the two existing
+formats, translates the four new byte orders to the matching Virtio-GPU
+formats, and lets framebuffer creation accept exactly the formats the
+plane lists. XRGB8888 stays first, so fbdev keeps it. The option is off
+by default, so desktop guests see the same plane as before: Linux
+compositors choose their scanout format from the plane's list.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ drivers/gpu/drm/virtio/Kconfig           | 13 ++++++++++
+ drivers/gpu/drm/virtio/virtgpu_display.c |  3 +--
+ drivers/gpu/drm/virtio/virtgpu_drv.h     |  1 +
+ drivers/gpu/drm/virtio/virtgpu_plane.c   | 30 ++++++++++++++++++++++++
+ 4 files changed, 45 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/virtio/Kconfig b/drivers/gpu/drm/virtio/Kconfig
+index f322c90ede7f4f6c9723a70d914c5552de0fceba..f140598d63aaf49f9ea1a0e4aa6ac1e25a0a2c03 100644
+--- a/drivers/gpu/drm/virtio/Kconfig
++++ b/drivers/gpu/drm/virtio/Kconfig
+@@ -39,3 +39,16 @@ config DRM_VIRTIO_GPU_UML_COLOR
+ 	   A host that does not offer the extension is unaffected.
+ 
+ 	   If unsure, say N.
++
++config DRM_VIRTIO_GPU_STANDARD_FORMATS
++	bool "Offer every 32-bit RGB byte order on the primary plane"
++	depends on DRM_VIRTIO_GPU_KMS && !CPU_BIG_ENDIAN
++	help
++	   The primary plane normally offers XRGB8888 and ARGB8888. Android's
++	   composer scans out its RGBA and RGBX buffers (ABGR8888 and
++	   XBGR8888) directly, and expects the standard 32-bit formats on the
++	   plane. Say Y to also offer BGRX8888, BGRA8888, RGBX8888, RGBA8888,
++	   XBGR8888 and ABGR8888, which the device translates to its own
++	   formats. XRGB8888 stays first.
++
++	   If unsure, say N.
+diff --git a/drivers/gpu/drm/virtio/virtgpu_display.c b/drivers/gpu/drm/virtio/virtgpu_display.c
+index be0f75d0a30993ac1711d88d27fae2ae06fa4508..3fb23746aed378c5f900c6a328d9267c6d621256 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_display.c
++++ b/drivers/gpu/drm/virtio/virtgpu_display.c
+@@ -317,8 +317,7 @@ virtio_gpu_user_framebuffer_create(struct drm_device *dev,
+ 	struct virtio_gpu_framebuffer *virtio_gpu_fb;
+ 	int ret;
+ 
+-	if (mode_cmd->pixel_format != DRM_FORMAT_HOST_XRGB8888 &&
+-	    mode_cmd->pixel_format != DRM_FORMAT_HOST_ARGB8888 &&
++	if (!virtio_gpu_is_scanout_format(mode_cmd->pixel_format) &&
+ 	    !virtio_gpu_color_is_scanout_format(dev->dev_private,
+ 						mode_cmd->pixel_format))
+ 		return ERR_PTR(-ENOENT);
+diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.h b/drivers/gpu/drm/virtio/virtgpu_drv.h
+index ef491fb247cba1d06b55cb6f075f6775bac3843d..ab9b39b00f6c32ea51c39104b4aa36ff95c1e866 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_drv.h
++++ b/drivers/gpu/drm/virtio/virtgpu_drv.h
+@@ -608,6 +608,7 @@ void virtio_gpu_modeset_fini(struct virtio_gpu_device *vgdev);
+ 
+ /* virtgpu_plane.c */
+ uint32_t virtio_gpu_translate_format(uint32_t drm_fourcc);
++bool virtio_gpu_is_scanout_format(uint32_t drm_fourcc);
+ struct drm_plane *virtio_gpu_plane_init(struct virtio_gpu_device *vgdev,
+ 					enum drm_plane_type type,
+ 					int index);
+diff --git a/drivers/gpu/drm/virtio/virtgpu_plane.c b/drivers/gpu/drm/virtio/virtgpu_plane.c
+index 3bd58ec2fbb6bd6e54c54a6a4ddb172c028ed028..b66ca3c390604d92a46bdd7f3e7dd20906cbd18d 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_plane.c
++++ b/drivers/gpu/drm/virtio/virtgpu_plane.c
+@@ -36,6 +36,14 @@
+ static const uint32_t virtio_gpu_formats[] = {
+ 	DRM_FORMAT_HOST_XRGB8888,
+ 	DRM_FORMAT_HOST_ARGB8888,
++#ifdef CONFIG_DRM_VIRTIO_GPU_STANDARD_FORMATS
++	DRM_FORMAT_BGRX8888,
++	DRM_FORMAT_BGRA8888,
++	DRM_FORMAT_RGBX8888,
++	DRM_FORMAT_RGBA8888,
++	DRM_FORMAT_XBGR8888,
++	DRM_FORMAT_ABGR8888,
++#endif
+ };
+ 
+ static const uint32_t virtio_gpu_cursor_formats[] = {
+@@ -62,6 +70,18 @@ uint32_t virtio_gpu_translate_format(uint32_t drm_fourcc)
+ 	case DRM_FORMAT_BGRA8888:
+ 		format = VIRTIO_GPU_FORMAT_A8R8G8B8_UNORM;
+ 		break;
++	case DRM_FORMAT_RGBX8888:
++		format = VIRTIO_GPU_FORMAT_X8B8G8R8_UNORM;
++		break;
++	case DRM_FORMAT_RGBA8888:
++		format = VIRTIO_GPU_FORMAT_A8B8G8R8_UNORM;
++		break;
++	case DRM_FORMAT_XBGR8888:
++		format = VIRTIO_GPU_FORMAT_R8G8B8X8_UNORM;
++		break;
++	case DRM_FORMAT_ABGR8888:
++		format = VIRTIO_GPU_FORMAT_R8G8B8A8_UNORM;
++		break;
+ 	default:
+ 		/*
+ 		 * This should not happen, we handle everything listed
+@@ -74,6 +94,16 @@ uint32_t virtio_gpu_translate_format(uint32_t drm_fourcc)
+ 	return format;
+ }
+ 
++bool virtio_gpu_is_scanout_format(uint32_t drm_fourcc)
++{
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(virtio_gpu_formats); i++)
++		if (virtio_gpu_formats[i] == drm_fourcc)
++			return true;
++	return false;
++}
++
+ static struct
+ drm_plane_state *virtio_gpu_plane_duplicate_state(struct drm_plane *plane)
+ {
