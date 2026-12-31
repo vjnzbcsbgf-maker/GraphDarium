@@ -2,15 +2,13 @@
 
 # GraphDarium
 
-A fork of [Andarium](https://github.com/imxieyi/Kernarium), which runs Android on iPhone and iPad, that aims to run a guest built from the GrapheneOS sources instead of LineageOS.
+A fork of [Andarium](https://github.com/imxieyi/Kernarium), which runs Android on iPhone and iPad, whose Android is made from an official GrapheneOS release instead of LineageOS.
 
-**Status:** the application is built and published here. Its Android system is still Andarium's LineageOS 24 image; a GrapheneOS-based image does not exist yet.
+**Status:** experimental. The [releases](https://github.com/vjnzbcsbgf-maker/GraphDarium/releases) hold an IPA with no signing identity, for tools that sign on install. Its Android is a modified, unofficial system: not GrapheneOS, and not supported by the GrapheneOS project.
 
 ## Build
 
-The [`IPA` workflow](.github/workflows/ipa.yml) builds the application from this source and publishes it as a pre-release. It reuses the runtime frameworks and system image of the pinned upstream release ([`graphdarium/scripts/base.env`](graphdarium/scripts/base.env)).
-
-An Android image needs an x86_64 Linux builder with 64 GiB of memory and 400 GiB of free disk ([`android/lineage-24`](android/lineage-24/README.md)).
+The [`IPA` workflow](.github/workflows/ipa.yml) makes the Android system from a pinned GrapheneOS release and the drivers of the pinned upstream IPA ([`graphdarium/guest`](graphdarium/guest/README.md)), translates its libraries ahead of time, builds the application from this source on upstream's runtime frameworks ([`graphdarium/scripts/base.env`](graphdarium/scripts/base.env)) and publishes a pre-release. The [`Translation` workflow](.github/workflows/translation.yml) compares the translated libraries with the interpreter.
 
 ## Limits
 
