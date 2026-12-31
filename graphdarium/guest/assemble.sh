@@ -60,15 +60,19 @@ edit 's/^(ro\.product\.(product|system_ext)\.(brand|manufacturer))=.*/\1=GraphDa
 edit 's/^(ro\.product\.(odm|vendor)\.model)=.*/\1=GraphDarium Virtual Device/' "$T/vendor/build.prop" "$T/odm/etc/build.prop"
 # It needs a hypervisor.
 edit '/^ro\.config\.isolated_compilation_enabled=/d' "$X/etc/build.prop"
+# Starting every application from a new runtime takes longer on an emulated CPU
+# than Android waits for it, so secure app spawning starts switched off.
 printf '%s\n' service.sf.prime_shader_cache=0 ro.adb.secure=1 >>"$X/etc/build.prop"
 printf '%s\n' persist.adb.tcp.port=5555 sys.use_memfd=true aaudio.mmap_policy=1 aaudio.mmap_exclusive_policy=1 \
 	audio.timecheck.timeout_duration_ms=300000 audio.timecheck.second_chance_duration_ms=200000 \
 	apexd.config.use_fiemap=false ro.camera.enableLazyHal=true persist.sys.strictmode.disable=true \
+	ro.hw_timeout_multiplier=3 persist.security.exec_spawn=false \
 	>>"$P/etc/build.prop"
 
 # A kernel without a BPF JIT or GrapheneOS's own process flags, and the adbd the
 # app talks to.
 python3 -I "$HERE/patch_selinux.py" "$T/system/system/lib64/libselinux.so"
+python3 -I "$HERE/patch_meminfo.py" "$T/system/system/lib64/libmeminfo.so"
 "$HERE/repack_tethering.sh" "$TOOLS" "$T/system/system/apex/com.android.tethering.apex" "$WORK/tethering"
 "$TOOLS/fsck.erofs" --extract="$WORK/base/system" "$WORK/base/system.img" >/dev/null
 cat "$WORK/base/system/system/apex/com.android.adbd.apex" >"$T/system/system/apex/com.android.adbd.apex"

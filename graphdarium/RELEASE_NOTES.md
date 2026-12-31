@@ -9,6 +9,7 @@ Before installing:
 What it does not have:
 
 - GrapheneOS's own kernel. Its hardened features are absent, and two switches of an application's *Exploit protection* settings, dynamic code loading and native code debugging, show but do not restrict anything.
+- *Secure app spawning*, which starts switched off: on an emulated processor it takes longer than Android waits for an application. It can be switched on in Settings, at that price.
 - Verified boot, hardware attestation, memory tagging and GrapheneOS updates. They need a Pixel's hardware or GrapheneOS's signature.
 - Andarium's helpers inside Android: clipboard sync, speech, text messages, screen edges and 32-bit applications.
 

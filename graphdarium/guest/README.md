@@ -12,17 +12,19 @@ Neither project builds or endorses the result.
 - The assembly removes what serves a Pixel's hardware, Google's closed
   components included, and compiles one enforcing SELinux policy from both
   systems.
-- Three files of `system` differ from GrapheneOS's. The network BPF loader
+- Four files of `system` differ from GrapheneOS's. The network BPF loader
   accepts a kernel without a BPF JIT ([`patch_loader.py`](patch_loader.py)); its
   APEX is signed with a key made for the build and thrown away. `libselinux`
   starts applications on a kernel without GrapheneOS's per-process flags
-  ([`patch_selinux.py`](patch_selinux.py)). `adbd` is Andarium's, which the
-  application talks to.
+  ([`patch_selinux.py`](patch_selinux.py)), and `libmeminfo` reports an absent
+  GPU memory map instead of aborting ([`patch_meminfo.py`](patch_meminfo.py)).
+  `adbd` is Andarium's, which the application talks to.
 - The manifest marks the image an unsigned proof, so the application never
   starts it on data another system wrote.
 
 GrapheneOS's kernel, verified boot, hardware attestation, memory tagging and
 updates do not exist in the guest, and the per-application restrictions its
-kernel enforces (dynamic code loading, native debugging) have no effect. The
+kernel enforces (dynamic code loading, native debugging) have no effect. Secure
+app spawning starts switched off, because of its cost on an emulated CPU. The
 guest helpers of Andarium's own `system` (speech, clipboard, text messages,
 display edges, 32-bit applications) are absent.
