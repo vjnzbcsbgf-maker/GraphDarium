@@ -59,6 +59,20 @@ jobs:
           EOF
           chmod +x "$RUNNER_TEMP/fsck"
           "$RUNNER_TEMP/fsck" --help | grep zstd
+      # The instruction corpus is compressed with the pinned zlib, the only
+      # dependency this test needs.
+      - name: Build the pinned zlib
+        run: |
+          read -r url commit < <(awk -F '\t' '$1 == "zlib" { print $4, $5 }' dependencies/manifest.tsv)
+          git init -q "$RUNNER_TEMP/zlib"
+          git -C "$RUNNER_TEMP/zlib" fetch -q --depth 1 "$url" "$commit"
+          git -C "$RUNNER_TEMP/zlib" checkout -q FETCH_HEAD
+          cmake -S "$RUNNER_TEMP/zlib" -B "$RUNNER_TEMP/zlib-build" -DCMAKE_BUILD_TYPE=Release \
+            "-DCMAKE_INSTALL_PREFIX=$PWD/.build/dependencies/macos-arm64-27" -DCMAKE_INSTALL_LIBDIR=lib \
+            -DZLIB_BUILD_SHARED=OFF -DZLIB_BUILD_STATIC=ON -DZLIB_BUILD_TESTING=OFF
+          cmake --build "$RUNNER_TEMP/zlib-build" --parallel
+          cmake --install "$RUNNER_TEMP/zlib-build"
+          ls .build/dependencies/macos-arm64-27/lib/libz.a
       - name: Build the test
         run: |
           # The unit tree's x86-64 engine needs a dependency build this test does not.

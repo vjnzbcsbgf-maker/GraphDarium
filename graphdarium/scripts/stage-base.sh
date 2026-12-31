@@ -23,6 +23,7 @@ if [ $# -gt 0 ]; then
 	xcrun -sdk iphoneos clang -target "arm64-apple-ios$minimum" -dynamiclib \
 		-install_name @rpath/UmlArm64Aot.framework/UmlArm64Aot "-DAOT_BLOB=\"$2/blob.bin\"" \
 		"$ROOT/darwin/cpu/arm64/aot/aot_blob.S" -o "$AOT/UmlArm64Aot"
+	python3 -B "$ROOT/graphdarium/scripts/record_translation.py" "$AOT" "$2"
 	codesign --force --sign - "$AOT"
 fi
 for framework in "$APP"/Frameworks/*.framework; do
