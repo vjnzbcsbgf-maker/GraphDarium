@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - graphdarium/guest/translated_libraries.sh
       - tools/aot/**
       - darwin/cpu/arm64/**
       - .github/workflows/translation.yml
@@ -60,8 +61,7 @@ jobs:
           "$RUNNER_TEMP/fsck" --help | grep zstd
       - name: Build the test
         run: |
-          libraries=$(sed -nE 's|^library (/.*)$|\1|p' tools/aot/libraries.txt |
-            sed 's/graphics\.composer3-V5-ndk/graphics.composer3-V6-ndk/; /\/services\.odex$/d' | paste -sd ';' -)
+          libraries=$(graphdarium/guest/translated_libraries.sh library | paste -sd ';' -)
           cmake --preset macos-unit -DUML_BUILD_TOOLING_TESTS=OFF -DUML_AOT_DIAGNOSTICS=ON \
             "-DUML_AOT_IMAGE=$RUNNER_TEMP/release/Payload/Andarium.app/andarium-system" \
             "-DUML_AOT_FSCK_EROFS=$RUNNER_TEMP/fsck" "-DUML_AOT_LIBRARIES=$libraries"

@@ -52,8 +52,40 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+  translation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the host packages
+        run: |
+          # The images need more room than the runner leaves.
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          sudo apt-get update -q
+          sudo apt-get install -qy android-sdk-libsparse-utils attr autoconf automake default-jre-headless \
+            e2fsprogs flex bison gcc libtool liblz4-dev libselinux1-dev libzstd-dev make pkg-config \
+            python3-cryptography unzip uuid-dev zlib1g-dev
+      - name: Build the image tools
+        run: graphdarium/guest/tools.sh "$RUNNER_TEMP/tools"
+      - name: Fetch GrapheneOS
+        run: graphdarium/guest/fetch.sh "$RUNNER_TEMP/grapheneos"
+      - name: Fetch the base system
+        run: graphdarium/scripts/fetch-base.sh "$RUNNER_TEMP/base" 'Payload/Andarium.app/andarium-system/*'
+      - name: Translate the libraries
+        run: |
+          sudo graphdarium/guest/translate.sh "$RUNNER_TEMP/tools" "$RUNNER_TEMP/grapheneos" \
+            "$RUNNER_TEMP/base/Payload/Andarium.app/andarium-system" "$RUNNER_TEMP/work" "$RUNNER_TEMP/translation"
+          sudo chown -R "$USER" "$RUNNER_TEMP/translation"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: translation
+          path: ${{ runner.temp }}/translation
+          compression-level: 1
+          retention-days: 1
+          if-no-files-found: error
+
   ipa:
-    needs: guest
+    needs: [guest, translation]
     runs-on: xcode-27
     timeout-minutes: 120
     env:
@@ -65,14 +97,14 @@ jobs:
         with:
           name: system
           path: ${{ runner.temp }}/system
+      - uses: actions/download-artifact@v4
+        with:
+          name: translation
+          path: ${{ runner.temp }}/translation
       - name: Stage the runtime and the system image
-        run: graphdarium/scripts/stage-base.sh "$RUNNER_TEMP/system"
+        run: graphdarium/scripts/stage-base.sh "$RUNNER_TEMP/system" "$RUNNER_TEMP/translation"
       - name: Build the IPA
         run: graphdarium/scripts/build-ipa.sh "$RUNNER_TEMP/GraphDarium.ipa"
-      - name: Screenshot
-        continue-on-error: true
-        timeout-minutes: 30
-        run: graphdarium/scripts/capture.sh "$RUNNER_TEMP/home.png"
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -80,9 +112,16 @@ jobs:
         run: |
           cd "$RUNNER_TEMP"
           shasum -a 256 GraphDarium.ipa | tee GraphDarium.ipa.sha256
-          files=(GraphDarium.ipa GraphDarium.ipa.sha256)
-          [ ! -f home.png ] || files+=(home.png)
-          gh release create "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" \
+          gh release create "$TAG" GraphDarium.ipa GraphDarium.ipa.sha256 --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --prerelease \
             --title "GraphDarium $TAG (GrapheneOS-based guest, experimental)" \
             --notes-file "$GITHUB_WORKSPACE/graphdarium/RELEASE_NOTES.md"
+      - name: Screenshot
+        continue-on-error: true
+        timeout-minutes: 30
+        run: graphdarium/scripts/capture.sh "$RUNNER_TEMP/home.png"
+      - name: Add the screenshot
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "preview-${{ github.run_number }}" "$RUNNER_TEMP/home.png" --repo "$GITHUB_REPOSITORY"

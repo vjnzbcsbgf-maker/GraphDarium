@@ -1,10 +1,17 @@
 **Experimental.** The Android system in this preview is assembled from the official GrapheneOS release for the Pixel 7 on [Andarium 1.4](https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.4)'s drivers. It is a modified, unofficial system: not GrapheneOS, and not supported by the GrapheneOS project.
 
+New in this preview:
+
+- The first setup can be finished. It used to return to *Location services* for ever, because its next step needs a fingerprint or face sensor; it now offers the screen lock there, which can be skipped.
+- The libraries GrapheneOS runs most are translated to the iPhone's instructions in advance, as Andarium does with LineageOS's. Until now every instruction was translated while it ran.
+- Android keeps the applications used last open for longer when memory is short, instead of closing each one as soon as it leaves the screen.
+- GrapheneOS's updater is gone: its updates are for Pixels.
+
 Before installing:
 
 - It cannot start on the data of an earlier preview. Erase that Android in the app, or install this one apart. Erasing deletes what is inside that Android.
 - The first start takes several minutes: GrapheneOS compiles its applications in advance.
-- Tested in an emulated arm64 machine only, where Android starts to completion. Not yet tested on an iPhone, whose graphics path the emulated machine does not have.
+- Earlier previews start and run on an iPhone. Each new one is tested in an emulated arm64 machine only, which does not have the iPhone's graphics path.
 
 What it does not have:
 
